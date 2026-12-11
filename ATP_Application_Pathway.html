@@ -1,0 +1,4035 @@
+<!DOCTYPE html>
+<html lang="en" data-tg-intel-gate="locked">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATP Pre-Application Workbench · TrafficGrants.ai</title>
+<meta name="description" content="A self-assessment workbench for the California Active Transportation Program: critical-path planner, timeline generator, and mock scoring tool calibrated to the 2027 ATP rubric.">
+<meta property="og:title" content="ATP Pre-Application Workbench · TrafficGrants.ai">
+<meta property="og:description" content="Critical-path planner, timeline generator, and mock scoring tool for the California Active Transportation Program (Cycle 8, 2027).">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+ ATP Pre-Application Workbench: Light Theme Stylesheet
+ Aligned with TrafficGrants.ai brand (about.html / styles.css)
+ 
+ Palette philosophy:
+ Chrome (header/footer/nav/links): exact match to about.html
+ Tool surfaces: additional muted brand variants
+ Status semantics (ot/ti/ar/nf): restrained, paper-friendly palette
+ ===================================================================== */
+
+:root {
+ /* ── Brand chrome (matches about.html) ── */
+ --navy: #003F7F;
+ --gold: #FFC72C;
+ --bg: #faf8f3;
+ --paper: #ffffff;
+ --ink: #142037;
+ --ink-soft: #3b4a66;
+ --muted: #7a8497;
+ --rule: #e8e2d1;
+ --rule-soft: #f0ead9;
+
+ /* ── Tool-specific surfaces (slightly cooler / more paper-like) ── */
+ --surface: #ffffff;
+ --surface-warm: #fdfaf2; /* very subtle inset for tool panels */
+ --surface-tint: #f4ecda; /* highlighted/active state */
+ --border: #e8e2d1;
+ --border-strong: #d4caa8;
+ --border-soft: #f0ead9;
+
+ /* ── Restrained status palette (muted, paper-friendly) ── */
+ --status-ok: #2f7d4f; /* on track: deep forest green */
+ --status-ok-bg: #e8f1eb;
+ --status-warn: #b08512; /* tight: amber-gold */
+ --status-warn-bg: #faf2dc;
+ --status-risk: #b85d1e; /* at risk: burnt orange */
+ --status-risk-bg: #f7e9dc;
+ --status-stop: #a32a2a; /* not feasible: deep red */
+ --status-stop-bg: #f7e1e1;
+
+ /* ── Accent variants (used ONLY for category-coding cards/tags) ── */
+ --accent-blue: #1d5fa6;
+ --accent-blue-bg: #e6effa;
+ --accent-teal: #1d6e6e;
+ --accent-teal-bg: #e3f0ee;
+ --accent-purple: #5e3a9a;
+ --accent-purple-bg: #ece5f5;
+ --accent-orange: #b85d1e;
+ --accent-orange-bg: #f7e9dc;
+ --accent-green: #2f7d4f;
+ --accent-green-bg: #e8f1eb;
+ --accent-yellow: #8a6510;
+ --accent-yellow-bg: #faf2dc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html {
+ scroll-behavior: smooth;
+ -webkit-font-smoothing: antialiased;
+ text-rendering: optimizeLegibility;
+}
+body {
+ font-family: 'DM Sans', system-ui, sans-serif;
+ background: var(--bg);
+ color: var(--ink);
+ line-height: 1.6;
+ font-size: 16px;
+ background-image:
+ radial-gradient(ellipse 1200px 600px at 80% -10%, rgba(0,63,127,0.04), transparent 60%),
+ radial-gradient(ellipse 800px 400px at 0% 100%, rgba(255,199,44,0.05), transparent 60%);
+}
+::selection { background: var(--gold); color: var(--navy); }
+a { color: var(--navy); text-decoration: none; }
+a:hover { color: var(--ink); }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 1. SITE HEADER (matches about.html)
+ ═════════════════════════════════════════════════════════════════════ */
+.site-header {
+ position: sticky; top: 0; z-index: 50;
+ background: rgba(250,248,243,0.85);
+ backdrop-filter: saturate(140%) blur(10px);
+ -webkit-backdrop-filter: saturate(140%) blur(10px);
+ border-bottom: 1px solid var(--rule);
+}
+.site-header-inner {
+ max-width: 1600px; margin: 0 auto; padding: 18px 32px;
+ display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.site-logo {
+ display: flex; align-items: baseline; gap: 2px;
+ font-family: 'DM Serif Display', serif;
+ color: var(--navy);
+ letter-spacing: -0.01em;
+ font-size: 22px;
+ line-height: 1;
+}
+.site-logo .dot {
+ display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+ background: var(--gold); margin: 0 1px 0 4px; transform: translateY(-1px);
+}
+.site-logo .ai { font-size: 22px; color: var(--ink); font-style: italic; }
+.site-nav { display: flex; align-items: center; gap: 28px; }
+.site-nav a {
+ font-size: 13px; font-weight: 500; color: var(--ink-soft);
+ letter-spacing: 0.01em; position: relative; padding: 4px 0;
+ transition: color 0.2s;
+}
+.site-nav a:hover { color: var(--navy); }
+.site-nav a.active { color: var(--navy); }
+.site-nav a.active::after {
+ content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
+ height: 2px; background: var(--gold);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 2. PAGE HERO (replaces dark header)
+ ═════════════════════════════════════════════════════════════════════ */
+.page-hero {
+ max-width: 1600px; margin: 0 auto;
+ padding: 56px 32px 32px;
+ border-bottom: 1px solid var(--rule);
+}
+.page-hero-eyebrow {
+ display: inline-flex; align-items: center; gap: 10px;
+ font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+ color: var(--navy); font-weight: 600;
+ margin-bottom: 18px;
+}
+.page-hero-eyebrow::before {
+ content: ''; display: inline-block; width: 24px; height: 2px; background: var(--gold);
+}
+.page-hero-title {
+ font-family: 'DM Serif Display', serif;
+ font-size: clamp(2rem, 4vw, 2.8rem);
+ line-height: 1.1;
+ color: var(--ink);
+ letter-spacing: -0.01em;
+ margin-bottom: 12px;
+ max-width: 900px;
+}
+.page-hero-sub {
+ font-size: 16px; color: var(--ink-soft);
+ max-width: 900px;
+ margin-bottom: 28px;
+ line-height: 1.65;
+}
+.page-hero-stats {
+ display: flex; flex-wrap: wrap; gap: 0;
+ border-top: 1px solid var(--rule);
+ margin-top: 12px;
+}
+.page-hero-stat {
+ flex: 1 1 180px; padding: 18px 24px 18px 0;
+ border-right: 1px solid var(--rule-soft);
+ min-width: 0;
+}
+.page-hero-stat:last-child { border-right: none; }
+.page-hero-stat .val {
+ font-family: 'DM Serif Display', serif;
+ font-size: 26px; line-height: 1.05;
+ color: var(--navy);
+ letter-spacing: -0.005em;
+}
+.page-hero-stat .lbl {
+ font-size: 10.5px; color: var(--muted);
+ text-transform: uppercase; letter-spacing: 0.18em;
+ margin-top: 6px; font-weight: 600;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 3. BACK NAV (breadcrumb)
+ ═════════════════════════════════════════════════════════════════════ */
+.back-bar {
+ background: var(--surface-warm);
+ border-bottom: 1px solid var(--rule);
+ padding: 0 32px;
+ display: flex; align-items: center; gap: 14px;
+ height: 44px;
+ max-width: 1600px; margin: 0 auto;
+}
+.back-link {
+ font-size: 12px; color: var(--ink-soft);
+ text-decoration: none;
+ display: flex; align-items: center; gap: 6px;
+ transition: color 0.18s;
+ letter-spacing: 0.01em;
+}
+.back-link:hover { color: var(--navy); }
+.back-bar .sep { color: var(--rule); font-size: 11px; }
+.back-bar .crumb {
+ font-size: 12px; color: var(--ink); font-weight: 600;
+ letter-spacing: 0.01em;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 4. TABS
+ ═════════════════════════════════════════════════════════════════════ */
+.tab-bar {
+ background: var(--bg);
+ border-bottom: 1px solid var(--rule);
+ padding: 0 32px;
+ display: flex; gap: 0;
+ overflow-x: auto;
+ position: sticky; top: 60px; z-index: 40;
+ max-width: 1600px; margin: 0 auto;
+ backdrop-filter: saturate(140%) blur(10px);
+}
+.tab-bar::-webkit-scrollbar { height: 3px; }
+.tab-bar::-webkit-scrollbar-thumb { background: var(--rule); }
+.tab-btn {
+ padding: 14px 20px;
+ font-size: 13px; font-weight: 600;
+ color: var(--muted);
+ cursor: pointer; border: none; background: none;
+ border-bottom: 2px solid transparent;
+ transition: all 0.18s;
+ white-space: nowrap;
+ font-family: 'DM Sans', sans-serif;
+ letter-spacing: 0.01em;
+}
+.tab-btn:hover {
+ color: var(--ink);
+ background: var(--surface-warm);
+}
+.tab-btn.active {
+ color: var(--navy);
+ border-bottom-color: var(--gold);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 5. CONTENT WRAP
+ ═════════════════════════════════════════════════════════════════════ */
+.content {
+ max-width: 1600px; margin: 0 auto;
+ padding: 32px;
+}
+.tab-content { display: none; animation: fadeIn 0.25s ease-out; }
+.tab-content.active { display: block; }
+@keyframes fadeIn {
+ from { opacity: 0; transform: translateY(4px); }
+ to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 6. CARDS
+ ═════════════════════════════════════════════════════════════════════ */
+.card {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ padding: 26px 28px;
+ margin-bottom: 22px;
+ box-shadow: 0 1px 0 rgba(20,32,55,0.02);
+}
+.card-header {
+ font-family: 'DM Serif Display', serif;
+ font-size: 22px; line-height: 1.2;
+ margin-bottom: 14px;
+ color: var(--ink);
+ letter-spacing: -0.005em;
+ display: flex; align-items: center; gap: 10px;
+ flex-wrap: wrap;
+}
+.card-header .icon { font-size: 20px; flex-shrink: 0; }
+.card-header .badge {
+ font-family: 'DM Sans', sans-serif;
+ font-size: 10px; font-weight: 700;
+ text-transform: uppercase; letter-spacing: 0.16em;
+ padding: 4px 10px;
+ background: var(--surface-tint);
+ color: var(--navy);
+ border: 1px solid var(--rule);
+ margin-left: auto;
+ border-radius: 2px;
+}
+.card p {
+ font-size: 14px; line-height: 1.7;
+ color: var(--ink-soft);
+ margin-bottom: 12px;
+}
+.card p:last-child { margin-bottom: 0; }
+.card p.intro {
+ font-size: 15px;
+ color: var(--ink);
+ margin-bottom: 16px;
+}
+.card .lede {
+ font-size: 15.5px;
+ color: var(--ink-soft);
+ line-height: 1.7;
+ margin-bottom: 18px;
+ max-width: 880px;
+}
+.card strong { color: var(--ink); font-weight: 600; }
+.card em { font-style: italic; }
+.card ul, .card ol {
+ font-size: 14px; line-height: 1.75;
+ color: var(--ink-soft);
+ padding-left: 22px;
+ margin: 8px 0;
+}
+.card ul li, .card ol li { margin-bottom: 4px; }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 7. GRIDS
+ ═════════════════════════════════════════════════════════════════════ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
+@media(max-width:1100px) {
+ .grid-2,.grid-3,.grid-4,.grid-5 { grid-template-columns: 1fr; }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 8. METRIC BOXES
+ ═════════════════════════════════════════════════════════════════════ */
+.metric-box {
+ background: var(--surface-warm);
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ padding: 18px 16px;
+ text-align: center;
+}
+.metric-box .val {
+ font-family: 'DM Serif Display', serif;
+ font-size: 28px; line-height: 1.1;
+ color: var(--navy);
+}
+.metric-box .lbl {
+ font-size: 10.5px; color: var(--muted);
+ text-transform: uppercase; letter-spacing: 0.16em;
+ margin-top: 8px; font-weight: 600;
+}
+.metric-box .sub {
+ font-size: 12px; color: var(--ink-soft);
+ margin-top: 6px; line-height: 1.45;
+}
+.metric-box.gold .val { color: var(--accent-yellow); }
+.metric-box.blue .val { color: var(--accent-blue); }
+.metric-box.green .val { color: var(--status-ok); }
+.metric-box.red .val { color: var(--status-stop); }
+.metric-box.yellow .val { color: var(--accent-yellow); }
+.metric-box.orange .val { color: var(--accent-orange); }
+.metric-box.purple .val { color: var(--accent-purple); }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 9. INSIGHT / WORKSTREAM CARDS (color-coded categories)
+ ═════════════════════════════════════════════════════════════════════ */
+.insight-card {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-left: 3px solid var(--gold);
+ border-radius: 2px;
+ padding: 18px 22px;
+ margin-bottom: 12px;
+}
+.insight-card.blue { border-left-color: var(--accent-blue); }
+.insight-card.green { border-left-color: var(--status-ok); }
+.insight-card.red { border-left-color: var(--status-stop); }
+.insight-card.purple { border-left-color: var(--accent-purple); }
+.insight-card.orange { border-left-color: var(--accent-orange); }
+.insight-card.teal { border-left-color: var(--accent-teal); }
+.insight-card.yellow { border-left-color: var(--accent-yellow); }
+.insight-card h4 {
+ font-family: 'DM Serif Display', serif;
+ font-size: 16px; font-weight: normal;
+ margin-bottom: 8px;
+ color: var(--ink);
+ letter-spacing: -0.005em;
+ display: flex; align-items: center; gap: 8px;
+ flex-wrap: wrap;
+ line-height: 1.3;
+}
+.insight-card p {
+ font-size: 13.5px; color: var(--ink-soft);
+ line-height: 1.7;
+ margin: 0 0 8px;
+}
+.insight-card p:last-child { margin-bottom: 0; }
+.insight-card ul {
+ margin: 8px 0 0; padding-left: 20px;
+ font-size: 13.5px; color: var(--ink-soft);
+ line-height: 1.75;
+}
+.insight-card ul li { margin-bottom: 4px; }
+.insight-card strong { color: var(--ink); font-weight: 600; }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 10. TAGS
+ ═════════════════════════════════════════════════════════════════════ */
+.tag {
+ display: inline-block;
+ padding: 3px 10px;
+ border-radius: 2px;
+ font-size: 10px; font-weight: 700;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ border: 1px solid;
+}
+.tag-gold { background: var(--surface-tint); color: var(--navy); border-color: var(--rule); }
+.tag-green { background: var(--accent-green-bg); color: var(--status-ok); border-color: rgba(47,125,79,0.25); }
+.tag-blue { background: var(--accent-blue-bg); color: var(--accent-blue); border-color: rgba(29,95,166,0.25); }
+.tag-red { background: var(--status-stop-bg); color: var(--status-stop); border-color: rgba(163,42,42,0.25); }
+.tag-orange { background: var(--accent-orange-bg); color: var(--accent-orange); border-color: rgba(184,93,30,0.25); }
+.tag-yellow { background: var(--accent-yellow-bg); color: var(--accent-yellow); border-color: rgba(138,101,16,0.25); }
+.tag-purple { background: var(--accent-purple-bg); color: var(--accent-purple); border-color: rgba(94,58,154,0.25); }
+.tag-teal { background: var(--accent-teal-bg); color: var(--accent-teal); border-color: rgba(29,110,110,0.25); }
+.tag-grey { background: var(--surface-warm); color: var(--muted); border-color: var(--rule); }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 11. ALERT / INFO BOXES
+ ═════════════════════════════════════════════════════════════════════ */
+.alert-box, .info-box, .gold-box, .green-box {
+ border: 1px solid;
+ border-left: 3px solid;
+ border-radius: 2px;
+ padding: 16px 22px;
+ margin: 16px 0;
+}
+.alert-box {
+ background: var(--status-stop-bg);
+ border-color: rgba(163,42,42,0.2);
+ border-left-color: var(--status-stop);
+}
+.alert-box h4 { color: var(--status-stop); }
+.info-box {
+ background: var(--accent-blue-bg);
+ border-color: rgba(29,95,166,0.2);
+ border-left-color: var(--accent-blue);
+}
+.info-box h4 { color: var(--accent-blue); }
+.gold-box {
+ background: var(--surface-tint);
+ border-color: rgba(212,160,16,0.3);
+ border-left-color: var(--accent-yellow);
+}
+.gold-box h4 { color: var(--accent-yellow); }
+.green-box {
+ background: var(--accent-green-bg);
+ border-color: rgba(47,125,79,0.2);
+ border-left-color: var(--status-ok);
+}
+.green-box h4 { color: var(--status-ok); }
+.alert-box h4, .info-box h4, .gold-box h4, .green-box h4 {
+ font-size: 13px; font-weight: 700;
+ margin-bottom: 6px;
+ letter-spacing: 0.02em;
+}
+.alert-box p, .info-box p, .gold-box p, .green-box p {
+ font-size: 13.5px;
+ color: var(--ink-soft);
+ line-height: 1.7;
+ margin: 0;
+}
+.alert-box strong, .info-box strong, .gold-box strong, .green-box strong {
+ color: var(--ink);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 12. PHASE BLOCKS (Critical Path)
+ ═════════════════════════════════════════════════════════════════════ */
+.phase-track {
+ display: flex; gap: 10px; margin: 20px 0;
+ flex-wrap: nowrap; overflow-x: auto;
+ padding-bottom: 10px;
+}
+.phase-block {
+ flex: 1 1 0; min-width: 180px;
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-top: 3px solid var(--gold);
+ border-radius: 2px;
+ padding: 16px;
+ position: relative;
+}
+.phase-block .num {
+ font-family: 'DM Serif Display', serif;
+ font-size: 26px; line-height: 1;
+ color: var(--gold);
+ margin-bottom: 6px;
+}
+.phase-block .name {
+ font-weight: 700; font-size: 13.5px;
+ color: var(--ink);
+ margin-bottom: 4px;
+ line-height: 1.3;
+}
+.phase-block .when {
+ font-size: 10.5px; color: var(--muted);
+ text-transform: uppercase; letter-spacing: 0.14em;
+ margin-bottom: 10px; font-weight: 600;
+}
+.phase-block .desc {
+ font-size: 12.5px; color: var(--ink-soft);
+ line-height: 1.55;
+}
+.phase-block:nth-child(1) { border-top-color: var(--accent-blue); }
+.phase-block:nth-child(1) .num { color: var(--accent-blue); }
+.phase-block:nth-child(2) { border-top-color: var(--accent-purple); }
+.phase-block:nth-child(2) .num { color: var(--accent-purple); }
+.phase-block:nth-child(3) { border-top-color: var(--accent-teal); }
+.phase-block:nth-child(3) .num { color: var(--accent-teal); }
+.phase-block:nth-child(4) { border-top-color: var(--accent-orange); }
+.phase-block:nth-child(4) .num { color: var(--accent-orange); }
+.phase-block:nth-child(5) { border-top-color: var(--accent-yellow); }
+.phase-block:nth-child(5) .num { color: var(--accent-yellow); }
+.phase-block:nth-child(6) { border-top-color: var(--status-ok); }
+.phase-block:nth-child(6) .num { color: var(--status-ok); }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 13. CHECKLIST
+ ═════════════════════════════════════════════════════════════════════ */
+.checklist { display: flex; flex-direction: column; gap: 0; }
+.checklist-item {
+ display: flex; gap: 12px;
+ padding: 12px 0;
+ border-bottom: 1px solid var(--rule-soft);
+ align-items: flex-start;
+}
+.checklist-item:last-child { border-bottom: none; }
+.check-box {
+ width: 18px; height: 18px;
+ border: 1.5px solid var(--border-strong);
+ border-radius: 2px;
+ flex-shrink: 0; margin-top: 3px;
+ cursor: pointer;
+ transition: all 0.15s;
+ position: relative;
+ background: var(--surface);
+}
+.check-box:hover { border-color: var(--navy); }
+.check-box.checked {
+ background: var(--navy);
+ border-color: var(--navy);
+}
+.check-box.checked::after {
+ content: '✓';
+ position: absolute; top: -3px; left: 2px;
+ color: var(--gold);
+ font-size: 14px; font-weight: 700;
+}
+.check-content { flex: 1; }
+.check-content h5 {
+ font-size: 13.5px; font-weight: 600;
+ color: var(--ink);
+ margin-bottom: 3px;
+ display: flex; gap: 8px;
+ align-items: center; flex-wrap: wrap;
+ line-height: 1.4;
+}
+.check-content p {
+ font-size: 12.5px;
+ color: var(--ink-soft);
+ line-height: 1.6;
+ margin: 0;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 14. PITFALL CARDS
+ ═════════════════════════════════════════════════════════════════════ */
+.pitfall {
+ display: flex; gap: 14px;
+ padding: 16px 18px;
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-left: 3px solid var(--status-stop);
+ border-radius: 2px;
+ margin-bottom: 10px;
+}
+.pitfall .num {
+ width: 30px; height: 30px;
+ background: var(--status-stop-bg);
+ color: var(--status-stop);
+ border: 1px solid rgba(163,42,42,0.3);
+ border-radius: 50%;
+ display: flex; align-items: center; justify-content: center;
+ font-weight: 700; font-size: 13px;
+ flex-shrink: 0;
+ font-family: 'DM Serif Display', serif;
+}
+.pitfall h5 {
+ font-size: 14px; font-weight: 700;
+ color: var(--ink);
+ margin-bottom: 4px;
+}
+.pitfall p {
+ font-size: 13px; color: var(--ink-soft);
+ line-height: 1.65; margin: 0;
+}
+.pitfall .fix {
+ display: inline-block;
+ margin-top: 8px;
+ font-size: 12.5px;
+ color: var(--status-ok);
+}
+.pitfall .fix strong { color: var(--status-ok); font-weight: 700; }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 15. TIMELINE GENERATOR
+ ═════════════════════════════════════════════════════════════════════ */
+.tg-grid {
+ display: grid;
+ grid-template-columns: 380px 1fr;
+ gap: 20px;
+}
+@media(max-width:1100px) { .tg-grid { grid-template-columns: 1fr; } }
+.tg-controls {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ padding: 24px;
+ position: sticky;
+ top: 116px;
+ align-self: flex-start;
+ max-height: calc(100vh - 140px);
+ overflow-y: auto;
+ box-shadow: 0 1px 0 rgba(20,32,55,0.02);
+}
+.tg-controls::-webkit-scrollbar { width: 6px; }
+.tg-controls::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+.tg-section { margin-bottom: 22px; }
+.tg-section:last-child { margin-bottom: 0; }
+.tg-section h4 {
+ font-family: 'DM Serif Display', serif;
+ font-size: 15px;
+ color: var(--navy);
+ margin-bottom: 12px;
+ padding-bottom: 8px;
+ border-bottom: 1px solid var(--rule);
+ letter-spacing: -0.005em;
+}
+.tg-field { margin-bottom: 14px; }
+.tg-field label {
+ display: block;
+ font-size: 11px; color: var(--muted);
+ text-transform: uppercase; letter-spacing: 0.14em;
+ margin-bottom: 6px; font-weight: 600;
+}
+.tg-field input[type="date"],
+.tg-field select,
+.tg-field input[type="text"] {
+ width: 100%; padding: 10px 12px;
+ background: var(--surface-warm);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ color: var(--ink);
+ font-family: 'DM Sans', sans-serif;
+ font-size: 13.5px;
+ transition: border-color 0.18s, background 0.18s;
+}
+.tg-field input[type="date"]:focus,
+.tg-field select:focus,
+.tg-field input[type="text"]:focus {
+ outline: none;
+ border-color: var(--navy);
+ background: var(--surface);
+}
+.tg-toggle-row {
+ display: flex; align-items: center; justify-content: space-between;
+ padding: 10px 0;
+ border-bottom: 1px solid var(--rule-soft);
+ gap: 12px;
+}
+.tg-toggle-row:last-child { border-bottom: none; }
+.tg-toggle-row .toggle-label {
+ font-size: 13px; color: var(--ink); flex: 1;
+}
+.tg-toggle-row .toggle-label small {
+ display: block; font-size: 11.5px;
+ color: var(--muted);
+ margin-top: 2px;
+ font-weight: normal;
+}
+.tg-toggle {
+ position: relative;
+ width: 38px; height: 22px;
+ background: var(--rule);
+ border: 1px solid var(--border-strong);
+ border-radius: 11px;
+ cursor: pointer;
+ transition: all 0.18s;
+ flex-shrink: 0;
+}
+.tg-toggle::after {
+ content: '';
+ position: absolute; top: 2px; left: 2px;
+ width: 16px; height: 16px;
+ background: var(--surface);
+ border-radius: 50%;
+ transition: all 0.18s;
+ box-shadow: 0 1px 2px rgba(20,32,55,0.15);
+}
+.tg-toggle.on {
+ background: var(--navy);
+ border-color: var(--navy);
+}
+.tg-toggle.on::after {
+ left: 18px;
+ background: var(--gold);
+}
+.tg-btn {
+ display: inline-flex; align-items: center; justify-content: center;
+ gap: 6px; padding: 11px 16px;
+ background: var(--navy); color: var(--paper);
+ border: 1px solid var(--navy);
+ border-radius: 2px;
+ font-family: 'DM Sans', sans-serif;
+ font-weight: 600; font-size: 13px;
+ letter-spacing: 0.01em;
+ cursor: pointer;
+ transition: all 0.18s;
+ text-decoration: none;
+}
+.tg-btn:hover { background: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+.tg-btn.secondary { background: transparent; color: var(--navy); }
+.tg-btn.secondary:hover { background: var(--navy); color: var(--paper); transform: none; }
+.tg-btn.full { width: 100%; padding: 12px; }
+.tg-btn-row { display: flex; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+
+/* Verdict banner */
+.verdict-banner {
+ padding: 20px 24px;
+ border-radius: 4px;
+ margin-bottom: 18px;
+ border: 1px solid;
+ border-left-width: 4px;
+ display: flex; align-items: center;
+ gap: 18px; flex-wrap: wrap;
+}
+.verdict-banner .v-text h3 {
+ font-family: 'DM Serif Display', serif;
+ font-size: 22px;
+ margin-bottom: 4px;
+ letter-spacing: -0.005em;
+}
+.verdict-banner .v-text p { font-size: 13.5px; line-height: 1.55; margin: 0; color: var(--ink-soft); }
+.verdict-banner.feasible {
+ background: var(--accent-green-bg);
+ border-color: rgba(47,125,79,0.25);
+ border-left-color: var(--status-ok);
+}
+.verdict-banner.feasible h3 { color: var(--status-ok); }
+.verdict-banner.tight {
+ background: var(--status-warn-bg);
+ border-color: rgba(176,133,18,0.3);
+ border-left-color: var(--status-warn);
+}
+.verdict-banner.tight h3 { color: var(--status-warn); }
+.verdict-banner.risk {
+ background: var(--status-risk-bg);
+ border-color: rgba(184,93,30,0.3);
+ border-left-color: var(--status-risk);
+}
+.verdict-banner.risk h3 { color: var(--status-risk); }
+.verdict-banner.infeasible {
+ background: var(--status-stop-bg);
+ border-color: rgba(163,42,42,0.3);
+ border-left-color: var(--status-stop);
+}
+.verdict-banner.infeasible h3 { color: var(--status-stop); }
+
+.status-tally {
+ display: grid;
+ grid-template-columns: repeat(4,1fr);
+ gap: 10px;
+ margin-bottom: 18px;
+}
+.tally-cell {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ padding: 14px;
+ text-align: center;
+}
+.tally-cell .n {
+ font-family: 'DM Serif Display', serif;
+ font-size: 26px; line-height: 1;
+}
+.tally-cell .l {
+ font-size: 10px; text-transform: uppercase;
+ letter-spacing: 0.14em; color: var(--muted);
+ margin-top: 6px; font-weight: 600;
+}
+.tally-cell.ot .n { color: var(--status-ok); }
+.tally-cell.ti .n { color: var(--status-warn); }
+.tally-cell.ar .n { color: var(--status-risk); }
+.tally-cell.nf .n { color: var(--status-stop); }
+
+/* Task list */
+.task-list { display: flex; flex-direction: column; gap: 8px; }
+.task-row {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-left: 3px solid var(--muted);
+ border-radius: 2px;
+ padding: 14px 16px;
+ display: grid;
+ grid-template-columns: 1fr 130px 130px;
+ gap: 16px; align-items: center;
+}
+@media(max-width:768px) { .task-row { grid-template-columns: 1fr; } }
+.task-row.ot { border-left-color: var(--status-ok); }
+.task-row.ti { border-left-color: var(--status-warn); }
+.task-row.ar { border-left-color: var(--status-risk); }
+.task-row.nf { border-left-color: var(--status-stop); }
+.task-row .tname {
+ font-weight: 600; font-size: 13.5px;
+ color: var(--ink);
+ margin-bottom: 3px;
+}
+.task-row .tmeta {
+ font-size: 11.5px; color: var(--muted);
+ display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+}
+.task-row .tmeta strong { color: var(--ink-soft); font-weight: 600; }
+.task-row .tdate {
+ font-size: 12.5px;
+ color: var(--ink); font-weight: 600;
+ text-align: right;
+}
+.task-row .tdate small {
+ display: block; font-size: 10.5px;
+ color: var(--muted); font-weight: 400;
+ margin-top: 2px;
+}
+.task-row .tstatus { text-align: right; }
+.task-row .tnote {
+ font-size: 11.5px; color: var(--ink-soft);
+ margin-top: 6px; line-height: 1.55;
+}
+.task-row .tnote.warn { color: var(--status-risk); }
+.task-row .tnote.crit { color: var(--status-stop); }
+
+/* Gantt */
+.gantt-wrap {
+ background: var(--surface-warm);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ padding: 18px;
+ overflow-x: auto;
+ margin-top: 18px;
+}
+.gantt-grid { display: grid; gap: 3px; min-width: 780px; }
+.gantt-header {
+ display: grid;
+ grid-template-columns: 240px 1fr;
+ gap: 12px;
+ font-size: 10px; color: var(--muted);
+ text-transform: uppercase; letter-spacing: 0.14em;
+ padding-bottom: 10px;
+ border-bottom: 1px solid var(--rule);
+ margin-bottom: 8px;
+ font-weight: 600;
+}
+.gantt-weeks { display: flex; gap: 0; }
+.gantt-weeks .gw {
+ flex: 1; text-align: center; min-width: 14px;
+ font-size: 9.5px; color: var(--muted);
+ border-left: 1px dashed var(--rule);
+ padding: 0 1px;
+}
+.gantt-row {
+ display: grid;
+ grid-template-columns: 240px 1fr;
+ gap: 12px; align-items: center;
+ padding: 6px 0;
+ border-bottom: 1px solid var(--rule-soft);
+}
+.gantt-row:last-child { border-bottom: none; }
+.gantt-row .gname {
+ font-size: 11.5px; color: var(--ink-soft);
+ white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.gantt-row .gname strong { color: var(--ink); font-weight: 600; }
+.gantt-bar-track {
+ position: relative; height: 18px;
+ background: var(--rule-soft);
+ border-radius: 2px;
+}
+.gantt-bar {
+ position: absolute; height: 100%;
+ border-radius: 2px;
+ display: flex; align-items: center;
+ padding: 0 5px;
+ font-size: 9.5px; font-weight: 700;
+ overflow: hidden; white-space: nowrap;
+}
+.gantt-bar.ot { background: var(--status-ok); color: var(--paper); }
+.gantt-bar.ti { background: var(--status-warn); color: var(--paper); }
+.gantt-bar.ar { background: var(--status-risk); color: var(--paper); }
+.gantt-bar.nf {
+ background: var(--status-stop);
+ color: var(--paper);
+ border: 1px dashed var(--paper);
+}
+.gantt-deadline {
+ position: absolute; top: -3px; bottom: -3px;
+ width: 2px; background: var(--gold);
+}
+.gantt-deadline::after {
+ content: ''; position: absolute;
+ top: -4px; left: -3px;
+ width: 8px; height: 8px;
+ background: var(--gold);
+ border-radius: 50%;
+}
+.gantt-today {
+ position: absolute; top: -3px; bottom: -3px;
+ width: 1.5px;
+ background: rgba(0,63,127,0.55);
+}
+.gantt-legend {
+ display: flex; gap: 16px; flex-wrap: wrap;
+ margin-top: 14px; padding-top: 12px;
+ border-top: 1px solid var(--rule);
+ font-size: 11px; color: var(--ink-soft);
+}
+.gantt-legend .g-l-item { display: flex; align-items: center; gap: 6px; }
+.gantt-legend .swatch { width: 14px; height: 10px; border-radius: 2px; }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 16. MOCK SCORING TOOL
+ ═════════════════════════════════════════════════════════════════════ */
+.score-grid {
+ display: grid;
+ grid-template-columns: 1fr 380px;
+ gap: 20px;
+}
+@media(max-width:1100px) { .score-grid { grid-template-columns: 1fr; } }
+.score-panel {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ padding: 24px;
+ position: sticky;
+ top: 116px;
+ align-self: flex-start;
+ max-height: calc(100vh - 140px);
+ overflow-y: auto;
+ box-shadow: 0 1px 0 rgba(20,32,55,0.02);
+}
+.score-panel::-webkit-scrollbar { width: 6px; }
+.score-panel::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+.score-total-display {
+ text-align: center;
+ padding: 20px 0 24px;
+ border-bottom: 1px solid var(--rule);
+ margin-bottom: 16px;
+}
+.score-total-num {
+ font-family: 'DM Serif Display', serif;
+ font-size: 64px; line-height: 1;
+ color: var(--navy);
+ letter-spacing: -0.02em;
+}
+.score-total-num small {
+ font-size: 24px; color: var(--muted);
+ font-weight: normal;
+}
+.score-total-label {
+ font-size: 10.5px; color: var(--muted);
+ letter-spacing: 0.18em; text-transform: uppercase;
+ margin-top: 8px; font-weight: 600;
+}
+.competitiveness-band {
+ padding: 12px 14px;
+ border-radius: 2px;
+ margin: 12px 0;
+ text-align: center;
+ font-size: 12.5px; font-weight: 600;
+ border: 1px solid;
+ letter-spacing: 0.01em;
+}
+.competitiveness-band.highly {
+ background: var(--accent-green-bg);
+ color: var(--status-ok);
+ border-color: rgba(47,125,79,0.3);
+}
+.competitiveness-band.borderline {
+ background: var(--status-warn-bg);
+ color: var(--status-warn);
+ border-color: rgba(176,133,18,0.3);
+}
+.competitiveness-band.unlikely {
+ background: var(--status-stop-bg);
+ color: var(--status-stop);
+ border-color: rgba(163,42,42,0.3);
+}
+.competitiveness-band.disqualified {
+ background: var(--accent-purple-bg);
+ color: var(--accent-purple);
+ border-color: rgba(94,58,154,0.3);
+}
+.score-bar-row {
+ display: grid;
+ grid-template-columns: 1fr 56px;
+ gap: 8px; align-items: center;
+ padding: 9px 0;
+ border-bottom: 1px solid var(--rule-soft);
+ font-size: 12.5px;
+}
+.score-bar-row:last-child { border-bottom: none; }
+.score-bar-row .sb-name { color: var(--ink-soft); }
+.score-bar-row .sb-name small {
+ display: block; color: var(--muted);
+ font-size: 10.5px; margin-top: 2px;
+}
+.score-bar-row .sb-num {
+ text-align: right;
+ font-weight: 700;
+ font-family: 'DM Serif Display', serif;
+ font-size: 15px;
+ color: var(--navy);
+}
+.score-bar-row .sb-num small {
+ color: var(--muted); font-weight: 400;
+ font-family: 'DM Sans', sans-serif;
+ font-size: 11px;
+}
+.score-bar-fill {
+ height: 4px; background: var(--gold);
+ border-radius: 2px;
+ transition: width 0.3s;
+}
+.score-bar-track {
+ grid-column: 1 / -1;
+ height: 4px;
+ background: var(--rule-soft);
+ border-radius: 2px;
+ overflow: hidden;
+}
+
+/* Form sections */
+.form-section {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ padding: 24px;
+ margin-bottom: 18px;
+ box-shadow: 0 1px 0 rgba(20,32,55,0.02);
+}
+.form-section .fs-header {
+ display: flex; justify-content: space-between;
+ align-items: flex-start;
+ margin-bottom: 16px; gap: 14px; flex-wrap: wrap;
+}
+.form-section h3 {
+ font-family: 'DM Serif Display', serif;
+ font-size: 19px;
+ color: var(--ink);
+ margin-bottom: 6px;
+ letter-spacing: -0.005em;
+}
+.form-section h3 .qnum {
+ color: var(--gold);
+ margin-right: 8px;
+}
+.form-section .fs-meta {
+ font-size: 12.5px; color: var(--muted);
+}
+.form-section .fs-points {
+ font-family: 'DM Serif Display', serif;
+ font-size: 24px;
+ color: var(--navy);
+ white-space: nowrap;
+}
+.form-section .fs-points small {
+ font-size: 13px; color: var(--muted);
+ font-weight: normal;
+}
+
+.form-row { margin-bottom: 16px; }
+.form-row label {
+ display: block;
+ font-size: 13px; font-weight: 600;
+ color: var(--ink);
+ margin-bottom: 6px;
+}
+.form-row label small {
+ font-weight: 400;
+ color: var(--muted);
+ margin-left: 6px;
+}
+.form-row .help {
+ font-size: 11.5px;
+ color: var(--ink-soft);
+ margin-top: 4px;
+ line-height: 1.55;
+}
+.form-row select,
+.form-row input[type="text"],
+.form-row input[type="number"],
+.form-row textarea {
+ width: 100%; padding: 10px 12px;
+ background: var(--surface-warm);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ color: var(--ink);
+ font-family: 'DM Sans', sans-serif;
+ font-size: 13.5px;
+ transition: border-color 0.18s, background 0.18s;
+}
+.form-row select:focus,
+.form-row input:focus,
+.form-row textarea:focus {
+ outline: none;
+ border-color: var(--navy);
+ background: var(--surface);
+}
+.form-row textarea { resize: vertical; min-height: 64px; }
+
+.checkbox-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 10px; margin-top: 8px;
+}
+@media(max-width:768px) { .checkbox-grid { grid-template-columns: 1fr; } }
+.cb-item {
+ display: flex; gap: 10px;
+ align-items: flex-start;
+ padding: 10px 12px;
+ background: var(--surface-warm);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ cursor: pointer;
+ transition: all 0.15s;
+}
+.cb-item:hover { border-color: var(--navy); background: var(--surface); }
+.cb-item.checked {
+ background: var(--surface-tint);
+ border-color: var(--navy);
+}
+.cb-item .cb-mark {
+ width: 16px; height: 16px;
+ border: 1.5px solid var(--border-strong);
+ border-radius: 2px;
+ flex-shrink: 0; margin-top: 2px;
+ position: relative;
+ background: var(--surface);
+}
+.cb-item.checked .cb-mark {
+ background: var(--navy);
+ border-color: var(--navy);
+}
+.cb-item.checked .cb-mark::after {
+ content: '✓';
+ position: absolute; top: -3px; left: 1px;
+ color: var(--gold);
+ font-size: 13px; font-weight: 700;
+}
+.cb-item span {
+ font-size: 12.5px;
+ color: var(--ink);
+ line-height: 1.45;
+}
+
+.scale-row { display: flex; gap: 6px; margin-top: 8px; }
+.scale-btn {
+ flex: 1; padding: 10px 6px;
+ background: var(--surface-warm);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ cursor: pointer;
+ transition: all 0.15s;
+ text-align: center;
+ font-size: 12px; font-weight: 600;
+ color: var(--ink-soft);
+ font-family: 'DM Sans', sans-serif;
+}
+.scale-btn:hover {
+ border-color: var(--navy);
+ color: var(--ink);
+}
+.scale-btn.active {
+ background: var(--navy);
+ border-color: var(--navy);
+ color: var(--paper);
+}
+.scale-btn.active small { color: rgba(255,255,255,0.85); }
+.scale-btn small {
+ display: block;
+ font-size: 10px; font-weight: 500;
+ margin-top: 3px;
+ color: var(--muted);
+}
+
+/* Pre-flight check */
+.preflight {
+ background: var(--surface-tint);
+ border: 1px solid var(--rule);
+ border-left: 3px solid var(--gold);
+ border-radius: 2px;
+ padding: 26px;
+ margin-bottom: 20px;
+}
+.preflight h3 {
+ font-family: 'DM Serif Display', serif;
+ font-size: 22px;
+ color: var(--ink);
+ margin-bottom: 6px;
+ letter-spacing: -0.005em;
+}
+.preflight .pf-sub {
+ font-size: 13.5px; color: var(--ink-soft);
+ margin-bottom: 18px;
+ line-height: 1.6;
+}
+.pf-q {
+ padding: 14px 0;
+ border-bottom: 1px solid var(--rule-soft);
+}
+.pf-q:last-child { border-bottom: none; }
+.pf-q .pf-text {
+ font-size: 13.5px;
+ color: var(--ink);
+ margin-bottom: 10px;
+ line-height: 1.55;
+}
+.pf-q .pf-text strong {
+ color: var(--navy);
+ margin-right: 6px;
+}
+.pf-options { display: flex; gap: 8px; }
+.pf-options button {
+ flex: 1; padding: 9px 10px;
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ cursor: pointer;
+ transition: all 0.15s;
+ font-size: 12.5px; font-weight: 600;
+ color: var(--ink-soft);
+ font-family: 'DM Sans', sans-serif;
+}
+.pf-options button:hover {
+ border-color: var(--navy);
+ color: var(--ink);
+}
+.pf-options button.yes-active {
+ background: var(--accent-green-bg);
+ border-color: var(--status-ok);
+ color: var(--status-ok);
+}
+.pf-options button.no-active {
+ background: var(--status-stop-bg);
+ border-color: var(--status-stop);
+ color: var(--status-stop);
+}
+.pf-result {
+ margin-top: 14px;
+ padding: 13px 16px;
+ border-radius: 2px;
+ font-size: 13px;
+ line-height: 1.6;
+ border: 1px solid;
+ border-left-width: 3px;
+}
+.pf-result.pass {
+ background: var(--accent-green-bg);
+ border-color: rgba(47,125,79,0.3);
+ border-left-color: var(--status-ok);
+ color: var(--status-ok);
+}
+.pf-result.fail {
+ background: var(--status-stop-bg);
+ border-color: rgba(163,42,42,0.3);
+ border-left-color: var(--status-stop);
+ color: var(--status-stop);
+}
+.pf-result.partial {
+ background: var(--status-warn-bg);
+ border-color: rgba(176,133,18,0.3);
+ border-left-color: var(--status-warn);
+ color: var(--status-warn);
+}
+.pf-result strong {
+ display: block;
+ margin-bottom: 4px;
+ font-size: 14px;
+}
+
+/* Threshold tracker */
+.threshold-chart { padding: 14px 0; }
+.threshold-row {
+ display: grid;
+ grid-template-columns: 90px 1fr 60px;
+ gap: 12px; align-items: center;
+ padding: 10px 0;
+ border-bottom: 1px solid var(--rule-soft);
+ font-size: 12.5px;
+}
+.threshold-row:last-child { border-bottom: none; }
+.threshold-row .tr-cycle {
+ font-weight: 700; color: var(--ink);
+}
+.threshold-row .tr-cycle small {
+ display: block;
+ color: var(--muted);
+ font-size: 10.5px; font-weight: 400;
+ margin-top: 2px;
+}
+.threshold-row .tr-bar {
+ height: 18px;
+ background: var(--rule-soft);
+ border-radius: 9px;
+ position: relative;
+ overflow: hidden;
+}
+.threshold-row .tr-bar-fill {
+ height: 100%;
+ background: linear-gradient(90deg, var(--navy), var(--gold));
+ border-radius: 9px;
+}
+.threshold-row .tr-marker {
+ position: absolute; top: -4px; bottom: -4px;
+ width: 2px; background: var(--status-ok);
+}
+.threshold-row .tr-marker.user {
+ background: var(--accent-blue);
+ width: 3px;
+}
+.threshold-row .tr-marker::after {
+ content: '';
+ position: absolute; top: -4px; left: -3px;
+ width: 8px; height: 8px;
+ background: inherit;
+ border-radius: 50%;
+}
+.threshold-row .tr-num {
+ text-align: right;
+ font-weight: 700; color: var(--navy);
+ font-family: 'DM Serif Display', serif;
+ font-size: 16px;
+}
+
+/* Readiness gates */
+.gate-card {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ padding: 14px 16px;
+ margin-bottom: 10px;
+}
+.gate-header {
+ display: flex; justify-content: space-between;
+ align-items: center; margin-bottom: 8px; gap: 10px;
+}
+.gate-header h5 {
+ font-size: 13.5px; font-weight: 700;
+ color: var(--ink);
+}
+.gate-status {
+ font-size: 10.5px;
+ padding: 3px 9px;
+ border-radius: 2px;
+ font-weight: 700;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ border: 1px solid;
+}
+.gate-status.ready {
+ background: var(--accent-green-bg);
+ color: var(--status-ok);
+ border-color: rgba(47,125,79,0.3);
+}
+.gate-status.partial {
+ background: var(--status-warn-bg);
+ color: var(--status-warn);
+ border-color: rgba(176,133,18,0.3);
+}
+.gate-status.notready {
+ background: var(--status-stop-bg);
+ color: var(--status-stop);
+ border-color: rgba(163,42,42,0.3);
+}
+.gate-status.unknown {
+ background: var(--surface-warm);
+ color: var(--muted);
+ border-color: var(--rule);
+}
+.gate-card p.help {
+ font-size: 11.5px;
+ color: var(--ink-soft);
+ margin-top: 6px;
+ line-height: 1.55;
+}
+
+/* Recommendations */
+.rec-card {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-left: 3px solid var(--status-risk);
+ border-radius: 2px;
+ padding: 14px 18px;
+ margin-bottom: 10px;
+}
+.rec-card.high { border-left-color: var(--status-stop); }
+.rec-card.medium { border-left-color: var(--status-risk); }
+.rec-card.low { border-left-color: var(--status-warn); }
+.rec-card .rec-head {
+ display: flex; gap: 10px; align-items: center;
+ margin-bottom: 6px; flex-wrap: wrap;
+}
+.rec-card .rec-head h5 {
+ font-size: 13.5px; font-weight: 700;
+ color: var(--ink);
+}
+.rec-card p {
+ font-size: 12.5px;
+ color: var(--ink-soft);
+ line-height: 1.6;
+ margin: 0;
+}
+.rec-card .rec-uplift {
+ font-size: 11.5px;
+ color: var(--status-ok);
+ margin-top: 6px;
+ font-weight: 600;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 17. LESSONS-LEARNED BANK
+ ═════════════════════════════════════════════════════════════════════ */
+.ll-filter {
+ display: flex; gap: 6px; flex-wrap: wrap;
+ margin-bottom: 16px;
+}
+.ll-filter button {
+ padding: 7px 14px;
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-radius: 16px;
+ cursor: pointer;
+ font-size: 11.5px; font-weight: 600;
+ color: var(--ink-soft);
+ transition: all 0.15s;
+ font-family: 'DM Sans', sans-serif;
+ letter-spacing: 0.01em;
+}
+.ll-filter button:hover {
+ border-color: var(--navy);
+ color: var(--ink);
+}
+.ll-filter button.active {
+ background: var(--navy);
+ border-color: var(--navy);
+ color: var(--paper);
+}
+.ll-card {
+ background: var(--surface);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ padding: 18px 20px;
+ margin-bottom: 10px;
+}
+.ll-card .ll-head {
+ display: flex; gap: 8px; align-items: center;
+ flex-wrap: wrap; margin-bottom: 10px;
+}
+.ll-card h5 {
+ font-family: 'DM Serif Display', serif;
+ font-size: 15px; font-weight: normal;
+ color: var(--ink);
+ letter-spacing: -0.005em;
+ line-height: 1.3;
+}
+.ll-card p {
+ font-size: 13.5px;
+ color: var(--ink-soft);
+ line-height: 1.7;
+ margin: 0;
+}
+.ll-card .ll-fix {
+ margin-top: 10px;
+ padding: 10px 14px;
+ background: var(--accent-green-bg);
+ border-left: 3px solid var(--status-ok);
+ border-radius: 2px;
+ font-size: 12.5px;
+ color: var(--ink);
+ line-height: 1.6;
+}
+.ll-card .ll-fix strong { color: var(--status-ok); font-weight: 700; }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 18. SITE FOOTER (matches about.html)
+ ═════════════════════════════════════════════════════════════════════ */
+.site-footer {
+ border-top: 1px solid var(--rule);
+ background: var(--bg);
+ padding: 32px;
+ margin-top: 56px;
+}
+.site-footer-inner {
+ max-width: 1600px; margin: 0 auto;
+ display: flex; justify-content: space-between; align-items: center;
+ flex-wrap: wrap; gap: 16px;
+ font-size: 12px; color: var(--muted);
+ letter-spacing: 0.01em;
+}
+.site-footer-logo {
+ font-family: 'DM Serif Display', serif;
+ font-size: 14px; color: var(--navy);
+}
+.site-footer-logo .ai { font-style: italic; color: var(--ink-soft); }
+.site-footer-links { display: flex; gap: 20px; }
+.site-footer-links a { color: var(--muted); }
+.site-footer-links a:hover { color: var(--navy); }
+
+/* ═════════════════════════════════════════════════════════════════════
+ 19. RESPONSIVE
+ ═════════════════════════════════════════════════════════════════════ */
+@media(max-width:880px) {
+ .site-header-inner { padding: 14px 20px; }
+ .site-nav { gap: 18px; }
+ .page-hero { padding: 36px 20px 24px; }
+ .page-hero-stat { padding: 14px 16px 14px 0; }
+ .back-bar { padding: 0 20px; }
+ .tab-bar { padding: 0 12px; }
+ .tab-btn { padding: 12px 14px; font-size: 12px; }
+ .content { padding: 22px 20px; }
+ .site-footer { padding: 24px 20px; }
+ .tg-controls, .score-panel { position: relative; max-height: none; top: 0; }
+ .site-footer-inner { flex-direction: column; align-items: flex-start; }
+}
+@media(max-width:480px) {
+ .site-nav a:not(.active) { display: none; }
+ .page-hero-title { font-size: 1.8rem; }
+ .page-hero-stats { display: grid; grid-template-columns: 1fr 1fr; }
+ .page-hero-stat { border-right: none; border-bottom: 1px solid var(--rule-soft); }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 20. UTILITY
+ ═════════════════════════════════════════════════════════════════════ */
+.mt-12 { margin-top: 12px; }
+.mt-18 { margin-top: 18px; }
+.mb-0 { margin-bottom: 0 !important; }
+.mb-12 { margin-bottom: 12px; }
+.text-c { text-align: center; }
+.muted { color: var(--muted); }
+.dim { color: var(--muted); }
+.gold { color: var(--accent-yellow); }
+.green { color: var(--status-ok); }
+.red { color: var(--status-stop); }
+.flex-row {
+ display: flex; gap: 10px;
+ align-items: center; flex-wrap: wrap;
+}
+.divider-soft {
+ height: 1px;
+ background: var(--rule-soft);
+ margin: 16px 0;
+}
+.kbd {
+ display: inline-block;
+ padding: 1px 7px;
+ background: var(--surface-warm);
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ font-size: 11px; font-family: monospace;
+ color: var(--navy);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+ 21. PRINT
+ ═════════════════════════════════════════════════════════════════════ */
+@media print {
+ .site-header, .back-bar, .tab-bar, .site-footer { display: none; }
+ .tab-content { display: block !important; }
+ body { background: #fff; }
+ .card, .form-section, .insight-card, .pitfall { box-shadow: none; }
+}
+/* === Dropdown nav (added by site assembly) === */
+.site-nav .has-dropdown { position:relative; }
+.dropdown-toggle {
+  background:none; border:0; cursor:pointer;
+  font-family:'DM Sans', sans-serif;
+  font-size:13px; font-weight:500;
+  color:var(--ink-soft);
+  letter-spacing:0.01em; padding:4px 0;
+  display:inline-flex; align-items:center; gap:4px;
+  transition:color 0.2s; position:relative;
+}
+.dropdown-toggle::after {
+  content:''; display:inline-block;
+  width:5px; height:5px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translateY(-2px);
+  margin-left:4px;
+}
+.dropdown-toggle:hover { color:var(--navy); }
+.dropdown-toggle.active { color:var(--navy); }
+.dropdown-toggle.active::before {
+  content:''; position:absolute;
+  left:0; right:14px; bottom:-2px;
+  height:2px; background:var(--gold);
+}
+.dropdown-menu {
+  position:absolute; top:100%; right:0;
+  min-width:240px; margin-top:8px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:2px; padding:6px;
+  box-shadow:0 8px 24px rgba(20,32,55,0.08);
+  opacity:0; visibility:hidden;
+  transform:translateY(-4px);
+  transition:opacity 0.15s, transform 0.15s, visibility 0.15s;
+  z-index:60; list-style:none;
+}
+.has-dropdown:hover .dropdown-menu,
+.has-dropdown:focus-within .dropdown-menu,
+.dropdown-menu:hover {
+  opacity:1; visibility:visible; transform:translateY(0);
+}
+.dropdown-menu a {
+  display:block; padding:8px 12px;
+  font-size:13px; color:var(--ink-soft);
+  border-radius:2px; letter-spacing:0.01em;
+  transition:all 0.12s;
+}
+.dropdown-menu a:hover { background:var(--surface-warm); color:var(--navy); }
+.dropdown-menu a.active { background:var(--surface-tint); color:var(--navy); font-weight:600; }
+.dropdown-menu a::after { content:none; }
+@media (max-width: 880px) { .has-dropdown { display:none; } }
+
+/* === Breadcrumb === */
+.breadcrumb {
+  max-width:1600px; margin:0 auto;
+  padding:14px 32px 0;
+  font-size:12px; color:var(--muted);
+  letter-spacing:0.02em;
+}
+.breadcrumb a {
+  color:var(--ink-soft);
+  border-bottom:1px dotted var(--rule);
+  padding-bottom:1px;
+}
+.breadcrumb a:hover { color:var(--navy); border-bottom-style:solid; }
+.breadcrumb .sep { color:var(--rule); margin:0 8px; user-select:none; }
+.breadcrumb .current { color:var(--ink); font-weight:500; }
+@media (max-width: 880px) { .breadcrumb { padding:10px 20px 0; } }
+
+/* === Related tools block === */
+.related-tools {
+  max-width:1600px; margin:48px auto 0;
+  padding:32px;
+  border-top:1px solid var(--rule);
+}
+.related-tools-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--navy); font-weight:600; margin-bottom:18px;
+}
+.related-tools-eyebrow::before {
+  content:''; display:inline-block;
+  width:18px; height:2px; background:var(--gold);
+}
+.related-tools h2 {
+  font-family:'DM Serif Display', serif;
+  font-size:1.4rem; line-height:1.2;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:18px;
+}
+.related-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:14px;
+}
+.related-card {
+  display:block;
+  padding:18px 22px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  transition:all 0.18s;
+  text-decoration:none;
+}
+.related-card:hover {
+  border-color:var(--navy);
+  box-shadow:0 2px 8px rgba(20,32,55,0.06);
+  transform:translateY(-1px);
+}
+.related-card-eyebrow {
+  font-size:10.5px; font-weight:700;
+  letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:6px;
+}
+.related-card-title {
+  font-family:'DM Serif Display', serif;
+  font-size:16px; line-height:1.25;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:6px;
+}
+.related-card-desc {
+  font-size:13px; color:var(--ink-soft);
+  line-height:1.55;
+}
+.related-card-arrow {
+  display:inline-block; margin-top:10px;
+  font-size:12px; color:var(--navy);
+  font-weight:600; letter-spacing:0.02em;
+}
+.related-card:hover .related-card-arrow { color:var(--ink); }
+@media (max-width: 880px) {
+  .related-tools { padding:24px 20px; }
+}
+
+</style>
+
+<script>
+/* Intel-gate early unlock check (prevents flash-of-overlay for return visitors) */
+(function(){try{
+  if(sessionStorage.getItem('tg_intel_gate_v1')==='40d69dde7a01b584997be1da8977932b7703e0a8e79ffdd564f44ee200a9e7ea'){
+    document.documentElement.removeAttribute('data-tg-intel-gate');
+  }
+}catch(e){}})();
+</script>
+<style data-source="intel-gate-overlay">
+/* Hide body while gate is locked; overlay stays visible */
+html[data-tg-intel-gate] body > *:not(#tg-intel-gate-overlay) {
+  visibility: hidden !important;
+}
+html[data-tg-intel-gate] body {
+  overflow: hidden;
+}
+
+/* Overlay (full-screen modal) */
+#tg-intel-gate-overlay {
+  position: fixed; inset: 0; z-index: 2147483647;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: #faf8f3;
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 80% -10%, rgba(0,63,127,0.06), transparent 60%),
+    radial-gradient(ellipse 800px 400px at 0% 100%, rgba(255,199,44,0.08), transparent 60%);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: #142037;
+  -webkit-font-smoothing: antialiased;
+  visibility: visible !important;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-card {
+  width: 100%; max-width: 440px;
+  background: #ffffff;
+  border: 1px solid #e8e2d1;
+  padding: 40px 36px 36px;
+  box-shadow: 0 24px 48px -24px rgba(20,32,55,0.18), 0 8px 16px -8px rgba(20,32,55,0.06);
+  border-radius: 2px;
+  position: relative;
+}
+#tg-intel-gate-overlay .tg-intel-gate-card::before {
+  content: ''; position: absolute; top: -1px; left: -1px;
+  width: 36px; height: 36px;
+  border-top: 2px solid #FFC72C;
+  border-left: 2px solid #FFC72C;
+}
+#tg-intel-gate-overlay .tg-intel-gate-card::after {
+  content: ''; position: absolute; bottom: -1px; right: -1px;
+  width: 36px; height: 36px;
+  border-bottom: 2px solid #FFC72C;
+  border-right: 2px solid #FFC72C;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-logo {
+  display: inline-flex; align-items: baseline; gap: 2px;
+  font-family: 'DM Serif Display', serif;
+  color: #003F7F;
+  letter-spacing: -0.01em;
+  font-size: 22px; line-height: 1;
+  text-decoration: none;
+  margin-bottom: 28px;
+}
+#tg-intel-gate-overlay .tg-intel-gate-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #FFC72C; margin: 0 1px 0 4px; transform: translateY(-1px);
+}
+#tg-intel-gate-overlay .tg-intel-gate-ai {
+  font-size: 22px; color: #142037; font-style: italic;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #003F7F; font-weight: 600; margin-bottom: 14px;
+}
+#tg-intel-gate-overlay .tg-intel-gate-eyebrow::before {
+  content: ''; display: inline-block; width: 24px; height: 2px;
+  background: #FFC72C;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-heading {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px; line-height: 1.15;
+  color: #142037; letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+#tg-intel-gate-overlay .tg-intel-gate-sub {
+  font-size: 14.5px; color: #3b4a66;
+  line-height: 1.55; margin: 0 0 24px;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-form {
+  display: flex; flex-direction: column; gap: 8px;
+}
+#tg-intel-gate-overlay .tg-intel-gate-label {
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #7a8497; font-weight: 600;
+}
+#tg-intel-gate-overlay .tg-intel-gate-form input {
+  width: 100%; padding: 12px 14px;
+  font-size: 15px; font-family: inherit;
+  background: #fdfaf2;
+  border: 1px solid #e8e2d1;
+  color: #142037;
+  border-radius: 2px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#tg-intel-gate-overlay .tg-intel-gate-form input:focus {
+  outline: none;
+  border-color: #003F7F;
+  box-shadow: 0 0 0 3px rgba(0,63,127,0.10);
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-error {
+  margin-top: 4px;
+  padding: 8px 12px;
+  background: #fdecec;
+  border-left: 3px solid #a32a2a;
+  color: #a32a2a;
+  font-size: 13px;
+  border-radius: 2px;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-btn {
+  margin-top: 12px;
+  padding: 12px 22px;
+  background: #003F7F; color: #ffffff;
+  border: 0; border-radius: 2px;
+  font-size: 14px; font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer; font-family: inherit;
+  transition: background 0.18s;
+}
+#tg-intel-gate-overlay .tg-intel-gate-btn:hover {
+  background: #002a55;
+}
+#tg-intel-gate-overlay .tg-intel-gate-btn:disabled {
+  opacity: 0.6; cursor: not-allowed;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-foot {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #f0ead9;
+  font-size: 12.5px;
+  color: #7a8497;
+}
+#tg-intel-gate-overlay .tg-intel-gate-foot a {
+  color: #003F7F; text-decoration: none;
+}
+#tg-intel-gate-overlay .tg-intel-gate-foot a:hover { color: #142037; }
+
+@media (max-width: 480px) {
+  #tg-intel-gate-overlay .tg-intel-gate-card { padding: 32px 24px 28px; }
+  #tg-intel-gate-overlay .tg-intel-gate-heading { font-size: 24px; }
+}
+</style>
+<script src="intel-gate.js" defer></script>
+</head>
+<body>
+
+<!-- ─── UNIFIED SITE HEADER (TrafficGrants.ai) ─── -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
+      TrafficGrants<span class="dot"></span><span class="ai">ai</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="about.html">About</a>
+      <a href="index.html#active-grants">Active Grants</a>
+      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">Tools</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="countermeasure-selectorv2.html" role="menuitem">Countermeasure Selector</a></li>
+          <li><a href="traffic-calming-program-tool.html" role="menuitem">Traffic Calming</a></li>
+        </ul>
+      </div>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle active" aria-haspopup="true">Grant Intelligence</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="ATP_Application_Pathway.html" class="active" role="menuitem">ATP Application Pathway</a></li>
+          <li><a href="atp-intelligence-module.html" role="menuitem">ATP Intelligence Module</a></li>
+          <li><a href="ss4a-intelligence-module.html" role="menuitem">SS4A Intelligence Module</a></li>
+          <li><a href="hsip-intelligence-module.html" role="menuitem">HSIP Intelligence Module</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<!-- ─── PAGE HERO ─── -->
+<section class="page-hero">
+ <div class="page-hero-eyebrow">ATP Cycle 8 · Pre-Application &amp; MPO Workbench</div>
+ <h1 class="page-hero-title">A self-assessment workbench for the Active Transportation Program.</h1>
+ <p class="page-hero-sub">A critical-path planner, timeline generator, and mock scoring tool calibrated to the 2027 ATP rubric and actual Cycle 8 Statewide (94 pts) and Small Urban/Rural (93 pts) cutoffs adopted Dec 3, 2026 — built for June 2027 MPO preparation and early Cycle 9 scoping.</p>
+ <div class="page-hero-stats">
+ <div class="page-hero-stat">
+ <div class="val">9 to 12 mo</div>
+ <div class="lbl">Critical Path</div>
+ </div>
+ <div class="page-hero-stat">
+ <div class="val">94 / 93</div>
+ <div class="lbl">Cy8 SW / SUR Cutoff</div>
+ </div>
+ <div class="page-hero-stat">
+ <div class="val">100 pts</div>
+ <div class="lbl">Scoring Rubric</div>
+ </div>
+ <div class="page-hero-stat">
+ <div class="val">Jun 2027</div>
+ <div class="lbl">Cy8 MPO Adoption</div>
+ </div>
+ <div class="page-hero-stat">
+ <div class="val">±3 pts</div>
+ <div class="lbl">Calibration Target</div>
+ </div>
+ </div>
+</section>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html">Home</a><span class="sep">/</span><span>Grant Intelligence</span><span class="sep">/</span><span class="current">ATP Application Pathway</span>
+</nav>
+
+<!-- BACK NAV -->
+<div class="back-bar">
+ <a href="https://trafficgrants.ai/" class="back-link">← TrafficGrants.ai</a>
+ <span class="sep">/</span>
+ <a href="atp-intelligence-module.html" class="back-link">ATP Intelligence Module</a>
+ <span class="sep">/</span>
+ <span class="crumb">Pre-Application Workbench</span>
+</div>
+
+<!-- TABS -->
+<div class="tab-bar">
+ <button class="tab-btn active" onclick="switchTab('start')">Getting Started</button>
+ <button class="tab-btn" onclick="switchTab('timeline')">Timeline Generator</button>
+ <button class="tab-btn" onclick="switchTab('scoring')">Mock Scoring Tool</button>
+ <button class="tab-btn" onclick="switchTab('lessons')">Lessons-Learned Bank</button>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 1: GETTING STARTED -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="tab-start" class="tab-content active">
+
+ <div class="card">
+ <div class="card-header">The 9–12 Month Critical Path <span class="badge">From NOFO to Submission</span></div>
+ <p class="lede">Competitive ATP applications aren't written in three months. The agencies that score 90+ have been working the project for the better part of a year: coordinating with Caltrans Districts, refining DAC qualification, building the engagement record, and locking down match commitments long before the narrative is drafted. Skip the early phases and you arrive at deadline week with gaps the rubric will punish.</p>
+
+ <div class="phase-track">
+ <div class="phase-block">
+ <div class="num">1</div>
+ <div class="name">Strategic Pursuit Decision</div>
+ <div class="when">9–12 mo out</div>
+ <div class="desc">Project shortlist, scoring self-assessment, council brief #1, executive sign-off to pursue, CIP alignment.</div>
+ </div>
+ <div class="phase-block">
+ <div class="num">2</div>
+ <div class="name">Early Coordination</div>
+ <div class="when">7–9 mo out</div>
+ <div class="desc">Caltrans District PDT scoping, MPO/RTPA touchpoint, RTP/RTIP consistency check, partner agency MOUs.</div>
+ </div>
+ <div class="phase-block">
+ <div class="num">3</div>
+ <div class="name">Technical Development</div>
+ <div class="when">4–7 mo out</div>
+ <div class="desc">DAC qualification worksheet, collision analysis, countermeasure design, environmental posture, ROW assessment.</div>
+ </div>
+ <div class="phase-block">
+ <div class="num">4</div>
+ <div class="name">Documentation Build-out</div>
+ <div class="when">2–4 mo out</div>
+ <div class="desc">SHS coordination forms, engineer's checklist, project estimate, plans/SOW, R/NI workplan, PPR, support letters.</div>
+ </div>
+ <div class="phase-block">
+ <div class="num">5</div>
+ <div class="name">Quality Assurance</div>
+ <div class="when">3–6 wk out</div>
+ <div class="desc">Internal review cycles, governing body resolution adoption, narrative QA against rubric, attachment audit.</div>
+ </div>
+ <div class="phase-block">
+ <div class="num">6</div>
+ <div class="name">Submission</div>
+ <div class="when">2 wk out</div>
+ <div class="desc">Final QC, Submittable upload rehearsal, contingency plan for portal issues, debrief request prepared.</div>
+ </div>
+ </div>
+
+ <div class="info-box">
+ <h4>Why 9–12 months</h4>
+ <p>The constraints aren't writing time: they're <strong>external lead times</strong>: Caltrans District concurrence (4–8 weeks), governing body resolution adoption (3–6 weeks given typical agendas), DLAE encroachment permit pre-coordination (4–6 weeks), and RTP/RTIP amendments if needed (often a regular cycle adoption). Stack those serially and you've burned 4+ months before you've written a paragraph of narrative.</p>
+ </div>
+ </div>
+
+ <!-- COORDINATION WORKSTREAMS -->
+ <div class="card">
+ <div class="card-header">Pre-Application Coordination Workstreams</div>
+ <p>Five external coordination tracks run in parallel. Treat each as having its own owner, deliverable, and lead time. The biggest application-killing surprises come from underestimating Caltrans District responsiveness or assuming RTP/RTIP consistency is automatic.</p>
+
+ <div class="grid-2">
+ <div class="insight-card blue">
+ <h4>Caltrans District Coordination <span class="tag tag-blue">PDT · Concurrence</span></h4>
+ <p><strong>What it is:</strong>Engaging the Caltrans District through the Project Development Team (PDT) process to confirm scope, design approach, and concurrence on the proposed approach: particularly important for any project on or adjacent to the State Highway System (SHS).</p>
+ <ul>
+ <li>Initial meeting with District Local Assistance Engineer (DLAE) within first 30 days of pursuit decision</li>
+ <li>PDT scoping memo documenting agreed scope and lead Division/Functional Unit assignments</li>
+ <li>Design concurrence on geometric layout if any work touches state right-of-way</li>
+ <li>Caltrans review of preliminary engineer's estimate for SHS work elements</li>
+ </ul>
+ <p style="margin-top:8px;"><strong>Typical lead time:</strong> 6–10 weeks for first concurrence touch; longer if District workload is high.</p>
+ </div>
+
+ <div class="insight-card orange">
+ <h4>SHS Coordination Forms <span class="tag tag-orange">If SHS Touched</span></h4>
+ <p><strong>When required:</strong>Any project element within state right-of-way, on a state-owned facility, or affecting a state intersection. Required before submission, not after award.</p>
+ <ul>
+ <li><strong>Caltrans concurrence letter</strong>on project scope, signed by District Director or designee</li>
+ <li><strong>DLAE sign-off</strong>on engineer's checklist (Attachment B) for any SHS components</li>
+ <li><strong>Encroachment permit pre-coordination</strong>: early discussions on permit requirements, not the permit itself; reduces post-award delivery risk and signals deliverability to evaluators</li>
+ <li><strong>State-only vs. federal-aid funding designation</strong>request, if applicable</li>
+ </ul>
+ <p style="margin-top:8px;"><strong>Common failure mode:</strong>Discovering at month 8 that a curb extension touches the SHS and the District hasn't been engaged. Re-scoping mid-application is a score-killer in Q7 (scope consistency).</p>
+ </div>
+
+ <div class="insight-card teal">
+ <h4>CTC Coordination &amp; Submittable Portal</h4>
+ <p><strong>What it is:</strong>Direct engagement with California Transportation Commission staff for technical assistance, debrief calls (post-cycle), and portal mechanics.</p>
+ <ul>
+ <li><strong>Workshop attendance</strong>: CTC holds three regional workshops (Northern, Central, Southern) plus central workshops; attendance is informal but signals serious pursuit</li>
+ <li><strong>Submittable training</strong>: typically 8–10 weeks before deadline; covers application form mechanics, attachment limits, file formats</li>
+ <li><strong>PSR-equivalent training</strong>for projects requiring Project Study Report content</li>
+ <li><strong>Debrief request</strong>from the prior cycle if you submitted before: contact the assigned ATP coordinator with Application ID and cycle number</li>
+ </ul>
+ <p style="margin-top:8px;"><strong>Submission portal:</strong>All applications go through Submittable. Account creation, file size limits, and required metadata are non-trivial; do not leave portal mechanics for the last week.</p>
+ </div>
+
+ <div class="insight-card purple">
+ <h4>MPO / RTPA Coordination</h4>
+ <p><strong>What it is:</strong>Engagement with the regional planning agency on regional ranking, supplemental application requirements, and Regional Transportation Plan / Regional Transportation Improvement Program consistency.</p>
+ <ul>
+ <li><strong>Regional ranking process</strong>: large MPOs run their own regional component; some require supplemental questions in addition to the statewide application</li>
+ <li><strong>RTP consistency letter or excerpt</strong>showing the project is reflected in the adopted Regional Transportation Plan / Sustainable Communities Strategy</li>
+ <li><strong>RTIP programming check</strong>: confirm the project is programmed (or amendable) in the regional improvement program; some regions require RTIP amendment before allocation</li>
+ <li><strong>Regional DAC definition</strong>: some MPOs have CTC-approved alternate DAC definitions (e.g., "Equity Priority Communities") that may better fit the project area than statewide tools</li>
+ </ul>
+ <p style="margin-top:8px;"><strong>Common failure mode:</strong>Submitting a regional supplemental application late and being deemed "unresponsive": projects have been rejected for this in past cycles even with strong statewide scores.</p>
+ </div>
+
+ <div class="insight-card yellow">
+ <h4>Local Assistance Procedures Manual (LAPM) Alignment</h4>
+ <p><strong>What it is:</strong>Confirming the agency can deliver an ATP project under the federal-aid framework documented in the Caltrans LAPM. ATP projects with $1M+ in capital construction must be federal-aid eligible unless state-only is granted.</p>
+ <ul>
+ <li><strong>Master Agreement</strong>in place between agency and State (LAPM Chapter 4); if not, partner with an agency that has one</li>
+ <li><strong>Baseline Agreement</strong>required for projects $25M+ total or $10M+ ATP funds (LAPM §28)</li>
+ <li><strong>Federal-aid project funding chapter</strong>review; certain elements are not federal-aid eligible and must be stripped or state-only</li>
+ <li><strong>Allocation timing</strong>: the proposed CTC allocation dates must fall within the cycle's available fund years; this drives schedule design</li>
+ <li><strong>NEPA scope</strong>: federal-aid triggers NEPA in addition to CEQA; build the time in</li>
+ </ul>
+ <p style="margin-top:8px;"><strong>Reference:</strong>LAPM Chapters 4, 5, 22, 23, and Appendix L of the ATP Guidelines.</p>
+ </div>
+
+ <div class="insight-card green">
+ <h4>Internal Agency Coordination</h4>
+ <p><strong>What it is:</strong>The internal lift: getting the elected body, finance, legal, and operations on board. This is where most agencies under-budget time, then scramble at the end.</p>
+ <ul>
+ <li><strong>Council/board briefing #1</strong>: informational, ~6–8 months before deadline, securing pursuit authorization</li>
+ <li><strong>CIP alignment</strong>: confirming the project is programmed in the Capital Improvement Program with placeholder match funds</li>
+ <li><strong>Match funding identification</strong>: finance department confirms source, amount, fiscal year availability</li>
+ <li><strong>Council/board briefing #2 + resolution</strong>: formal authorization to apply, typically 4–8 weeks before deadline depending on agenda cadence</li>
+ <li><strong>Executive sign-offs</strong>: Public Works Director, City/County Manager, Risk/Legal as applicable</li>
+ <li><strong>Communications/PIO loop</strong>: for engagement materials, public meeting flyers, social posts</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <!-- PRE-SUBMITTAL CHECKLIST -->
+ <div class="card" id="checklist-card">
+ <div class="card-header">Pre-Submittal Documentation Checklist <span class="badge">Interactive</span></div>
+ <p>Click each item to mark complete. Progress is tracked locally for the session. The checklist consolidates required and strongly-recommended attachments across the 2027 ATP application packet, supplemental MPO requirements, and internal-agency artifacts.</p>
+
+ <div class="grid-2">
+ <div>
+ <h4 style="font-family:'DM Serif Display',serif; font-size:16px; color:var(--navy); margin:8px 0 10px; padding-bottom:5px; border-bottom:1px solid var(--rule);">Application Attachments (Required)</h4>
+ <div class="checklist" id="checklist-required">
+ <!-- populated by JS -->
+ </div>
+ </div>
+ <div>
+ <h4 style="font-family:'DM Serif Display',serif; font-size:16px; color:var(--navy); margin:8px 0 10px; padding-bottom:5px; border-bottom:1px solid var(--rule);">Strongly-Recommended &amp; Internal</h4>
+ <div class="checklist" id="checklist-recommended">
+ <!-- populated by JS -->
+ </div>
+ </div>
+ </div>
+
+ <div class="alert-box" style="margin-top:18px;">
+ <h4>DAC Qualification Tools: 2027 Cycle Change</h4>
+ <p>For Cycle 8 (2027 ATP), the accepted DAC qualifying tools are: <strong>CalEnviroScreen 4.0</strong> (score ≥ 40.05), <strong>Median Household Income</strong> (&lt; 80% statewide; statewide MHI for 2020–24 ACS = $99,122, threshold = $79,297.60), <strong>Healthy Places Index 3.0</strong> (≤ 25th percentile), <strong>National School Lunch Program</strong> (≥ 75% FRPM eligibility, project within 2 mi of school), <strong>Federally Recognized Tribal Lands</strong>, and <strong>Other</strong> (regional definitions, requires CTC pre-approval). The <strong>Climate and Economic Justice Screening Tool (CEJST)</strong>and <strong>USDOT Equitable Transportation Community Explorer</strong>were removed from the Cycle 8 rubric: applications using only these tools will not qualify.</p>
+ </div>
+ </div>
+
+ <!-- COMMON PITFALLS -->
+ <div class="card">
+ <div class="card-header">Common Procedural Pitfalls &amp; Rejection Triggers</div>
+ <p>Patterns that recur across cycles. Most are procedural: they don't reflect a bad project, they reflect missed mechanics. Each is paired with the prevention.</p>
+
+ <div class="pitfall">
+ <div class="num">1</div>
+ <div>
+ <h5>Regional supplemental application not submitted (or submitted late)</h5>
+ <p>MTC and several other large MPOs require a supplemental application in addition to the statewide application. Projects that miss the supplemental are deemed "unresponsive" and disqualified from the regional component: even with high statewide scores. Two Bay Area projects were dropped for exactly this reason in Cycle 7.</p>
+ <span class="fix"><strong>Prevention:</strong>Identify your MPO's supplemental requirements within the first 30 days. Treat supplemental and statewide as a single application package.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">2</div>
+ <div>
+ <h5>DAC qualification using a removed or non-accepted tool</h5>
+ <p>Applications relying solely on CEJST or USDOT ETC for DAC qualification will lose all 10 DAC points in Cycle 8. The Cycle 8 rubric removed both tools. Projects that previously qualified under those frameworks need to re-qualify under one of the accepted alternatives.</p>
+ <span class="fix"><strong>Prevention:</strong>Run the DAC worksheet against all five accepted tools (CES 4.0, MHI, HPI 3.0, NSLP, Tribal Lands) and pick the one with the strongest severity sub-score.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">3</div>
+ <div>
+ <h5>Influence area defined too broadly relative to project scope</h5>
+ <p>Q3 (Reduce Collisions) requires the project's "influence area" to be reasonable: defined by the rubric as ~250 feet for a new traffic signal, the corridor itself for road diets, etc. Applicants who claim a 1-mile influence area for a single intersection improvement lose substantial points. Evaluators are explicitly instructed to test reasonableness.</p>
+ <span class="fix"><strong>Prevention:</strong>Use the TIMS ATP Tool's default influence area suggestions or document why your defined area is appropriate based on the countermeasure type.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">4</div>
+ <div>
+ <h5>Pro-forma public engagement that doesn't change the project</h5>
+ <p>Q4 evaluators look for evidence that engagement actually shaped the project. A handful of social media posts and a single open house typically scores 3–5 out of 10. Evidence of multi-channel outreach, language access, and design changes driven by community input scores 8–10.</p>
+ <span class="fix"><strong>Prevention:</strong>Document at least three rounds of engagement, multiple channels (in-person, online, intercept surveys), and a "what we heard / what we changed" matrix.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">5</div>
+ <div>
+ <h5>Generic "walking and biking are healthy" need statement</h5>
+ <p>Q2 (Statement of Need) explicitly warns evaluators against accepting generic claims. The rubric requires <em>local</em>public health data tied to specific community concerns: state or national data is "not sufficient." Applications that lean on generic mode-shift benefits cap out around 12–15 of 38 points.</p>
+ <span class="fix"><strong>Prevention:</strong>Pull project-area data: HPI 3.0 sub-indicators, county health rankings, school FRPM rates, locally-collected walk/bike counts.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">6</div>
+ <div>
+ <h5>Engineer's checklist (Attachment B) missing DLAE signature for SHS work</h5>
+ <p>Any project element on or affecting the State Highway System requires DLAE sign-off on the engineer's checklist. Submissions arriving without this signature are flagged in evaluation. Some are rejected outright; others have points deducted in Q7.</p>
+ <span class="fix"><strong>Prevention:</strong>Schedule the DLAE walk-through 8 weeks before deadline; pad 2 weeks for revisions.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">7</div>
+ <div>
+ <h5>Match commitment is verbal or "in the CIP" without a resolution</h5>
+ <p>Cash match must be documented. A line item in the CIP is necessary but not sufficient for full leveraging points. Evaluators want a board/council resolution committing the funds, or in lieu of that, an executive letter signed by the agency CFO.</p>
+ <span class="fix"><strong>Prevention:</strong>Sequence the council resolution to address both <em>authorization to apply</em>and <em>match commitment</em>in a single agenda item.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">8</div>
+ <div>
+ <h5>NEPA / CEQA posture unclear or under-described</h5>
+ <p>Project readiness is increasingly important as a tiebreaker. Applications that describe environmental status as "to be initiated" or leave the section ambiguous lose readiness points and trigger evaluator concerns about deliverability within the cycle's allocation window.</p>
+ <span class="fix"><strong>Prevention:</strong>Have a written environmental approach (categorical exemption rationale, expected NEPA class, anticipated technical studies) before submission, even if clearance isn't yet obtained.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">9</div>
+ <div>
+ <h5>Cost estimate inconsistencies between Attachments F, H, and narrative</h5>
+ <p>The project estimate (Att. F), plans/SOW (Att. H), and narrative cost references must reconcile. Evaluators flag mismatches: even small ones: as scope consistency failures. Q7 points are lost not because the estimate is wrong, but because three documents disagree.</p>
+ <span class="fix"><strong>Prevention:</strong>Designate one estimate as canonical (Attachment F) and force-reconcile every other document against it 2 weeks before submission.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">10</div>
+ <div>
+ <h5>Combined I/NI projects without distinct NI workplan</h5>
+ <p>Combined Infrastructure + Non-Infrastructure projects must include a credible NI workplan (Attachment G or equivalent) showing the NI program is new (not a continuation), tied to the infrastructure benefits, and includes evaluation/sustainability plans. Weak NI workplans drag down otherwise strong infrastructure applications.</p>
+ <span class="fix"><strong>Prevention:</strong>Have NI partner identified by month 4 and workplan drafted by month 7.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">11</div>
+ <div>
+ <h5>Submittable portal upload failures in the final 48 hours</h5>
+ <p>File size limits, attachment count caps, and naming conventions cause last-minute failures. The Submittable portal does not accept submissions after the deadline timestamp: there is no grace period, and "system was slow" is not a recognized excuse.</p>
+ <span class="fix"><strong>Prevention:</strong>Run a full upload rehearsal 7 days before deadline. Confirm file naming matches the application's required convention. Submit at least 24 hours early.</span>
+ </div>
+ </div>
+
+ <div class="pitfall">
+ <div class="num">12</div>
+ <div>
+ <h5>Past ATP project delivery failures not acknowledged</h5>
+ <p>The CTC may deduct points for failure to deliver any phase of an ATP project programmed in a prior cycle. Applications that ignore this risk a downward adjustment. Acknowledging the issue: and explaining what's changed: is more credible than silence.</p>
+ <span class="fix"><strong>Prevention:</strong>Audit prior ATP awards before submission. If delivery slipped, address it directly in Q7 (or wherever fits the rubric category) with corrective actions.</span>
+ </div>
+ </div>
+ </div>
+
+</div><!-- /tab-start -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 2: TIMELINE GENERATOR -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="tab-timeline" class="tab-content">
+
+ <div class="card">
+ <div class="card-header">Dynamic Timeline Generator <span class="badge">Live</span></div>
+ <p class="lede">Enter your start date, the submission deadline, your project's complexity flags, and your agency's typical governance cadence. The tool back-schedules every critical task by dependency, classifies each task's status, and renders a top-level readiness verdict. Tweak any input and the schedule recalculates instantly. Export the full task list as an .ics calendar file for your team.</p>
+ </div>
+
+ <div class="tg-grid">
+
+ <!-- LEFT: CONTROLS -->
+ <div class="tg-controls">
+ <div class="tg-section">
+ <h4>Schedule Anchors</h4>
+ <div class="tg-field">
+ <label for="tg-start">Start Date <small style="color:var(--muted);">(when you begin working)</small></label>
+ <input type="date" id="tg-start" />
+ </div>
+ <div class="tg-field">
+ <label for="tg-deadline">Submission Deadline</label>
+ <input type="date" id="tg-deadline" value="2026-06-22" />
+ </div>
+ <div class="tg-btn-row">
+ <button class="tg-btn" onclick="generateTimeline(true)">What if I started today?</button>
+ </div>
+ <div class="tg-btn-row">
+ <button class="tg-btn secondary" onclick="generateTimeline(false)">Recalculate</button>
+ </div>
+ </div>
+
+ <div class="tg-section">
+ <h4>Project Complexity Flags</h4>
+ <div class="tg-toggle-row">
+ <div class="toggle-label">SHS involvement<small>Project touches State Highway System</small></div>
+ <div class="tg-toggle on" data-flag="shs" onclick="toggleFlag(this)"></div>
+ </div>
+ <div class="tg-toggle-row">
+ <div class="toggle-label">DAC qualification needed<small>Adds DAC worksheet + supporting docs</small></div>
+ <div class="tg-toggle on" data-flag="dac" onclick="toggleFlag(this)"></div>
+ </div>
+ <div class="tg-toggle-row">
+ <div class="toggle-label">Environmental clearance required<small>NEPA/CEQA work needs scheduling</small></div>
+ <div class="tg-toggle on" data-flag="environmental" onclick="toggleFlag(this)"></div>
+ </div>
+ <div class="tg-toggle-row">
+ <div class="toggle-label">Council/Board resolution required<small>Authorization to apply + match</small></div>
+ <div class="tg-toggle on" data-flag="resolution" onclick="toggleFlag(this)"></div>
+ </div>
+ <div class="tg-toggle-row">
+ <div class="toggle-label">Combined I/NI project<small>Adds NI workplan track</small></div>
+ <div class="tg-toggle" data-flag="ni" onclick="toggleFlag(this)"></div>
+ </div>
+ <div class="tg-toggle-row">
+ <div class="toggle-label">MPO supplemental application<small>Required by some large MPOs</small></div>
+ <div class="tg-toggle on" data-flag="mpo" onclick="toggleFlag(this)"></div>
+ </div>
+ <div class="tg-toggle-row">
+ <div class="toggle-label">RTP/RTIP amendment needed<small>Project not currently programmed</small></div>
+ <div class="tg-toggle" data-flag="rtip" onclick="toggleFlag(this)"></div>
+ </div>
+ </div>
+
+ <div class="tg-section">
+ <h4>Agency Governance Cadence</h4>
+ <div class="tg-field">
+ <label for="tg-council">Council/Board meeting frequency</label>
+ <select id="tg-council">
+ <option value="weekly">Weekly</option>
+ <option value="biweekly" selected>Bi-weekly (every 2 weeks)</option>
+ <option value="monthly">Monthly</option>
+ <option value="quarterly">Quarterly</option>
+ </select>
+ </div>
+ <div class="tg-field">
+ <label for="tg-caltrans">Caltrans District responsiveness</label>
+ <select id="tg-caltrans">
+ <option value="fast">Fast (responsive District)</option>
+ <option value="normal" selected>Normal</option>
+ <option value="slow">Slow (high-workload District)</option>
+ </select>
+ </div>
+ <div class="tg-field">
+ <label for="tg-internal">Internal review cycle</label>
+ <select id="tg-internal">
+ <option value="short">Short (1 week)</option>
+ <option value="normal" selected>Normal (2 weeks)</option>
+ <option value="long">Long (3+ weeks)</option>
+ </select>
+ </div>
+ </div>
+
+ <div class="tg-section">
+ <h4>Export Calendar</h4>
+ <div class="tg-field">
+ <label for="tg-owner-filter">Filter by owner</label>
+ <select id="tg-owner-filter">
+ <option value="">All owners</option>
+ </select>
+ </div>
+ <div class="tg-btn-row">
+ <button class="tg-btn full" onclick="exportICS()">Download .ics calendar file</button>
+ </div>
+ <p style="font-size:11px; color:var(--muted); margin-top:8px; line-height:1.5;">Compatible with Outlook, Google Calendar, and Apple Calendar. Each task becomes an event with start date, deadline, owner, and deliverable in the description.</p>
+ </div>
+ </div>
+
+ <!-- RIGHT: OUTPUT -->
+ <div class="tg-output">
+
+ <div id="verdict-banner" class="verdict-banner feasible">
+ <div class="v-text">
+ <h3>Submission feasible</h3>
+ <p>Click "Recalculate" to generate your timeline.</p>
+ </div>
+ </div>
+
+ <div class="status-tally">
+ <div class="tally-cell ot"><div class="n" id="tally-ot">0</div><div class="l">On Track</div></div>
+ <div class="tally-cell ti"><div class="n" id="tally-ti">0</div><div class="l">Tight</div></div>
+ <div class="tally-cell ar"><div class="n" id="tally-ar">0</div><div class="l">At Risk</div></div>
+ <div class="tally-cell nf"><div class="n" id="tally-nf">0</div><div class="l">Not Feasible</div></div>
+ </div>
+
+ <div class="card" style="padding:20px; margin-bottom:18px;">
+ <div class="card-header" style="margin-bottom:12px;">Task List <span class="badge" id="task-count-badge">0 tasks</span></div>
+ <div class="task-list" id="task-list">
+ <div style="padding:30px; text-align:center; color:var(--muted); font-size:13px;">Click "Recalculate" or "What if I started today?" to generate your timeline.</div>
+ </div>
+ </div>
+
+ <div class="card" style="padding:20px;">
+ <div class="card-header" style="margin-bottom:6px;">Gantt View</div>
+ <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:0;">Week-by-week visualization. Each bar shows when the task should start and complete. The vertical gold marker is the submission deadline; the cyan marker is "today."</p>
+ <div class="gantt-wrap">
+ <div id="gantt-grid"></div>
+ </div>
+ </div>
+
+ </div><!-- /tg-output -->
+
+ </div><!-- /tg-grid -->
+
+</div><!-- /tab-timeline -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 3: MOCK SCORING TOOL -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="tab-scoring" class="tab-content">
+
+ <div class="card">
+ <div class="card-header">Mock Scoring Tool <span class="badge">Cycle 8 Calibrated</span></div>
+ <p class="lede">A mock evaluator. Walks through the 2027 ATP rubric question by question, scores your application section by section, and surfaces the weak spots. Calibrated against Cycle 7 awards (top score 96, statewide cutoff 96, Small Urban &amp; Rural cutoff 95) so a known awarded project should land within ±3 points of its actual evaluator score. Subjective by design: the goal is rapid self-assessment, not a substitute for the formal evaluator process.</p>
+
+ <div class="info-box">
+ <h4>How calibration works</h4>
+ <p>Each rubric sub-element is mapped to a small set of inputs that aggregate to the published point bands. Where the rubric awards 4 points for "clearly and convincingly" and 3 points for "addresses at least three of the following," the inputs reflect the underlying evidence requirements. Calibration was anchored to four Cycle 7 awarded large-infrastructure projects (Visalia Beyond the Lanes ≈ 96; Stanislaus Church Street ≈ 96; Covelo/Round Valley SRTS = 95; Tecopa Bike/Ped = 95) and the published rubrics for 2027.</p>
+ </div>
+ </div>
+
+ <!-- PRE-FLIGHT CHECK -->
+ <div class="preflight" id="preflight-card">
+ <h3>Pre-Flight Check <span style="font-family:'DM Sans',sans-serif; font-size:13px; color:var(--ink-soft); font-weight:400;">5 questions, 30 seconds</span></h3>
+ <div class="pf-sub">Catch disqualifying issues before investing time in the full intake. If any of these come back as "no," reconsider whether to pursue this cycle or partner with an eligible agency.</div>
+
+ <div class="pf-q" data-pf="1">
+ <div class="pf-text"><strong>Q1.</strong>Is your applicant agency on the ATP eligibility list? (cities, counties, MPOs, RTPAs, transit agencies, public schools/districts, tribal governments, natural resources/public lands agencies, or Caltrans)</div>
+ <div class="pf-options"><button onclick="pfSet(1,true)">Yes</button><button onclick="pfSet(1,false)">No / Unsure</button></div>
+ </div>
+ <div class="pf-q" data-pf="2">
+ <div class="pf-text"><strong>Q2.</strong>Will the project's <em>primary</em>purpose and benefit be active transportation (walking, biking, rolling)? Motor-vehicle or transit-primary projects are not ATP-eligible.</div>
+ <div class="pf-options"><button onclick="pfSet(2,true)">Yes</button><button onclick="pfSet(2,false)">No / Mixed</button></div>
+ </div>
+ <div class="pf-q" data-pf="3">
+ <div class="pf-text"><strong>Q3.</strong>Can your team realistically submit a complete application by June 22, 2026? (Includes all required attachments, governing body resolution, DLAE sign-off if SHS.)</div>
+ <div class="pf-options"><button onclick="pfSet(3,true)">Yes</button><button onclick="pfSet(3,false)">No / Doubtful</button></div>
+ </div>
+ <div class="pf-q" data-pf="4">
+ <div class="pf-text"><strong>Q4.</strong>If your project's total cost is $25M+ or ATP request is $10M+, can your agency execute a Project Baseline Agreement with Caltrans?</div>
+ <div class="pf-options"><button onclick="pfSet(4,true)">Yes / N/A (smaller project)</button><button onclick="pfSet(4,false)">No / Unsure</button></div>
+ </div>
+ <div class="pf-q" data-pf="5">
+ <div class="pf-text"><strong>Q5.</strong>Does your agency have a current Master Agreement with the State, or are you partnered with an agency that does?</div>
+ <div class="pf-options"><button onclick="pfSet(5,true)">Yes</button><button onclick="pfSet(5,false)">No</button></div>
+ </div>
+
+ <div class="pf-result" id="pf-result" style="display:none;"></div>
+ </div>
+
+ <!-- PROJECT CATEGORY -->
+ <div class="form-section">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum"></span>Project Category</h3>
+ <div class="fs-meta">Selecting the category sets the rubric and total point ceiling.</div>
+ </div>
+ </div>
+ <div class="form-row">
+ <label>Category</label>
+ <select id="proj-category" onchange="onCategoryChange()">
+ <option value="large">Large Infrastructure (ATP request $10M+): 100 points</option>
+ <option value="medium">Medium Infrastructure (ATP $3M–$10M): 100 points</option>
+ <option value="small">Small Infrastructure (ATP &lt; $3M): 100 points</option>
+ <option value="ni">Non-Infrastructure only: 100 points</option>
+ <option value="plan">Plan: 100 points</option>
+ </select>
+ </div>
+ <div class="form-row">
+ <label>Project name <small>(optional, for your reference)</small></label>
+ <input type="text" id="proj-name" placeholder="e.g., Main Street Active Transportation Corridor" />
+ </div>
+ </div>
+
+ <div class="score-grid">
+
+ <!-- LEFT: FORM SECTIONS -->
+ <div class="score-form">
+
+ <!-- Q1 DAC -->
+ <div class="form-section" id="fs-q1">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum">Q1.</span>Disadvantaged Communities</h3>
+ <div class="fs-meta">Direct Benefit (evaluator) + Project Location + Severity (CTC-calculated)</div>
+ </div>
+ <div class="fs-points"><span id="q1-score">0</span><small>/10</small></div>
+ </div>
+
+ <div class="form-row">
+ <label>Does the project qualify as benefiting a Disadvantaged Community?</label>
+ <select id="q1-qualifies" onchange="updateScore()">
+ <option value="no">No: does not qualify</option>
+ <option value="yes" selected>Yes: qualifies under one of the accepted tools</option>
+ </select>
+ </div>
+
+ <div id="q1-conditional">
+ <div class="form-row">
+ <label>Which DAC qualifying tool? <small>(2027 cycle accepts only these)</small></label>
+ <select id="q1-tool" onchange="updateScore()">
+ <option value="ces" selected>CalEnviroScreen 4.0 (≥ 40.05 percentile)</option>
+ <option value="mhi">Median Household Income (&lt; 80% statewide / &lt; $79,297.60)</option>
+ <option value="hpi">Healthy Places Index 3.0 (≤ 25th percentile)</option>
+ <option value="nslp">National School Lunch Program (≥ 75% FRPM)</option>
+ <option value="tribal">Federally Recognized Tribal Lands</option>
+ <option value="other">Other / Regional Definition (CTC pre-approval)</option>
+ </select>
+ <div class="help">CEJST and USDOT ETC are no longer accepted in Cycle 8.</div>
+ </div>
+
+ <div class="form-row">
+ <label>How severely disadvantaged is the community? <small>(drives auto-calculated severity sub-score)</small></label>
+ <select id="q1-severity" onchange="updateScore()">
+ <option value="extreme">Extreme severity (e.g., CES ≥ 80%, MHI &lt; 50% state, HPI ≤ 5%, NSLP ≥ 90%)</option>
+ <option value="high" selected>High severity (e.g., CES 60–80%, MHI 50–65%, HPI 5–15%, NSLP 80–90%)</option>
+ <option value="moderate">Moderate severity (just above threshold)</option>
+ <option value="tribal">Tribal Lands (full points automatic)</option>
+ </select>
+ </div>
+
+ <div class="form-row">
+ <label>Direct Benefit narrative quality (Part C, evaluator-scored, 0–4 pts)</label>
+ <div class="scale-row" data-scale="q1-direct">
+ <button class="scale-btn" data-v="0" onclick="setScale(this)">0<small>None / weak</small></button>
+ <button class="scale-btn" data-v="1" onclick="setScale(this)">1<small>Minimal</small></button>
+ <button class="scale-btn" data-v="2" onclick="setScale(this)">2<small>Addresses 2</small></button>
+ <button class="scale-btn" data-v="3" onclick="setScale(this)">3<small>Addresses 3+</small></button>
+ <button class="scale-btn active" data-v="4" onclick="setScale(this)">4<small>Clear &amp; convincing</small></button>
+ </div>
+ <div class="help">4 pts: Clearly and convincingly addresses all of: meets DAC need, closes gap/connection, physical access, requested/supported by DAC, AND attachments show evidence of thorough engagement.</div>
+ </div>
+
+ <div class="form-row">
+ <label>Have you provided the required maps and DAC identification documentation? <small>(Part A &amp; B, 0 pts but required)</small></label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q1-map" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Map of project boundaries, DAC boundaries, access points, destinations</span></div>
+ <div class="cb-item checked" data-cb="q1-id" onclick="toggleCB(this)"><div class="cb-mark"></div><span>DAC identification doc with all affected Census Tract/Block Group/Place numbers</span></div>
+ <div class="cb-item" data-cb="q1-displacement" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Anti-displacement analysis or explanation of why not applicable</span></div>
+ <div class="cb-item" data-cb="q1-engagement" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Documentation of DAC community engagement / request / support</span></div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Q2 INCREASE USERS -->
+ <div class="form-section" id="fs-q2">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum">Q2.</span>Potential to Increase Walking, Biking &amp; Rolling</h3>
+ <div class="fs-meta">Statement of Need + Addressing the Need. Largest single section.</div>
+ </div>
+ <div class="fs-points"><span id="q2-score">0</span><small>/<span id="q2-max">38</span></small></div>
+ </div>
+
+ <div class="form-row">
+ <label>Statement of Need: which elements are documented with project-specific data?</label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q2-context" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Community context (urban/rural/suburban, history, socioeconomic)</span></div>
+ <div class="cb-item checked" data-cb="q2-destinations" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Specific destinations and connectivity gaps the project closes</span></div>
+ <div class="cb-item checked" data-cb="q2-modeshift" onclick="toggleCB(this)"><div class="cb-mark"></div><span>How the project will increase walking/biking (mode shift logic)</span></div>
+ <div class="cb-item" data-cb="q2-mobility" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Lack of mobility: limited access to cars/bikes/transit demonstrated</span></div>
+ <div class="cb-item" data-cb="q2-health-local" onclick="toggleCB(this)"><div class="cb-mark"></div><span><strong>Local</strong>public health data (project-area level, not state/national)</span></div>
+ <div class="cb-item" data-cb="q2-vulnerable" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Needs of vulnerable users (children, older adults, persons w/ disabilities)</span></div>
+ </div>
+ </div>
+
+ <div class="form-row">
+ <label>How does the project address the need? <small>(check all that apply)</small></label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q2-addr-gap" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Closes a documented gap in the network</span></div>
+ <div class="cb-item" data-cb="q2-addr-newroute" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Creates new safe routes</span></div>
+ <div class="cb-item" data-cb="q2-addr-barrier" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Removes a barrier to mobility (highway crossing, rail, freeway, etc.)</span></div>
+ <div class="cb-item checked" data-cb="q2-addr-quality" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Improves quality of existing facility (separated bikeway, ADA, lighting)</span></div>
+ <div class="cb-item" data-cb="q2-addr-counts" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Pre-project user count baseline established</span></div>
+ <div class="cb-item" data-cb="q2-addr-ages" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Design serves all ages and abilities (Class IV, protected intersections, etc.)</span></div>
+ </div>
+ </div>
+
+ <div class="form-row">
+ <label>Overall narrative quality for Q2 (evaluator subjective dimension)</label>
+ <div class="scale-row" data-scale="q2-quality">
+ <button class="scale-btn" data-v="0" onclick="setScale(this)">0<small>Weak</small></button>
+ <button class="scale-btn" data-v="1" onclick="setScale(this)">1<small>Generic</small></button>
+ <button class="scale-btn" data-v="2" onclick="setScale(this)">2<small>Adequate</small></button>
+ <button class="scale-btn active" data-v="3" onclick="setScale(this)">3<small>Strong</small></button>
+ <button class="scale-btn" data-v="4" onclick="setScale(this)">4<small>Exceptional</small></button>
+ </div>
+ <div class="help">Strong/exceptional narratives use specific data, photos, maps, and a clear logical chain from need → design → outcome. Generic claims about walking/biking benefits are explicitly penalized by the rubric.</div>
+ </div>
+ </div>
+
+ <!-- Q3 SAFETY -->
+ <div class="form-section" id="fs-q3">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum">Q3.</span>Potential to Reduce Fatalities &amp; Injuries</h3>
+ <div class="fs-meta">Collision history (Part A) + Safety countermeasures (Part B)</div>
+ </div>
+ <div class="fs-points"><span id="q3-score">0</span><small>/<span id="q3-max">20</span></small></div>
+ </div>
+
+ <div class="form-row">
+ <label>Collision data approach</label>
+ <select id="q3-data-quality" onchange="updateScore()">
+ <option value="strong" selected>Strong: TIMS heat maps + project area collision map + 5–11 yr summary, trends identified</option>
+ <option value="good">Good: collision data present, trends partially analyzed</option>
+ <option value="alternate">Alternate format: surveys, near-miss, Street Story, systemic safety analysis</option>
+ <option value="weak">Weak: limited or no collision data, no clear trends</option>
+ <option value="none">None: no collision data, no alternative justification</option>
+ </select>
+ <div class="help">Influence area must be reasonable. The rubric specifies ~250 ft for new traffic signals; corridor for road diets/Class IV bikeways; intersection footprint for crosswalk improvements. Over-claiming influence area is a known scoring trap.</div>
+ </div>
+
+ <div class="form-row">
+ <label>Influence area defined and supported?</label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q3-influence-defined" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Influence area clearly defined on project area collision map</span></div>
+ <div class="cb-item checked" data-cb="q3-influence-reasonable" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Influence area is reasonable for the countermeasure type</span></div>
+ </div>
+ </div>
+
+ <div class="form-row">
+ <label>Countermeasures linkage to collision patterns</label>
+ <div class="scale-row" data-scale="q3-cm">
+ <button class="scale-btn" data-v="0" onclick="setScale(this)">0<small>None</small></button>
+ <button class="scale-btn" data-v="1" onclick="setScale(this)">1<small>Weak link</small></button>
+ <button class="scale-btn" data-v="2" onclick="setScale(this)">2<small>Some link</small></button>
+ <button class="scale-btn active" data-v="3" onclick="setScale(this)">3<small>Clear link</small></button>
+ <button class="scale-btn" data-v="4" onclick="setScale(this)">4<small>Direct, evidence-based</small></button>
+ </div>
+ <div class="help">Best practice: cite Caltrans Local Roadway Safety Manual or FHWA CRF/CMF values for each proposed countermeasure and tie each to a specific crash-type trend documented in Part A.</div>
+ </div>
+
+ <div class="form-row">
+ <label>Vulnerable user populations addressed?</label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q3-children" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Children/students (especially if SRTS)</span></div>
+ <div class="cb-item checked" data-cb="q3-older" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Older adults</span></div>
+ <div class="cb-item" data-cb="q3-disabilities" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Persons with disabilities (ADA improvements)</span></div>
+ <div class="cb-item" data-cb="q3-dac-safety" onclick="toggleCB(this)"><div class="cb-mark"></div><span>DAC residents specifically</span></div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Q4 PUBLIC PARTICIPATION -->
+ <div class="form-section" id="fs-q4">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum">Q4.</span>Public Participation &amp; Planning</h3>
+ <div class="fs-meta">Process + DAC engagement + impact on project design</div>
+ </div>
+ <div class="fs-points"><span id="q4-score">0</span><small>/<span id="q4-max">10</span></small></div>
+ </div>
+
+ <div class="form-row">
+ <label>How many distinct rounds/events of public engagement?</label>
+ <select id="q4-rounds" onchange="updateScore()">
+ <option value="0">None / pro-forma only</option>
+ <option value="1">1 round (e.g., one open house)</option>
+ <option value="2">2 rounds</option>
+ <option value="3" selected>3+ rounds across project development</option>
+ <option value="ongoing">Ongoing engagement with community CBO partnership</option>
+ </select>
+ </div>
+
+ <div class="form-row">
+ <label>Engagement methods used <small>(check all)</small></label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q4-inperson" onclick="toggleCB(this)"><div class="cb-mark"></div><span>In-person community meetings / open houses</span></div>
+ <div class="cb-item checked" data-cb="q4-online" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Online survey / interactive map / virtual workshop</span></div>
+ <div class="cb-item" data-cb="q4-intercept" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Intercept surveys at the project location</span></div>
+ <div class="cb-item" data-cb="q4-language" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Materials in non-English languages relevant to the community</span></div>
+ <div class="cb-item" data-cb="q4-cbo" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Partnership with Community-Based Organization(s)</span></div>
+ <div class="cb-item" data-cb="q4-school" onclick="toggleCB(this)"><div class="cb-mark"></div><span>School / youth engagement (esp. for SRTS projects)</span></div>
+ </div>
+ </div>
+
+ <div class="form-row">
+ <label>Did community input demonstrably change the project design?</label>
+ <select id="q4-change" onchange="updateScore()">
+ <option value="no">No: project design was set before engagement</option>
+ <option value="minor">Minor: small adjustments documented</option>
+ <option value="meaningful" selected>Meaningful: design alternatives shaped by community input</option>
+ <option value="codeveloped">Co-developed: community led the design process</option>
+ </select>
+ <div class="help">Documented "what we heard / what we changed" matrix with before/after examples is the evidence evaluators look for.</div>
+ </div>
+
+ <div class="form-row">
+ <label>DAC-specific engagement (if applicable)</label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q4-dac-meetings" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Meetings held in DAC neighborhoods (not just at city hall)</span></div>
+ <div class="cb-item" data-cb="q4-dac-led" onclick="toggleCB(this)"><div class="cb-mark"></div><span>DAC residents requested or formally supported the project</span></div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Q5 CONTEXT-SENSITIVE / INNOVATION -->
+ <div class="form-section" id="fs-q5">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum">Q5.</span>Context-Sensitive &amp; Innovation</h3>
+ <div class="fs-meta">"Recognized best" solutions + innovative project elements</div>
+ </div>
+ <div class="fs-points"><span id="q5-score">0</span><small>/<span id="q5-max">5</span></small></div>
+ </div>
+
+ <div class="form-row">
+ <label>Best-practice design elements present</label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q5-class4" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Class IV / separated bikeway elements</span></div>
+ <div class="cb-item checked" data-cb="q5-protected" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Protected intersections</span></div>
+ <div class="cb-item" data-cb="q5-quickbuild" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Quick-build / interim treatments</span></div>
+ <div class="cb-item" data-cb="q5-greeninfra" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Green infrastructure / stormwater integration</span></div>
+ <div class="cb-item" data-cb="q5-traffic-calming" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Traffic calming (chicanes, raised crossings, neighborhood greenways)</span></div>
+ <div class="cb-item" data-cb="q5-leading-ped" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Leading pedestrian intervals / bicycle signals</span></div>
+ </div>
+ </div>
+
+ <div class="form-row">
+ <label>Aesthetic and utility balance documented?</label>
+ <div class="scale-row" data-scale="q5-balance">
+ <button class="scale-btn" data-v="0" onclick="setScale(this)">0<small>Not addressed</small></button>
+ <button class="scale-btn" data-v="1" onclick="setScale(this)">1<small>Minimal</small></button>
+ <button class="scale-btn active" data-v="2" onclick="setScale(this)">2<small>Adequate</small></button>
+ <button class="scale-btn" data-v="3" onclick="setScale(this)">3<small>Strong</small></button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Q6 TRANSFORMATIVE (LARGE ONLY) -->
+ <div class="form-section" id="fs-q6">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum">Q6.</span>Transformative Project <span class="tag tag-purple" style="font-size:10px;">Large only</span></h3>
+ <div class="fs-meta">How the project transforms the non-motorized environment</div>
+ </div>
+ <div class="fs-points"><span id="q6-score">0</span><small>/<span id="q6-max">5</span></small></div>
+ </div>
+
+ <div class="form-row">
+ <label>Transformation level</label>
+ <select id="q6-level" onchange="updateScore()">
+ <option value="incremental">Incremental: improves existing conditions</option>
+ <option value="significant" selected>Significant: closes a major gap or adds a new mode option</option>
+ <option value="transformative">Transformative: re-defines the corridor/network</option>
+ <option value="catalytic">Catalytic: triggers broader urban change (TOD, downtown revitalization)</option>
+ </select>
+ </div>
+
+ <div class="form-row">
+ <label>Network connections enabled</label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q6-network" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Connects to broader regional bike/ped network</span></div>
+ <div class="cb-item checked" data-cb="q6-transit" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Connects to high-frequency transit</span></div>
+ <div class="cb-item" data-cb="q6-schools" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Connects schools / community facilities</span></div>
+ <div class="cb-item" data-cb="q6-jobs" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Connects to major employment centers</span></div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Q7 SCOPE / COST-EFFECTIVENESS -->
+ <div class="form-section" id="fs-q7">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum">Q7.</span>Scope, Plan Consistency &amp; Cost-Effectiveness</h3>
+ <div class="fs-meta">Engineer's checklist + estimate consistency + readiness</div>
+ </div>
+ <div class="fs-points"><span id="q7-score">0</span><small>/<span id="q7-max">7</span></small></div>
+ </div>
+
+ <div class="form-row">
+ <label>Documentation consistency</label>
+ <div class="checkbox-grid">
+ <div class="cb-item checked" data-cb="q7-checklist" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Engineer's checklist (Att. B) complete and consistent</span></div>
+ <div class="cb-item checked" data-cb="q7-estimate-recon" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Project estimate (Att. F), plans/SOW (Att. H), and narrative reconciled</span></div>
+ <div class="cb-item checked" data-cb="q7-layout" onclick="toggleCB(this)"><div class="cb-mark"></div><span>Layout/maps match scope and estimate quantities</span></div>
+ <div class="cb-item" data-cb="q7-dlae" onclick="toggleCB(this)"><div class="cb-mark"></div><span>DLAE sign-off on engineer's checklist (if SHS)</span></div>
+ </div>
+ </div>
+
+ <div class="form-row">
+ <label>Cost-effectiveness narrative</label>
+ <div class="scale-row" data-scale="q7-coste">
+ <button class="scale-btn" data-v="0" onclick="setScale(this)">0<small>None</small></button>
+ <button class="scale-btn" data-v="1" onclick="setScale(this)">1<small>Weak</small></button>
+ <button class="scale-btn active" data-v="2" onclick="setScale(this)">2<small>Adequate</small></button>
+ <button class="scale-btn" data-v="3" onclick="setScale(this)">3<small>Strong / quantified</small></button>
+ </div>
+ <div class="help">Strong: $/user-mile, $/lane-foot of separated bikeway, alternatives analysis with selected option's cost-benefit ratio.</div>
+ </div>
+ </div>
+
+ <!-- Q8 LEVERAGING -->
+ <div class="form-section" id="fs-q8">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum">Q8.</span>Leveraging Funds</h3>
+ <div class="fs-meta">Non-ATP cash funds pledged. Tribal projects auto-receive full points.</div>
+ </div>
+ <div class="fs-points"><span id="q8-score">0</span><small>/<span id="q8-max">5</span></small></div>
+ </div>
+
+ <div class="form-row">
+ <label>Match / leveraged funds as % of total project cost</label>
+ <select id="q8-match" onchange="updateScore()">
+ <option value="0">0%: no match</option>
+ <option value="5">~5%</option>
+ <option value="10" selected>~10%</option>
+ <option value="15">~15%</option>
+ <option value="20">~20%</option>
+ <option value="30">25%+</option>
+ <option value="tribal">Tribal: automatic full points</option>
+ </select>
+ <div class="help">CTC considers cash funds only. Pre-construction phase costs and in-kind contributions are <strong>not</strong>counted as leveraging.</div>
+ </div>
+
+ <div class="form-row">
+ <label>Match commitment level</label>
+ <select id="q8-commitment" onchange="updateScore()">
+ <option value="none">None / verbal only</option>
+ <option value="loi">Letter of intent</option>
+ <option value="cip" selected>Programmed in CIP</option>
+ <option value="resolution">Council/board resolution</option>
+ <option value="cash">Cash on hand / encumbered</option>
+ </select>
+ </div>
+ </div>
+
+ <!-- READINESS GATES -->
+ <div class="form-section" id="fs-readiness">
+ <div class="fs-header">
+ <div>
+ <h3><span class="qnum"></span>Readiness Gates</h3>
+ <div class="fs-meta">Not directly scored, but evaluators consider deliverability: can drag the score on tiebreakers and Q7.</div>
+ </div>
+ </div>
+
+ <div class="grid-2">
+ <div>
+ <div class="form-row">
+ <label>Environmental clearance status</label>
+ <select id="rg-env" onchange="updateScore()">
+ <option value="complete">Complete: NEPA/CEQA fully cleared</option>
+ <option value="underway" selected>Underway: initiated, technical studies in progress</option>
+ <option value="cleared-cat">Categorical exemption / Cat. Ex. expected</option>
+ <option value="initiated">Just initiated</option>
+ <option value="notstarted">Not started</option>
+ </select>
+ </div>
+ <div class="form-row">
+ <label>Design % complete</label>
+ <select id="rg-design" onchange="updateScore()">
+ <option value="0">0%: concept only</option>
+ <option value="15" selected>~15% (alternatives selected)</option>
+ <option value="30">30% (preliminary engineering)</option>
+ <option value="65">65% (PS&amp;E ~ underway)</option>
+ <option value="95">95% (PS&amp;E nearly complete)</option>
+ </select>
+ </div>
+ </div>
+ <div>
+ <div class="form-row">
+ <label>Right-of-way status</label>
+ <select id="rg-row" onchange="updateScore()">
+ <option value="na" selected>N/A: within existing public ROW</option>
+ <option value="acquired">Fully acquired</option>
+ <option value="underway">Acquisition underway</option>
+ <option value="assessed">Needs identified, not yet acquired</option>
+ <option value="unknown">Not yet assessed</option>
+ </select>
+ </div>
+ <div class="form-row">
+ <label>Match commitment level (mirror of Q8)</label>
+ <select id="rg-match" onchange="updateScore()" disabled style="opacity:0.6;">
+ <option>Linked to Q8 commitment selection</option>
+ </select>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ </div><!-- /score-form -->
+
+ <!-- RIGHT: SCORE PANEL -->
+ <div class="score-panel">
+ <div class="score-total-display">
+ <div class="score-total-num" id="total-score">0<small>/100</small></div>
+ <div class="score-total-label">Mock Total Score</div>
+ </div>
+
+ <div class="competitiveness-band borderline" id="band">
+ <div id="band-text">Complete the form to see competitiveness</div>
+ </div>
+
+ <div style="margin:18px 0;">
+ <h4 style="font-family:'DM Serif Display',serif; font-size:15px; color:var(--navy); margin-bottom:10px; padding-bottom:5px; border-bottom:1px solid var(--rule);">Section Breakdown</h4>
+ <div id="section-bars"></div>
+ </div>
+
+ <div style="margin:18px 0;">
+ <h4 style="font-family:'DM Serif Display',serif; font-size:15px; color:var(--navy); margin-bottom:10px; padding-bottom:5px; border-bottom:1px solid var(--rule);">Threshold Tracker</h4>
+ <div class="threshold-chart" id="threshold-chart"></div>
+ <p style="font-size:10.5px; color:var(--muted); margin-top:6px; line-height:1.5;">Min funded score by cycle. Cyan marker = your mock score. Calibrated to CTC-published cutoffs.</p>
+ </div>
+
+ <div style="margin:18px 0;">
+ <h4 style="font-family:'DM Serif Display',serif; font-size:15px; color:var(--navy); margin-bottom:10px; padding-bottom:5px; border-bottom:1px solid var(--rule);">Readiness Gates</h4>
+ <div id="gate-summary"></div>
+ </div>
+ </div>
+
+ </div><!-- /score-grid -->
+
+ <!-- RECOMMENDATIONS -->
+ <div class="card" style="margin-top:24px;">
+ <div class="card-header">Targeted Recommendations</div>
+ <p>Based on your inputs, the highest-leverage areas to lift your score. Each recommendation links to a relevant lesson in the Lessons-Learned Bank where applicable.</p>
+ <div id="recommendations">
+ <p style="color:var(--muted); padding:12px 0;">Complete the form sections above to see recommendations.</p>
+ </div>
+ </div>
+
+</div><!-- /tab-scoring -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 4: LESSONS-LEARNED BANK -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="tab-lessons" class="tab-content">
+
+ <div class="card">
+ <div class="card-header">Lessons-Learned Bank <span class="badge">Tagged by score category</span></div>
+ <p class="lede">Patterns of failure observed across recent ATP cycles, drawn from CTC staff reports, debrief commentary, and post-cycle analyses. Each lesson is tagged by the rubric question it most affects, so the Mock Scoring Tool can surface the relevant cautionary examples when it flags a weak section. Filter below to focus on a specific scoring area.</p>
+
+ <div class="ll-filter" id="ll-filter">
+ <button class="active" data-filter="all" onclick="filterLessons('all')">All</button>
+ <button data-filter="q1" onclick="filterLessons('q1')">Q1 · DAC</button>
+ <button data-filter="q2" onclick="filterLessons('q2')">Q2 · Increase Users</button>
+ <button data-filter="q3" onclick="filterLessons('q3')">Q3 · Reduce Collisions</button>
+ <button data-filter="q4" onclick="filterLessons('q4')">Q4 · Public Participation</button>
+ <button data-filter="q5" onclick="filterLessons('q5')">Q5 · Innovation</button>
+ <button data-filter="q6" onclick="filterLessons('q6')">Q6 · Transformative</button>
+ <button data-filter="q7" onclick="filterLessons('q7')">Q7 · Scope/Cost</button>
+ <button data-filter="q8" onclick="filterLessons('q8')">Q8 · Leveraging</button>
+ <button data-filter="procedural" onclick="filterLessons('procedural')">Procedural</button>
+ </div>
+
+ <div id="lessons-container">
+ <!-- populated by JS -->
+ </div>
+ </div>
+
+</div><!-- /tab-lessons -->
+
+</div><!-- /content -->
+
+
+<!-- ─── SITE FOOTER ─── -->
+<section class="related-tools" aria-label="Related tools">
+  <div class="related-tools-eyebrow">Related</div>
+  <h2>Continue with one of these</h2>
+  <div class="related-grid">
+    <a class="related-card" href="atp-intelligence-module.html">
+      <div class="related-card-eyebrow">Award intelligence</div>
+      <div class="related-card-title">ATP Intelligence Module</div>
+      <div class="related-card-desc">Eight cycles of ATP awards: scoring rubric, project type mix, applicant patterns, and Cycle 8 strategy.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+    <a class="related-card" href="caltrans_local_assistance_compliance.html">
+      <div class="related-card-eyebrow">Compliance navigator</div>
+      <div class="related-card-title">Caltrans LAPM</div>
+      <div class="related-card-desc">Phase-by-phase Caltrans Local Assistance Procedures Manual checklist for federally-assisted and state-funded projects.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+    <a class="related-card" href="index.html#active-grants">
+      <div class="related-card-eyebrow">Open & upcoming opportunities</div>
+      <div class="related-card-title">Active Grants</div>
+      <div class="related-card-desc">Currently-open and upcoming federal, state, regional, and county grants for California local agencies.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+  </div>
+</section>
+
+<!-- SITE FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-logo">TrafficGrants<span class="ai"> · ai</span></div>
+    <div class="site-footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#active-grants">Active Grants</a>
+      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
+</div>
+    <div>© <span id="year"></span> TrafficGrants.ai · Independent grant intelligence for California transportation agencies</div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+ ATP PRE-APPLICATION WORKBENCH: INTERACTIVE LOGIC
+ In-memory state only (no localStorage; would fail in Claude.ai artifacts)
+ ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────── GLOBAL STATE ─────────── */
+const STATE = {
+ preflight: { 1:null, 2:null, 3:null, 4:null, 5:null },
+ category: 'large',
+ cb: {}, // checkbox states keyed by data-cb
+ scale: {}, // scale states keyed by data-scale
+ flags: { shs:true, dac:true, environmental:true, resolution:true, ni:false, mpo:true, rtip:false },
+ generatedTasks: [],
+ filteredOwner: ''
+};
+
+/* ─────────── TAB SWITCHING ─────────── */
+function switchTab(name){
+ document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+ document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+ const map = { start:0, timeline:1, scoring:2, lessons:3 };
+ document.querySelectorAll('.tab-btn')[map[name]].classList.add('active');
+ document.getElementById('tab-' + name).classList.add('active');
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ TAB 1: GETTING STARTED: CHECKLISTS
+ ═══════════════════════════════════════════════════════════════════════════ */
+
+const REQUIRED_DOCS = [
+ { id:'reso', tag:'Required', tagClass:'tag-red',
+ title:'Governing body resolution authorizing application & match',
+ desc:'Council/Board resolution: identifies the project, authorizes submission, commits the local match by amount and source, and designates a signatory. Drafting → posting → adoption typically spans 4–6 weeks given Brown Act notice; back-schedule from your final pre-submittal internal review milestone.' },
+ { id:'dac', tag:'Required if claiming DAC', tagClass:'tag-red',
+ title:'DAC qualification worksheet & supporting maps',
+ desc:'Identify the qualifying tool (CalEnviroScreen 4.0 ≥ 40.05, MHI < $79,297.60, HPI 3.0 ≤ 25th percentile, NSLP ≥ 75% FRPM, or Tribal Lands), list every Census Tract / Block Group / Place number, and produce a project-area map showing DAC boundaries, project boundaries, access points, and DAC-serving destinations. CEJST and USDOT ETC are no longer accepted in Cycle 8.' },
+ { id:'engr', tag:'Required', tagClass:'tag-red',
+ title:'Engineer\'s checklist (Attachment B)',
+ desc:'Stamped by a CA-licensed Civil or Traffic Engineer. If any portion of the project is on the State Highway System, also requires Caltrans District Local Assistance Engineer (DLAE) sign-off: bake this dependency into the SHS coordination track.' },
+ { id:'cost', tag:'Required', tagClass:'tag-red',
+ title:'Project estimate (Att. F) reconciled with PPR / Att. 25-I exhibits',
+ desc:'CTC evaluators flag inconsistency between narrative scope, estimate, plans/SOW (Att. H), and the Project Programming Request. A pre-submittal reconciliation pass is one of the highest-leverage internal QC steps you can do.' },
+ { id:'env', tag:'Required (status, not clearance)', tagClass:'tag-orange',
+ title:'Environmental clearance status (NEPA/CEQA posture)',
+ desc:'Application requires the current status: not full clearance: but evaluators reward demonstrable progress (technical studies underway, anticipated determination type, expected milestone dates). Categorical exemption candidates should explain why.' },
+ { id:'match', tag:'Required if non-zero', tagClass:'tag-red',
+ title:'Match funding documentation',
+ desc:'Cash funds only: pre-construction phase costs and in-kind contributions do not count as leveraging. Strongest evidence: programmed in adopted CIP, encumbered, or council-resolution-committed. Letters of intent are weaker. Tribal projects auto-receive full leveraging points.' },
+ { id:'pe', tag:'Required (process)', tagClass:'tag-orange',
+ title:'Public engagement record',
+ desc:'Documented "what we heard / what we changed" matrix is the evidence evaluators look for. Multiple rounds across project development, methods (in-person, online, intercept, language access), DAC-neighborhood meetings, and CBO partnerships all matter.' },
+ { id:'row', tag:'Required (status)', tagClass:'tag-orange',
+ title:'Right-of-way assessment',
+ desc:'For projects within existing public ROW, state that explicitly. For projects requiring acquisition, identify parcels, status, and acquisition strategy. Unresolved ROW questions are a deliverability red flag at scoring.' },
+ { id:'shs', tag:'Required if SHS', tagClass:'tag-purple',
+ title:'SHS coordination forms package',
+ desc:'Caltrans concurrence letter (District), DLAE sign-off on engineer\'s checklist, and encroachment permit pre-coordination notes. SHS adds 8–12 weeks of dependent lead time and is the single most common reason small/medium agencies miss the cycle.' },
+ { id:'mpo', tag:'Region-dependent', tagClass:'tag-blue',
+ title:'MPO/RTPA supplemental application & RTP/RTIP consistency',
+ desc:'Larger MPOs (MTC, SCAG, SACOG, SANDAG) require a regional supplemental form that may close before the statewide deadline. Verify the project is consistent with the adopted RTP/SCS; if not currently programmed in the RTIP and required to be, an amendment cycle adds 4–6 months.' }
+];
+
+const RECOMMENDED_DOCS = [
+ { id:'support', tag:'Strongly recommended', tagClass:'tag-yellow',
+ title:'Letters of support from elected officials, CBOs, schools, and DAC residents',
+ desc:'Quality >quantity. A short letter from a DAC resident, a CBO partner, and a school principal (for SRTS) carries more evaluator weight than ten generic agency-to-agency letters.' },
+ { id:'pdt', tag:'Strongly recommended', tagClass:'tag-yellow',
+ title:'Caltrans District PDT scoping memo (especially if SHS-adjacent)',
+ desc:'Even when a project does not touch the SHS, early Project Development Team conversation with the District smooths design concurrence and produces a paper trail evaluators interpret as readiness.' },
+ { id:'lapm', tag:'Recommended', tagClass:'tag-blue',
+ title:'LAPM (Local Assistance Procedures Manual) alignment crosswalk',
+ desc:'A short internal memo confirming the project\'s scope, environmental approach, and ROW posture align with current LAPM Chapter 22A requirements. Catches issues that surface after award and delay reimbursement.' },
+ { id:'briefs', tag:'Recommended', tagClass:'tag-blue',
+ title:'Internal council briefing(s) before resolution',
+ desc:'A pre-resolution informational item familiarizes elected officials with the project and surfaces opposition early. Two briefings (one informational, one resolution) is a common pattern.' },
+ { id:'cip', tag:'Recommended', tagClass:'tag-blue',
+ title:'CIP alignment confirmation (programmed match + future construction commitment)',
+ desc:'Internal Finance/Public Works alignment that the local match is in the adopted CIP and that future construction phase costs (if award is preliminary engineering only) have a credible funding path.' },
+ { id:'rehearsal', tag:'Recommended', tagClass:'tag-blue',
+ title:'Mock submittal rehearsal at T-2 weeks',
+ desc:'Compile every required document and exhibit into a single PDF as if submitting today. Reveals missing signatures, file naming inconsistencies, and exhibit-narrative reconciliation issues with time to fix.' },
+ { id:'narrative', tag:'Recommended', tagClass:'tag-blue',
+ title:'Single-narrative author with technical reviewers',
+ desc:'Strongest applications read in one voice. Multiple-author narratives often produce the documentation-inconsistency findings that drag Q7 scores. Assign one writer; route to engineering, planning, and DEI reviewers in series, not parallel.' }
+];
+
+function renderChecklist(){
+ const reqEl = document.getElementById('checklist-required');
+ const recEl = document.getElementById('checklist-recommended');
+ if (reqEl){
+ reqEl.innerHTML = REQUIRED_DOCS.map(d => `
+ <div class="checklist-item">
+ <div class="check-box" onclick="toggleCheckbox(this)"></div>
+ <div class="check-content">
+ <h5>${d.title} <span class="tag ${d.tagClass}">${d.tag}</span></h5>
+ <p>${d.desc}</p>
+ </div>
+ </div>`).join('');
+ }
+ if (recEl){
+ recEl.innerHTML = RECOMMENDED_DOCS.map(d => `
+ <div class="checklist-item">
+ <div class="check-box" onclick="toggleCheckbox(this)"></div>
+ <div class="check-content">
+ <h5>${d.title} <span class="tag ${d.tagClass}">${d.tag}</span></h5>
+ <p>${d.desc}</p>
+ </div>
+ </div>`).join('');
+ }
+}
+
+function toggleCheckbox(el){ el.classList.toggle('checked'); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ TAB 2: TIMELINE GENERATOR
+ ═══════════════════════════════════════════════════════════════════════════ */
+
+/* leadTimeWeeks = weeks BEFORE deadline that this task should be COMPLETE.
+ `requires` = optional flags that must be true for this task to apply.
+ Tasks are back-scheduled from the deadline; cadence multipliers stretch lead times. */
+const TASKS = [
+ { id:'pursuit', name:'Go/No-Go pursuit decision', owner:'Executive', deliverable:'Internal memo + project sponsor confirmation', leadTimeWeeks:36, requires:[] },
+ { id:'cip_align', name:'CIP alignment & match source identification', owner:'Finance / PW', deliverable:'CIP line-item confirmation + match source', leadTimeWeeks:32, requires:[] },
+ { id:'council_pre', name:'Council/Board informational briefing #1', owner:'PW Director', deliverable:'Briefing memo + minutes', leadTimeWeeks:34, requires:[] },
+ { id:'pdt_initial', name:'Caltrans District PDT initial coordination', owner:'Project Engineer', deliverable:'PDT meeting minutes + scoping memo', leadTimeWeeks:30, requires:[] },
+ { id:'mpo_initial', name:'MPO/RTPA initial coordination & ranking outlook',owner:'Planner', deliverable:'Regional ranking confirmation', leadTimeWeeks:30, requires:['mpo'] },
+ { id:'rtp_check', name:'RTP/SCS & RTIP consistency check', owner:'Planner', deliverable:'Consistency memo', leadTimeWeeks:28, requires:['mpo'] },
+ { id:'rtip_amend', name:'RTIP amendment (if needed)', owner:'Planner / MPO', deliverable:'Adopted amendment', leadTimeWeeks:20, requires:['rtip'] },
+ { id:'pe_plan', name:'Public engagement plan', owner:'Planner / Comms', deliverable:'PE plan + outreach calendar', leadTimeWeeks:28, requires:[] },
+ { id:'dac_qual', name:'DAC qualification worksheet & maps', owner:'Planner', deliverable:'DAC ID doc + project area map', leadTimeWeeks:26, requires:['dac'] },
+ { id:'collisions', name:'Collision analysis (5–11 yr) + influence area', owner:'Traffic Engineer', deliverable:'TIMS heat map + project area collision map', leadTimeWeeks:24, requires:[] },
+ { id:'env_posture', name:'Environmental clearance posture & technical studies',owner:'Environmental', deliverable:'NEPA/CEQA posture memo + study scopes', leadTimeWeeks:24, requires:['environmental'] },
+ { id:'cm_design', name:'Countermeasure design + linkage to crash trends', owner:'Traffic Engineer', deliverable:'Countermeasure narrative + CRF/CMF citations', leadTimeWeeks:22, requires:[] },
+ { id:'row_assess', name:'Right-of-way assessment', owner:'PW / ROW', deliverable:'ROW status memo (parcels + strategy)', leadTimeWeeks:22, requires:[] },
+ { id:'match_doc', name:'Match funding documentation pulled together', owner:'Finance', deliverable:'CIP excerpt / commitment letters', leadTimeWeeks:22, requires:[] },
+ { id:'pe_round1', name:'Public engagement round 1 (in-person + online)', owner:'Comms / Planner', deliverable:'Meeting summary + survey results', leadTimeWeeks:20, requires:[] },
+ { id:'ni_workplan', name:'Non-Infrastructure workplan & education plan', owner:'Planner / NI Lead', deliverable:'NI scope + budget + evaluation plan', leadTimeWeeks:18, requires:['ni'] },
+ { id:'shs_concur', name:'SHS Caltrans concurrence letter request', owner:'Project Engineer', deliverable:'Concurrence letter from District', leadTimeWeeks:16, requires:['shs'] },
+ { id:'shs_encroach', name:'SHS encroachment permit pre-coordination', owner:'Project Engineer', deliverable:'Permits Office pre-meeting notes', leadTimeWeeks:14, requires:['shs'] },
+ { id:'narrative', name:'Application narrative drafting', owner:'Grant Writer / PM', deliverable:'Full Att. A narrative draft', leadTimeWeeks:14, requires:[] },
+ { id:'shs_dlae', name:'DLAE sign-off on engineer\'s checklist', owner:'Project Engineer', deliverable:'Signed Att. B', leadTimeWeeks:12, requires:['shs'] },
+ { id:'mpo_supp', name:'MPO/RTPA supplemental application', owner:'Planner', deliverable:'Submitted regional supplemental', leadTimeWeeks:8, requires:['mpo'] },
+ { id:'pe_round2', name:'Public engagement round 2 (design feedback)', owner:'Comms / Planner', deliverable:'"What changed" matrix + summary', leadTimeWeeks:12, requires:[] },
+ { id:'support', name:'Letters of support from CBOs, schools, electeds', owner:'PM / Comms', deliverable:'Compiled letter package', leadTimeWeeks:10, requires:[] },
+ { id:'engr_check', name:'Engineer\'s checklist finalized & stamped', owner:'Civil/Traffic Engineer',deliverable:'Stamped Att. B', leadTimeWeeks:10, requires:[] },
+ { id:'estimate', name:'Project estimate (Att. F) finalized', owner:'Project Engineer', deliverable:'Stamped Att. F', leadTimeWeeks:8, requires:[] },
+ { id:'plans_sow', name:'Plans / Scope of Work (Att. H) finalized', owner:'Project Engineer', deliverable:'Att. H package', leadTimeWeeks:8, requires:[] },
+ { id:'ppr', name:'PPR / Att. 25-I exhibit reconciled', owner:'Planner / Finance', deliverable:'PPR / 25-I matching narrative & estimate', leadTimeWeeks:6, requires:[] },
+ { id:'reso_draft', name:'Council/Board resolution drafted', owner:'Clerk / PW', deliverable:'Resolution agenda item', leadTimeWeeks:8, requires:['resolution'] },
+ { id:'reso_adopt', name:'Council/Board resolution adopted', owner:'Council/Board', deliverable:'Adopted resolution', leadTimeWeeks:4, requires:['resolution'] },
+ { id:'review1', name:'Internal review round 1 (technical)', owner:'Engineering', deliverable:'Markup + reconciliation', leadTimeWeeks:6, requires:[] },
+ { id:'review2', name:'Internal review round 2 (executive)', owner:'Director / CMO', deliverable:'Final approval', leadTimeWeeks:3, requires:[] },
+ { id:'rehearsal', name:'Mock submittal rehearsal', owner:'PM', deliverable:'Compiled package + gap list', leadTimeWeeks:2, requires:[] },
+ { id:'qc', name:'Final QC pass + file naming check', owner:'PM', deliverable:'Submission-ready package', leadTimeWeeks:1, requires:[] },
+ { id:'submit', name:'Submission via CTC portal', owner:'PM', deliverable:'Submission confirmation', leadTimeWeeks:0, requires:[] }
+];
+
+function toggleFlag(el){
+ const f = el.dataset.flag;
+ el.classList.toggle('on');
+ STATE.flags[f] = el.classList.contains('on');
+}
+
+function getCadenceMultipliers(){
+ const c = document.getElementById('tg-council').value;
+ const ct = document.getElementById('tg-caltrans').value;
+ const i = document.getElementById('tg-internal').value;
+ // Council multiplier affects council-related tasks (council_pre, reso_draft, reso_adopt)
+ // Caltrans multiplier affects pdt_initial, shs_concur, shs_dlae, shs_encroach
+ // Internal multiplier affects review1, review2
+ return {
+ council: { weekly:0.7, biweekly:1.0, monthly:1.5, quarterly:2.5 }[c] || 1.0,
+ caltrans: { fast:0.7, normal:1.0, slow:1.5 }[ct] || 1.0,
+ internal: { short:0.7, normal:1.0, long:1.4 }[i] || 1.0
+ };
+}
+
+function applyCadence(task, mult){
+ if (['council_pre','reso_draft','reso_adopt'].includes(task.id)) return task.leadTimeWeeks * mult.council;
+ if (['pdt_initial','shs_concur','shs_dlae','shs_encroach'].includes(task.id)) return task.leadTimeWeeks * mult.caltrans;
+ if (['review1','review2','rehearsal','qc'].includes(task.id)) return task.leadTimeWeeks * mult.internal;
+ return task.leadTimeWeeks;
+}
+
+function addDays(d, days){ const r = new Date(d); r.setDate(r.getDate()+days); return r; }
+function fmtDate(d){ return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }); }
+function fmtDateShort(d){ return d.toLocaleDateString('en-US', { month:'short', day:'numeric' }); }
+function diffDays(a,b){ return Math.floor((b - a) / 86400000); }
+
+function generateTimeline(useToday){
+ const startInput = document.getElementById('tg-start');
+ const deadlineInput = document.getElementById('tg-deadline');
+ let start;
+ if (useToday){
+ start = new Date(); start.setHours(0,0,0,0);
+ startInput.value = start.toISOString().split('T')[0];
+ } else {
+ start = startInput.value ? new Date(startInput.value + 'T00:00:00') : new Date();
+ }
+ const deadline = deadlineInput.value ? new Date(deadlineInput.value + 'T00:00:00') : new Date('2026-06-22T00:00:00');
+ const totalDays = diffDays(start, deadline);
+
+ const mult = getCadenceMultipliers();
+
+ // Filter applicable tasks based on flags
+ const applicable = TASKS.filter(t => {
+ if (t.requires.length === 0) return true;
+ return t.requires.every(r => STATE.flags[r]);
+ });
+
+ // Compute per-task: requiredCompleteDate, status
+ const SLACK_DAYS = 10; // 1.5 weeks slack threshold for "Tight"
+ const generated = applicable.map(t => {
+ const effLeadWeeks = applyCadence(t, mult);
+ const requiredCompleteDate = addDays(deadline, -Math.round(effLeadWeeks * 7));
+ // Earliest start: assume task takes some prep time (2 weeks default, longer for big tasks)
+ const taskDuration = Math.max(14, Math.round(effLeadWeeks * 7 * 0.35)); // ~35% of remaining time
+ const earliestStartFromUserPerspective = start;
+ const slackDays = diffDays(earliestStartFromUserPerspective, requiredCompleteDate);
+ let status;
+ if (slackDays < 0) status = 'nf'; // required date already passed at start
+ else if (slackDays < taskDuration) status = 'ar'; // can't fit task duration before required date
+ else if (slackDays < taskDuration + SLACK_DAYS) status = 'ti';
+ else status = 'ot';
+ return { ...t, effLeadWeeks, requiredCompleteDate, taskDuration, status, plannedStartDate: addDays(requiredCompleteDate, -taskDuration) };
+ });
+
+ // Filter out tasks that are entirely before user's start date for non-feasible identification:
+ // Already handled by negative slackDays => 'nf'
+ // Sort by required complete date ascending (earliest deadline first)
+ generated.sort((a,b) => a.requiredCompleteDate - b.requiredCompleteDate);
+
+ STATE.generatedTasks = generated;
+
+ // Render verdict
+ const tally = { ot:0, ti:0, ar:0, nf:0 };
+ generated.forEach(t => tally[t.status]++);
+ document.getElementById('tally-ot').textContent = tally.ot;
+ document.getElementById('tally-ti').textContent = tally.ti;
+ document.getElementById('tally-ar').textContent = tally.ar;
+ document.getElementById('tally-nf').textContent = tally.nf;
+
+ const banner = document.getElementById('verdict-banner');
+ banner.classList.remove('feasible','tight','risk','infeasible');
+ let verdictClass, h3, msg;
+ if (tally.nf >= 3 || (tally.nf >= 1 && tally.ar >= 4)){
+ verdictClass='infeasible';
+ h3='High risk: consider deferring to next cycle';
+ msg=`<strong>${tally.nf} task${tally.nf===1?'':'s'} not feasible</strong> and <strong>${tally.ar} at risk</strong>. Honest options: defer to next cycle, descope SHS elements, or request expedited Caltrans review and accept reduced quality on at-risk items. Continuing with this timeline materially raises the chance of a non-competitive submission.`;
+ } else if (tally.nf >= 1){
+ verdictClass='infeasible';
+ h3=`${tally.nf} critical task${tally.nf===1?'':'s'} not feasible: mitigation required`;
+ msg=`Submission is technically possible but ${tally.nf} item${tally.nf===1?'':'s'} cannot be completed before the deadline given typical lead times. Mitigation: descope, request expedited handling, or pre-stage equivalent documentation from a prior cycle.`;
+ } else if (tally.ar >= 2){
+ verdictClass='risk';
+ h3=`Submission feasible: ${tally.ar} at-risk items`;
+ msg=`No tasks are infeasible, but ${tally.ar} are at risk and need expedited handling or executive intervention. Pre-clear SHS coordination and council resolution paths now; do not wait for normal cadence.`;
+ } else if (tally.ti >= 2){
+ verdictClass='tight';
+ h3=`Submission feasible: tight schedule`;
+ msg=`${tally.ti} tight items have minimal slack. Plan for compressed reviews and limited rework windows; protect the T-2 week mock submittal rehearsal as a hard milestone.`;
+ } else {
+ verdictClass='feasible';
+ h3=`Submission feasible with comfortable margin`;
+ msg=`Critical path holds with reasonable slack across all tasks. Use the surplus time on narrative quality (Q2 / Q3 / Q4 are where competitive points live) rather than rushing intermediate milestones.`;
+ }
+ banner.classList.add(verdictClass);
+ banner.querySelector('.v-text h3').textContent = h3;
+ banner.querySelector('.v-text p').innerHTML = `${msg} <span style="color:var(--muted); font-size:12.5px;">· Start: ${fmtDate(start)} · Deadline: ${fmtDate(deadline)} · ${Math.round(totalDays/7)} weeks total · ${generated.length} tasks</span>`;
+
+ // Render task list
+ const taskList = document.getElementById('task-list');
+ const statusLabel = { ot:'On Track', ti:'Tight', ar:'At Risk', nf:'Not Feasible' };
+ const statusNote = (t) => {
+ if (t.status === 'nf') return `<div class="tnote crit">Required complete date is before your start. Mitigation: descope this element, defer to next cycle, or pre-stage from prior work.</div>`;
+ if (t.status === 'ar') return `<div class="tnote warn">Compressed timeline. Requires expedited handling or executive intervention to land on schedule.</div>`;
+ if (t.status === 'ti') return `<div class="tnote">Feasible but minimal slack. Protect this milestone: avoid rework loops.</div>`;
+ return '';
+ };
+ taskList.innerHTML = generated.map(t => `
+ <div class="task-row ${t.status}">
+ <div>
+ <div class="tname">${t.name}</div>
+ <div class="tmeta">
+ <span><strong>Owner:</strong> ${t.owner}</span>
+ <span><strong>Deliverable:</strong> ${t.deliverable}</span>
+ </div>
+ ${statusNote(t)}
+ </div>
+ <div class="tdate">${fmtDateShort(t.requiredCompleteDate)}<small>complete by</small></div>
+ <div class="tstatus"><span class="gate-status ${t.status==='ot'?'ready':t.status==='ti'?'partial':'notready'}">${statusLabel[t.status]}</span></div>
+ </div>`).join('');
+
+ document.getElementById('task-count-badge').textContent = `${generated.length} task${generated.length===1?'':'s'}`;
+
+ // Update owner filter
+ const owners = [...new Set(generated.map(t => t.owner))].sort();
+ const ownerSel = document.getElementById('tg-owner-filter');
+ const currentVal = ownerSel.value;
+ ownerSel.innerHTML = '<option value="">All owners</option>' + owners.map(o => `<option value="${o}">${o}</option>`).join('');
+ ownerSel.value = currentVal;
+
+ renderGantt(start, deadline, generated);
+}
+
+function renderGantt(start, deadline, tasks){
+ const grid = document.getElementById('gantt-grid');
+ const totalDays = Math.max(1, diffDays(start, deadline));
+ const totalWeeks = Math.max(1, Math.ceil(totalDays/7));
+ const today = new Date(); today.setHours(0,0,0,0);
+
+ // Build week header: show every Nth week label depending on total weeks
+ const labelEvery = totalWeeks > 40 ? 4 : totalWeeks > 20 ? 2 : 1;
+ let weekHeader = '';
+ for (let w = 0; w <= totalWeeks; w++){
+ const d = addDays(start, w*7);
+ const label = (w % labelEvery === 0) ? `W${w}` : '';
+ weekHeader += `<div class="gw">${label}</div>`;
+ }
+
+ let html = `<div class="gantt-header"><div>Task</div><div class="gantt-weeks">${weekHeader}</div></div>`;
+
+ tasks.forEach(t => {
+ // Position bar relative to start..deadline
+ const barStart = t.plannedStartDate < start ? 0 : (diffDays(start, t.plannedStartDate) / totalDays) * 100;
+ const barEnd = (diffDays(start, t.requiredCompleteDate) / totalDays) * 100;
+ const left = Math.max(0, Math.min(100, barStart));
+ const right = Math.max(0, Math.min(100, barEnd));
+ const width = Math.max(1.5, right - left);
+ html += `
+ <div class="gantt-row">
+ <div class="gname"><strong>${t.name}</strong><br><span style="color:var(--muted); font-size:10.5px;">${t.owner}</span></div>
+ <div class="gantt-bar-track">
+ <div class="gantt-bar ${t.status}" style="left:${left}%; width:${width}%;" title="${t.name}: complete by ${fmtDate(t.requiredCompleteDate)}">${fmtDateShort(t.requiredCompleteDate)}</div>
+ </div>
+ </div>`;
+ });
+
+ // Today + deadline markers (rendered last as overlay rows? Actually overlays are tricky in grid; instead add legend)
+ html += `<div class="gantt-legend">
+ <div class="g-l-item"><div class="swatch" style="background:rgba(56,161,105,0.6);"></div>On Track</div>
+ <div class="g-l-item"><div class="swatch" style="background:rgba(236,201,75,0.65);"></div>Tight</div>
+ <div class="g-l-item"><div class="swatch" style="background:rgba(221,107,32,0.7);"></div>At Risk</div>
+ <div class="g-l-item"><div class="swatch" style="background:rgba(229,62,62,0.7); border:1px dashed #fff;"></div>Not Feasible</div>
+ <div class="g-l-item"><div class="swatch" style="background:var(--gold);"></div>Bar end = required complete-by date</div>
+ </div>`;
+
+ grid.innerHTML = html;
+}
+
+/* ─────────── ICS EXPORT ─────────── */
+function pad(n){ return String(n).padStart(2,'0'); }
+function toICSDate(d){ return d.getUTCFullYear() + pad(d.getUTCMonth()+1) + pad(d.getUTCDate()); }
+
+function exportICS(){
+ if (!STATE.generatedTasks.length){ alert('Generate the timeline first by clicking "Recalculate" or "What if I started today?"'); return; }
+ const ownerFilter = document.getElementById('tg-owner-filter').value;
+ const tasks = ownerFilter ? STATE.generatedTasks.filter(t => t.owner === ownerFilter) : STATE.generatedTasks;
+ if (!tasks.length){ alert('No tasks match the selected owner filter.'); return; }
+
+ let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//TrafficGrants.ai//ATP Workbench//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n';
+ const stamp = new Date();
+ const dtstamp = stamp.getUTCFullYear() + pad(stamp.getUTCMonth()+1) + pad(stamp.getUTCDate()) + 'T' + pad(stamp.getUTCHours()) + pad(stamp.getUTCMinutes()) + pad(stamp.getUTCSeconds()) + 'Z';
+
+ tasks.forEach((t,i) => {
+ const startDate = t.plannedStartDate;
+ const endDate = addDays(t.requiredCompleteDate, 1); // ICS DTEND exclusive
+ const summary = `[ATP] ${t.name}`.replace(/[\\,;]/g,' ');
+ const desc = `Owner: ${t.owner}\\nDeliverable: ${t.deliverable}\\nStatus: ${({ot:'On Track',ti:'Tight',ar:'At Risk',nf:'Not Feasible'})[t.status]}\\nRequired complete by: ${fmtDate(t.requiredCompleteDate)}\\n\\nGenerated by TrafficGrants.ai ATP Pre-Application Workbench.`;
+ ics += 'BEGIN:VEVENT\r\n';
+ ics += `UID:atp-${t.id}-${dtstamp}-${i}@trafficgrants.ai\r\n`;
+ ics += `DTSTAMP:${dtstamp}\r\n`;
+ ics += `DTSTART;VALUE=DATE:${toICSDate(startDate)}\r\n`;
+ ics += `DTEND;VALUE=DATE:${toICSDate(endDate)}\r\n`;
+ ics += `SUMMARY:${summary}\r\n`;
+ ics += `DESCRIPTION:${desc}\r\n`;
+ ics += `CATEGORIES:ATP,Grant Application,${t.owner}\r\n`;
+ ics += 'END:VEVENT\r\n';
+ });
+ ics += 'END:VCALENDAR\r\n';
+
+ const blob = new Blob([ics], { type:'text/calendar;charset=utf-8' });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement('a');
+ a.href = url;
+ a.download = `ATP_Pre-Application_Tasks${ownerFilter?'_'+ownerFilter.replace(/[^a-z0-9]/gi,'_'):''}.ics`;
+ document.body.appendChild(a); a.click(); document.body.removeChild(a);
+ setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ TAB 3: MOCK SCORING TOOL
+ ═══════════════════════════════════════════════════════════════════════════ */
+
+function pfSet(qNum, isYes){
+ STATE.preflight[qNum] = isYes;
+ // Visually mark buttons
+ const qDiv = document.querySelector(`.pf-q[data-pf="${qNum}"]`);
+ if (qDiv){
+ const btns = qDiv.querySelectorAll('button');
+ btns.forEach(b => b.classList.remove('pf-yes','pf-no','pf-active'));
+ if (isYes){
+ btns[0].classList.add('pf-active','pf-yes');
+ btns[0].style.background = 'rgba(56,161,105,0.15)';
+ btns[0].style.borderColor = 'rgba(56,161,105,0.5)';
+ btns[0].style.color = 'var(--green)';
+ btns[1].style.background = '';
+ btns[1].style.borderColor = '';
+ btns[1].style.color = '';
+ } else {
+ btns[1].classList.add('pf-active','pf-no');
+ btns[1].style.background = 'rgba(229,62,62,0.15)';
+ btns[1].style.borderColor = 'rgba(229,62,62,0.5)';
+ btns[1].style.color = 'var(--red)';
+ btns[0].style.background = '';
+ btns[0].style.borderColor = '';
+ btns[0].style.color = '';
+ }
+ }
+ updateScore();
+}
+
+function preflightVerdict(){
+ // Q1, Q2, Q4, Q5 = hard fails on No. Q3 = soft warning.
+ const pf = STATE.preflight;
+ const hardFails = [1,2,4,5].filter(q => pf[q] === false);
+ const softWarn = pf[3] === false;
+ return { hardFails, softWarn, anyAnswered: Object.values(pf).some(v => v !== null) };
+}
+
+function onCategoryChange(){
+ const cat = document.getElementById('proj-category').value;
+ STATE.category = cat;
+ // Show/hide Q6 (Large only)
+ const q6 = document.getElementById('fs-q6');
+ q6.style.display = (cat === 'large') ? '' : 'none';
+ // Update max-points labels per category
+ // Large: Q1 10, Q2 38, Q3 20, Q4 10, Q5 5, Q6 5, Q7 7, Q8 5 (total 100)
+ // Medium: Q1 10, Q2 40, Q3 25, Q4 10, Q5 5, Q6 - , Q7 5, Q8 5 (total 100)
+ // Small: Q1 15, Q2 40, Q3 25, Q4 10, Q5 10, Q6 - , Q7 - , Q8 - (total 100)
+ // NI: Q1 10, Q2 35, Q3 - , Q4 15, Q5 15, Q6 5, Q7 20, Q8 - (total 100)
+ // Plan: Q1 15, Q2 30, Q3 - , Q4 30, Q5 25, Q6 - , Q7 - , Q8 - (total 100)
+ const maxes = {
+ large: { q1:10, q2:38, q3:20, q4:10, q5:5, q6:5, q7:7, q8:5 },
+ medium: { q1:10, q2:40, q3:25, q4:10, q5:5, q6:0, q7:5, q8:5 },
+ small: { q1:15, q2:40, q3:25, q4:10, q5:10, q6:0, q7:0, q8:0 },
+ ni: { q1:10, q2:35, q3:0, q4:15, q5:15, q6:5, q7:20, q8:0 },
+ plan: { q1:15, q2:30, q3:0, q4:30, q5:25, q6:0, q7:0, q8:0 }
+ }[cat];
+ for (const k of ['q1','q2','q3','q4','q5','q6','q7','q8']){
+ const el = document.getElementById(`${k}-max`);
+ if (el) el.textContent = maxes[k];
+ const fs = document.getElementById(`fs-${k}`);
+ if (fs && k !== 'q6'){
+ fs.style.display = (maxes[k] === 0) ? 'none' : '';
+ }
+ }
+ updateScore();
+}
+
+function toggleCB(el){ el.classList.toggle('checked'); updateScore(); }
+function setScale(el){
+ const row = el.closest('.scale-row');
+ row.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+ el.classList.add('active');
+ updateScore();
+}
+
+function getCB(name){
+ const el = document.querySelector(`.cb-item[data-cb="${name}"]`);
+ return el ? el.classList.contains('checked') : false;
+}
+function getScale(name){
+ const row = document.querySelector(`.scale-row[data-scale="${name}"]`);
+ if (!row) return 0;
+ const active = row.querySelector('.scale-btn.active');
+ return active ? parseInt(active.dataset.v, 10) : 0;
+}
+function getSel(id){ const e = document.getElementById(id); return e ? e.value : ''; }
+
+/* ─────────── SECTION SCORERS: calibrated to Cycle 7 awards (96, 95) ─────────── */
+
+function scoreQ1(maxPts){
+ if (getSel('q1-qualifies') !== 'yes') return 0;
+ const tool = getSel('q1-tool');
+ const sev = getSel('q1-severity');
+ const direct = getScale('q1-direct'); // 0-4
+ // Tribal = automatic full points (per rubric)
+ if (tool === 'tribal' || sev === 'tribal') return maxPts;
+ // Severity sub-component (rubric scales by tool & severity tier)
+ // Map severity to severity points: extreme=4, high=3, moderate=2 (out of 4 for Large; scaled)
+ const sevMap = { extreme:1.00, high:0.75, moderate:0.50 };
+ const sevFrac = sevMap[sev] || 0.50;
+ // Project Location (qualifies) = full sub-component
+ const locFrac = 1.0;
+ // Direct Benefit = direct/4
+ const dbFrac = direct/4;
+ // Weighted combination: direct benefit ~40%, severity ~30%, location ~30% (matches rubric)
+ const fraction = 0.40*dbFrac + 0.30*sevFrac + 0.30*locFrac;
+ return Math.round(fraction * maxPts * 10) / 10;
+}
+
+function scoreQ2(maxPts){
+ // Statement of Need: count of 6 possible items
+ const needItems = ['q2-context','q2-destinations','q2-modeshift','q2-mobility','q2-health-local','q2-vulnerable'];
+ const needCount = needItems.filter(getCB).length;
+ // Addressing the Need: count of 6 items
+ const addrItems = ['q2-addr-gap','q2-addr-newroute','q2-addr-barrier','q2-addr-quality','q2-addr-counts','q2-addr-ages'];
+ const addrCount = addrItems.filter(getCB).length;
+ // Quality scale 0-4
+ const quality = getScale('q2-quality');
+ // Need = 0.45 of max, Addr = 0.40 of max, Quality multiplier on rest
+ const needFrac = needCount / 6;
+ const addrFrac = addrCount / 6;
+ const qualFrac = quality / 4;
+ // Weighted: need 45%, addr 40%, quality 15% as a multiplier
+ const fraction = (0.45*needFrac + 0.40*addrFrac + 0.15*qualFrac);
+ return Math.round(fraction * maxPts * 10) / 10;
+}
+
+function scoreQ3(maxPts){
+ if (maxPts === 0) return 0;
+ const dq = getSel('q3-data-quality');
+ const dqMap = { strong:1.0, good:0.75, alternate:0.65, weak:0.30, none:0 };
+ const dqFrac = dqMap[dq] ?? 0.30;
+ const cm = getScale('q3-cm'); // 0-4
+ const cmFrac = cm/4;
+ const infDef = getCB('q3-influence-defined');
+ const infRea = getCB('q3-influence-reasonable');
+ const infFrac = (infDef?0.5:0) + (infRea?0.5:0);
+ const vuln = ['q3-children','q3-older','q3-disabilities','q3-dac-safety'].filter(getCB).length / 4;
+ // Weights: data 40%, countermeasures 35%, influence area 15%, vulnerable users 10%
+ const fraction = 0.40*dqFrac + 0.35*cmFrac + 0.15*infFrac + 0.10*vuln;
+ return Math.round(fraction * maxPts * 10) / 10;
+}
+
+function scoreQ4(maxPts){
+ const rounds = getSel('q4-rounds');
+ const rMap = { '0':0, '1':0.30, '2':0.60, '3':0.85, ongoing:1.0 };
+ const roundsFrac = rMap[rounds] ?? 0;
+ const methods = ['q4-inperson','q4-online','q4-intercept','q4-language','q4-cbo','q4-school'].filter(getCB).length / 6;
+ const change = getSel('q4-change');
+ const cMap = { no:0, minor:0.40, meaningful:0.85, codeveloped:1.0 };
+ const changeFrac = cMap[change] ?? 0;
+ const dac = (getCB('q4-dac-meetings')?0.5:0) + (getCB('q4-dac-led')?0.5:0);
+ // Weights: rounds 30%, methods 25%, change 30%, DAC 15%
+ const fraction = 0.30*roundsFrac + 0.25*methods + 0.30*changeFrac + 0.15*dac;
+ return Math.round(fraction * maxPts * 10) / 10;
+}
+
+function scoreQ5(maxPts){
+ const bp = ['q5-class4','q5-protected','q5-quickbuild','q5-greeninfra','q5-traffic-calming','q5-leading-ped'].filter(getCB).length / 6;
+ const balance = getScale('q5-balance') / 3;
+ // Weights: best practices 70%, balance 30%
+ const fraction = 0.70*bp + 0.30*balance;
+ return Math.round(fraction * maxPts * 10) / 10;
+}
+
+function scoreQ6(maxPts){
+ if (maxPts === 0) return 0;
+ const lvl = getSel('q6-level');
+ const lvlMap = { incremental:0.20, significant:0.55, transformative:0.85, catalytic:1.0 };
+ const lvlFrac = lvlMap[lvl] ?? 0.20;
+ const net = ['q6-network','q6-transit','q6-schools','q6-jobs'].filter(getCB).length / 4;
+ // Weights: level 65%, network 35%
+ const fraction = 0.65*lvlFrac + 0.35*net;
+ return Math.round(fraction * maxPts * 10) / 10;
+}
+
+function scoreQ7(maxPts){
+ if (maxPts === 0) return 0;
+ // 4 doc-consistency checkboxes (q7-checklist, q7-estimate-recon, q7-layout, q7-dlae)
+ const docCount = ['q7-checklist','q7-estimate-recon','q7-layout','q7-dlae'].filter(getCB).length;
+ // DLAE only required if SHS: give credit if not SHS too
+ const docFrac = Math.min(1, docCount / 3.5);
+ const coste = getScale('q7-coste') / 3;
+ // Weights: docs 60%, cost-effectiveness 40%
+ const fraction = 0.60*docFrac + 0.40*coste;
+ return Math.round(fraction * maxPts * 10) / 10;
+}
+
+function scoreQ8(maxPts){
+ if (maxPts === 0) return 0;
+ const matchSel = getSel('q8-match');
+ if (matchSel === 'tribal') return maxPts;
+ const matchPct = parseInt(matchSel, 10) || 0;
+ // Per rubric: tiered by % match.
+ const matchMap = { 0:0, 5:0.20, 10:0.45, 15:0.65, 20:0.85, 30:1.00 };
+ const matchFrac = matchMap[matchPct] ?? 0;
+ const commit = getSel('q8-commitment');
+ const cMap = { none:0.40, loi:0.60, cip:0.85, resolution:0.95, cash:1.00 };
+ const commitFactor = cMap[commit] ?? 0.40;
+ return Math.round(matchFrac * commitFactor * maxPts * 10) / 10;
+}
+
+/* ─────────── MAIN UPDATE ─────────── */
+function updateScore(){
+ const cat = STATE.category;
+ const maxes = {
+ large: { q1:10, q2:38, q3:20, q4:10, q5:5, q6:5, q7:7, q8:5 },
+ medium: { q1:10, q2:40, q3:25, q4:10, q5:5, q6:0, q7:5, q8:5 },
+ small: { q1:15, q2:40, q3:25, q4:10, q5:10, q6:0, q7:0, q8:0 },
+ ni: { q1:10, q2:35, q3:0, q4:15, q5:15, q6:5, q7:20, q8:0 },
+ plan: { q1:15, q2:30, q3:0, q4:30, q5:25, q6:0, q7:0, q8:0 }
+ }[cat];
+
+ // Mirror Q8 commitment into rg-match disabled select
+ const q8c = getSel('q8-commitment');
+ const rgM = document.getElementById('rg-match');
+ if (rgM){
+ const labelMap = { none:'None / verbal only', loi:'Letter of intent', cip:'Programmed in CIP', resolution:'Council/board resolution', cash:'Cash on hand / encumbered' };
+ rgM.innerHTML = `<option>${labelMap[q8c] || 'Linked to Q8'}</option>`;
+ }
+
+ const scores = {
+ q1: scoreQ1(maxes.q1),
+ q2: scoreQ2(maxes.q2),
+ q3: scoreQ3(maxes.q3),
+ q4: scoreQ4(maxes.q4),
+ q5: scoreQ5(maxes.q5),
+ q6: scoreQ6(maxes.q6),
+ q7: scoreQ7(maxes.q7),
+ q8: scoreQ8(maxes.q8)
+ };
+
+ for (const k of Object.keys(scores)){
+ const el = document.getElementById(`${k}-score`);
+ if (el) el.textContent = Math.round(scores[k]*10)/10;
+ }
+
+ let total = Object.values(scores).reduce((a,b) => a+b, 0);
+ total = Math.round(total*10)/10;
+
+ // Pre-flight check
+ const pf = preflightVerdict();
+ let band = 'borderline', bandLabel = 'MPO competitive / Statewide borderline (88–93.5)';
+ if (pf.hardFails.length > 0){
+ total = 0;
+ band = 'disqualified';
+ bandLabel = `Disqualifying issue (Q${pf.hardFails.join(', Q')})`;
+ } else if (total >= 94){
+ band = 'highly';
+ bandLabel = 'Statewide competitive (94+ · Cy8 SW cutoff = 94)';
+ } else if (total >= 88){
+ band = 'borderline';
+ bandLabel = 'SUR / MPO competitive (88–93.5 · Cy8 SUR = 93)';
+ } else {
+ band = 'unlikely';
+ bandLabel = 'Unlikely to fund (<88)';
+ }
+ if (pf.softWarn && pf.hardFails.length === 0){
+ bandLabel += ' · Q3 caution';
+ }
+
+ document.getElementById('total-score').innerHTML = `${total}<small>/100</small>`;
+ const bandEl = document.getElementById('band');
+ bandEl.className = `competitiveness-band ${band}`;
+ bandEl.textContent = bandLabel;
+
+ renderSectionBars(scores, maxes);
+ renderThresholdChart(total);
+ renderGates();
+ renderRecommendations(scores, maxes, total, pf);
+}
+
+function renderSectionBars(scores, maxes){
+ const container = document.getElementById('section-bars');
+ const labels = {
+ q1:['Q1 Disadvantaged Communities','DAC qualification + benefit'],
+ q2:['Q2 Increase Walking & Biking','Largest section: need + addressing'],
+ q3:['Q3 Reduce Collisions','Crash data + countermeasures'],
+ q4:['Q4 Public Participation','Process + DAC engagement'],
+ q5:['Q5 Innovation','Best practices + balance'],
+ q6:['Q6 Transformative','Large only'],
+ q7:['Q7 Scope & Cost-Eff.','Doc consistency'],
+ q8:['Q8 Leveraging','Match commitment']
+ };
+ container.innerHTML = Object.keys(scores).filter(k => maxes[k] > 0).map(k => {
+ const score = Math.round(scores[k]*10)/10;
+ const max = maxes[k];
+ const pct = max > 0 ? (score/max)*100 : 0;
+ return `
+ <div class="score-bar-row">
+ <div class="sb-name">${labels[k][0]}<small>${labels[k][1]}</small></div>
+ <div class="sb-num">${score}<small>/${max}</small></div>
+ <div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%;"></div></div>
+ </div>`;
+ }).join('');
+}
+
+function renderThresholdChart(userTotal){
+ // Official CTC cutoffs: Cycle 8 (Dec 3, 2026 Res. G-26-75): 94 statewide ($309.7M), 93 SUR ($61.9M). Cycle 7: 96/95. Cycle 6: 89. Cycle 5: 85.
+ const rows = [
+ { cycle:'Cycle 5', sub:'2021', threshold:85, range:[80,100] },
+ { cycle:'Cycle 6', sub:'2023', threshold:89, range:[80,100] },
+ { cycle:'Cycle 7', sub:'2025 statewide', threshold:96, range:[80,100] },
+ { cycle:'Cycle 7', sub:'2025 SUR set-aside', threshold:95, range:[80,100] },
+ { cycle:'Cycle 8', sub:'2027 statewide (adopted Dec 2026)', threshold:94, range:[80,100] },
+ { cycle:'Cycle 8', sub:'2027 SUR (adopted Dec 2026)', threshold:93, range:[80,100] }
+ ];
+ const container = document.getElementById('threshold-chart');
+ container.innerHTML = rows.map(r => {
+ const fillW = ((r.threshold - r.range[0]) / (r.range[1] - r.range[0])) * 100;
+ const userPos = userTotal > 0 ? Math.max(0, Math.min(100, ((userTotal - r.range[0]) / (r.range[1] - r.range[0])) * 100)) : -1;
+ return `
+ <div class="threshold-row">
+ <div class="tr-cycle">${r.cycle}<small>${r.sub}</small></div>
+ <div class="tr-bar">
+ <div class="tr-bar-fill" style="width:${fillW}%;"></div>
+ <div class="tr-marker" style="left:${fillW}%;" title="Funded threshold: ${r.threshold}"></div>
+ ${userPos >= 0 ? `<div class="tr-marker user" style="left:${userPos}%;" title="Your score: ${userTotal}"></div>` : ''}
+ </div>
+ <div class="tr-num">${r.threshold}</div>
+ </div>`;
+ }).join('') + `<p style="font-size:11px; color:var(--muted); margin-top:10px; line-height:1.5;">Green markers = published CTC cycle thresholds (including Cycle 8 Dec 3, 2026 adoption: 94 Statewide on $309.7M, 93 Small Urban/Rural on $61.9M). Cyan = your current score. Scores in the mid-80s to 93.5 remain competitive in the $247.7M MPO Component (June 2027 adoption).</p>`;
+}
+
+function renderGates(){
+ const env = getSel('rg-env');
+ const dsg = getSel('rg-design');
+ const row = getSel('rg-row');
+ const q8c = getSel('q8-commitment');
+
+ const envMap = {
+ complete: { s:'ready', t:'NEPA/CEQA cleared. Strongest possible posture; reinforce in narrative.' },
+ underway: { s:'partial', t:'Studies in progress. State expected determination type and milestone dates.' },
+ 'cleared-cat': { s:'partial', t:'Cat. Ex. expected. State why and reference Caltrans SER guidance.' },
+ initiated: { s:'notready', t:'Just initiated: narrative must show a credible path to clearance pre-construction.' },
+ notstarted: { s:'notready', t:'Not started is a deliverability red flag. Initiate technical studies before submittal.' }
+ };
+ const dsgMap = {
+ '0': { s:'notready', t:'Concept-only design will weaken Q7. Get to at least 15% before submittal.' },
+ '15': { s:'partial', t:'Alternatives selected. Consistent with PA&ED-stage application.' },
+ '30': { s:'partial', t:'Preliminary engineering complete. Strong posture for PE-only request.' },
+ '65': { s:'ready', t:'PS&E underway. Strong readiness signal.' },
+ '95': { s:'ready', t:'PS&E nearly complete. Construction-ready application.' }
+ };
+ const rowMap = {
+ na: { s:'ready', t:'Within existing public ROW. State this explicitly in narrative: don\'t leave evaluators guessing.' },
+ acquired: { s:'ready', t:'Fully acquired. Strongest ROW posture.' },
+ underway: { s:'partial', t:'Acquisition underway. Identify parcels, schedule, and budget in narrative.' },
+ assessed: { s:'partial', t:'Needs identified. Show acquisition strategy and credible timeline.' },
+ unknown: { s:'notready', t:'Unassessed ROW is a deliverability red flag. Conduct a parcel review before submittal.' }
+ };
+ const matchMap = {
+ none: { s:'notready', t:'No commitment hurts Q8. At minimum, get a letter of intent before submittal.' },
+ loi: { s:'partial', t:'Letter of intent is the floor. Programmed CIP or resolution scores higher.' },
+ cip: { s:'ready', t:'Programmed in CIP: strong posture. Cite the CIP page in your narrative.' },
+ resolution: { s:'ready', t:'Council/board resolution: among the strongest commitment forms.' },
+ cash: { s:'ready', t:'Cash on hand / encumbered: strongest possible commitment.' }
+ };
+
+ const gates = [
+ { title:'Environmental clearance', meta: envMap[env] },
+ { title:'Design % complete', meta: dsgMap[dsg] },
+ { title:'Right-of-way', meta: rowMap[row] },
+ { title:'Match commitment', meta: matchMap[q8c] }
+ ];
+ const labelMap = { ready:'Ready', partial:'Partial', notready:'Not ready', unknown:'Unknown' };
+ document.getElementById('gate-summary').innerHTML = gates.map(g => `
+ <div class="gate-card">
+ <div class="gate-header">
+ <h5>${g.title}</h5>
+ <span class="gate-status ${g.meta?.s||'unknown'}">${labelMap[g.meta?.s||'unknown']}</span>
+ </div>
+ <p class="help">${g.meta?.t || 'Select a status to see guidance.'}</p>
+ </div>`).join('');
+}
+
+function renderRecommendations(scores, maxes, total, pf){
+ const recs = [];
+ const fracOf = (k) => maxes[k] > 0 ? scores[k]/maxes[k] : 1;
+
+ // Pre-flight failures = highest priority
+ if (pf.hardFails.length > 0){
+ pf.hardFails.forEach(q => {
+ const reasons = {
+ 1:'Pre-flight Q1: project does not qualify as benefiting a DAC. ATP scoring weights DAC heavily: without qualification, all Q1 points are lost. Verify CalEnviroScreen 4.0 (≥40.05), MHI (<$79,297.60), HPI 3.0 (≤25th pct), or NSLP (≥75% FRPM).',
+ 2:'Pre-flight Q2: project lacks evidence of community support. ATP applications require documented public engagement and community-driven design: fix this before investing in narrative.',
+ 4:'Pre-flight Q4: scope/cost/match aren\'t fully resolved. Reconcile narrative scope with Att. F estimate and Att. H plans before drafting.',
+ 5:'Pre-flight Q5: project hasn\'t been to council/board for application authorization. Schedule the resolution before the narrative is complete.'
+ };
+ recs.push({ priority:'high', title:`Pre-flight failure: Q${q}`, body: reasons[q] || `Resolve pre-flight Q${q} before continuing.`, uplift:'Required before any other improvements matter' });
+ });
+ }
+
+ // Q2: biggest section, most leverage
+ if (fracOf('q2') < 0.75){
+ const p = fracOf('q2') < 0.55 ? 'high' : 'medium';
+ const need = 6 - ['q2-context','q2-destinations','q2-modeshift','q2-mobility','q2-health-local','q2-vulnerable'].filter(getCB).length;
+ const addr = 6 - ['q2-addr-gap','q2-addr-newroute','q2-addr-barrier','q2-addr-quality','q2-addr-counts','q2-addr-ages'].filter(getCB).length;
+ let body = `Q2 is the largest section (${maxes.q2} pts): the highest-leverage place to lift your score. `;
+ if (need > 0) body += `${need} need-statement element${need===1?'':'s'} missing: especially valuable: <em>local</em>public health data (state/national stats are penalized) and pre-project user counts. `;
+ if (addr > 0) body += `${addr} addressing-the-need element${addr===1?'':'s'} not yet documented. `;
+ if (getScale('q2-quality') < 3) body += `Narrative quality scale is below "Strong": tighten the through-line from need to design choice. `;
+ recs.push({ priority:p, title:'Strengthen Q2 (Increase Users)', body, uplift:`Potential uplift: +${Math.round((maxes.q2 - scores.q2)*0.6*10)/10} to +${Math.round((maxes.q2 - scores.q2)*10)/10} pts`, lesson:'q2' });
+ }
+
+ // Q1: DAC
+ if (fracOf('q1') < 0.70 && getSel('q1-qualifies') === 'yes'){
+ const p = fracOf('q1') < 0.50 ? 'high' : 'medium';
+ let body = 'Q1 sub-components: Direct Benefit narrative is evaluator-scored. ';
+ if (getScale('q1-direct') < 3) body += 'Push your Direct Benefit narrative to address all 4 elements (need, gap closure, physical access, DAC request/support) with attachment evidence. ';
+ if (!getCB('q1-displacement')) body += 'Add an anti-displacement analysis (or explain why not applicable). ';
+ if (!getCB('q1-engagement')) body += 'Document DAC-specific engagement and request/support evidence. ';
+ recs.push({ priority:p, title:'Lift Q1 Direct Benefit narrative', body, uplift:`Potential uplift: +${Math.round((maxes.q1 - scores.q1)*0.7*10)/10} pts`, lesson:'q1' });
+ }
+
+ // Q3: collisions
+ if (maxes.q3 > 0 && fracOf('q3') < 0.75){
+ const p = fracOf('q3') < 0.50 ? 'high' : 'medium';
+ let body = '';
+ const dq = getSel('q3-data-quality');
+ if (dq === 'weak' || dq === 'none') body += 'Collision data is the foundation of Q3. Build a TIMS heat map plus a project-area collision map covering 5–11 years. If data is sparse, supplement with Street Story or systemic safety analysis. ';
+ if (getScale('q3-cm') < 3) body += 'Tie each countermeasure to a specific crash-type trend. Cite Caltrans Local Roadway Safety Manual or FHWA CRF/CMF values. ';
+ if (!getCB('q3-influence-reasonable')) body += 'Reasonable influence area: ~250 ft for new signals, corridor for road diets, intersection footprint for crosswalks. Over-claiming is a known scoring trap. ';
+ recs.push({ priority:p, title:'Strengthen Q3 (Reduce Collisions)', body, uplift:`Potential uplift: +${Math.round((maxes.q3 - scores.q3)*0.6*10)/10} pts`, lesson:'q3' });
+ }
+
+ // Q4: public participation
+ if (fracOf('q4') < 0.75){
+ const p = fracOf('q4') < 0.50 ? 'high' : 'medium';
+ let body = '';
+ if (getSel('q4-change') !== 'meaningful' && getSel('q4-change') !== 'codeveloped') body += 'Document a "what we heard / what we changed" matrix with before/after design examples: this is the evidence evaluators look for. ';
+ const methods = ['q4-inperson','q4-online','q4-intercept','q4-language','q4-cbo','q4-school'].filter(getCB).length;
+ if (methods < 4) body += 'Diversify engagement methods: intercept surveys at the project location, language access, and CBO partnership are the high-yield additions. ';
+ if (!getCB('q4-dac-meetings')) body += 'Hold meetings in DAC neighborhoods, not just at city hall. ';
+ recs.push({ priority:p, title:'Lift Q4 Public Participation', body, uplift:`Potential uplift: +${Math.round((maxes.q4 - scores.q4)*0.7*10)/10} pts`, lesson:'q4' });
+ }
+
+ // Q7: doc consistency
+ if (maxes.q7 > 0 && fracOf('q7') < 0.80){
+ const docs = ['q7-checklist','q7-estimate-recon','q7-layout'].filter(getCB).length;
+ if (docs < 3){
+ recs.push({ priority:'medium', title:'Reconcile narrative, estimate, and plans', body:'Document inconsistency is one of the most common evaluator findings. Run a single pre-submittal reconciliation pass: Att. A narrative, Att. B engineer\'s checklist, Att. F estimate, Att. H plans/SOW, and PPR / 25-I exhibits all need to tell the same story with the same numbers.', uplift:`Potential uplift: +${Math.round((maxes.q7 - scores.q7)*0.7*10)/10} pts`, lesson:'q7' });
+ }
+ }
+
+ // Q8: match commitment
+ if (maxes.q8 > 0 && fracOf('q8') < 0.70){
+ const c = getSel('q8-commitment');
+ if (c === 'none' || c === 'loi'){
+ recs.push({ priority:'medium', title:'Strengthen match commitment', body:'Move match from verbal/LOI to programmed-in-CIP or council-resolution-committed. Cash on hand is strongest. Note: pre-construction phase costs and in-kind contributions do not count toward leveraging.', uplift:`Potential uplift: +${Math.round((maxes.q8 - scores.q8)*0.6*10)/10} pts`, lesson:'q8' });
+ }
+ }
+
+ // Readiness gates
+ const env = getSel('rg-env');
+ if (env === 'notstarted' || env === 'initiated'){
+ recs.push({ priority:'medium', title:'Initiate environmental clearance', body:'Environmental posture is a deliverability gate: evaluators consider it on Q7 and tiebreakers. Initiate technical studies and identify the expected determination type before submittal.', uplift:'Indirect: affects Q7 + tiebreakers' });
+ }
+
+ const dsg = getSel('rg-design');
+ if (dsg === '0'){
+ recs.push({ priority:'low', title:'Advance design beyond concept', body:'Concept-only design weakens Q7 readiness. Get to at least 15% (alternatives selected) before submittal.', uplift:'Indirect: affects Q7' });
+ }
+
+ // If no recs, comfort message
+ if (recs.length === 0){
+ document.getElementById('recommendations').innerHTML = `<div class="rec-card low"><div class="rec-head"><h5>No high-leverage gaps identified</h5></div><p>Your section scores are strong across the rubric. Continue to focus on narrative quality, attachment-narrative reconciliation, and final QC before submission.</p></div>`;
+ return;
+ }
+
+ // Sort: high → medium → low
+ const order = { high:0, medium:1, low:2 };
+ recs.sort((a,b) => order[a.priority] - order[b.priority]);
+
+ document.getElementById('recommendations').innerHTML = recs.map(r => `
+ <div class="rec-card ${r.priority}">
+ <div class="rec-head">
+ <h5>${r.title}</h5>
+ <span class="tag tag-${r.priority==='high'?'red':r.priority==='medium'?'orange':'yellow'}">${r.priority.toUpperCase()}</span>
+ ${r.lesson?`<span class="tag tag-grey" style="cursor:pointer;" onclick="switchTab('lessons'); filterLessons('${r.lesson}');">See lessons</span>`:''}
+ </div>
+ <p>${r.body}</p>
+ ${r.uplift?`<div class="rec-uplift">${r.uplift}</div>`:''}
+ </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ TAB 4: LESSONS-LEARNED BANK
+ ═══════════════════════════════════════════════════════════════════════════ */
+
+const LESSONS = [
+ { cat:'q1', title:'DAC qualification asserted by proximity, not residency',
+ desc:'Application claimed DAC benefit because the project was "near" a DAC tract, not because it served residents <em>of</em>a DAC tract. The Direct Benefit narrative collapses without resident-level evidence: destinations DAC residents use, access points from DAC tracts, engagement records of DAC residents.',
+ fix:'Qualify on the tract(s) the project actually serves. List every Census Tract / Block Group / Place number on the DAC ID doc and show DAC residents traveling to project-area destinations on the project area map.' },
+ { cat:'q1', title:'Used CEJST or USDOT ETC as the qualifying tool',
+ desc:'CEJST and USDOT Equity Transportation Communities are no longer accepted in Cycle 8 (per the 2027 ATP Guidelines). Applications relying on these tools fail Q1 qualification entirely.',
+ fix:'Re-qualify under one of the accepted tools: CalEnviroScreen 4.0 (≥ 40.05), MHI (< $79,297.60), HPI 3.0 (≤ 25th percentile), NSLP (≥ 75% FRPM), or Federally Recognized Tribal Lands.' },
+ { cat:'q1', title:'No anti-displacement analysis or explanation of why not applicable',
+ desc:'Anti-displacement is a Part A required element. Applications that omit it without explanation lose Direct Benefit points and signal incomplete community engagement: even if displacement risk is low.',
+ fix:'Include an anti-displacement memo or a brief narrative explaining why displacement risk is not applicable (e.g., project is within ROW, no acquisition, no major property value uplift expected).' },
+
+ { cat:'q2', title:'Generic mode-shift claim without project-specific logic',
+ desc:'"This project will increase walking and biking" with no project-area data, destinations, or causal chain. Evaluators consistently note generic Statements of Need as the most common reason strong technical projects score in the 70s.',
+ fix:'Build a project-specific causal chain: existing user counts (or proxy data), specific destinations within walk/bike shed, the gap or barrier the project closes, and pre/post mode-share expectations grounded in comparable projects.' },
+ { cat:'q2', title:'Public health data presented at state/national level instead of project-area',
+ desc:'Statewide obesity rates or national pedestrian fatality trends do not score. The rubric specifically rewards <em>local</em>public health data: project-area census tracts, county health rankings at the tract level, or local hospital admission data.',
+ fix:'Pull tract-level data from California Healthy Places Index or county public health departments. State-level data is appropriate only as context, never as the primary evidence.' },
+ { cat:'q2', title:'No pre-project user count baseline',
+ desc:'Without a pre-project count, post-project evaluation is impossible: evaluators flag this as both a Q2 weakness and a Q4/Q7 evaluation/sustainability concern. NCHRP-style 24-hour bike/ped counts at the project location are inexpensive and high-yield.',
+ fix:'Conduct at least one weekday + one weekend 24-hour count at 2–3 project-area locations before submittal. Reference counts in the narrative as "Year 0" baseline.' },
+
+ { cat:'q3', title:'Influence area over-claimed for the countermeasure',
+ desc:'Claiming a 1/2-mile influence area for a single new traffic signal, or county-wide influence for a corridor project. The rubric specifies ~250 ft for new signals, the corridor itself for road diets/Class IV, and the intersection footprint for crosswalk improvements.',
+ fix:'Match each countermeasure to its literature-supported influence area. Cite Caltrans Local Roadway Safety Manual or FHWA CRF/CMF documentation.' },
+ { cat:'q3', title:'Countermeasures not linked to documented crash trends',
+ desc:'Application lists treatments (RRFB, curb extensions, bike lanes) but does not show which crash type each addresses. Evaluators score Q3 partially on the explicit narrative chain from crash trend → countermeasure → expected reduction.',
+ fix:'For each countermeasure, name the specific crash type/trend it addresses, cite CRF/CMF, and quantify expected reduction. A small table format works well.' },
+ { cat:'q3', title:'5–11 year collision summary not provided',
+ desc:'Some applications include only 3-year crash data, missing the rubric expectation of 5–11 year summaries that reveal trends. Short windows can hide systemic patterns that justify investment.',
+ fix:'Use TIMS to pull 5- and 11-year datasets. Include both heat maps and a project-area collision map; summarize trends by mode and severity.' },
+
+ { cat:'q4', title:'Pro-forma engagement (one open house, no follow-through)',
+ desc:'A single noticed public meeting at city hall, weeknight, English only, no record of what changed: scores low on rounds, methods, language access, and "design changed by community input." Evaluators consistently rank this the second most common scoring weakness after Q2 generality.',
+ fix:'Multiple rounds, multiple modes, in-DAC-neighborhood, language-accessible, with a documented "what we heard / what we changed" matrix. Partner with at least one CBO.' },
+ { cat:'q4', title:'No "what changed" documentation',
+ desc:'Engagement happened, but the narrative doesn\'t connect community input to design choices. Evaluators interpret this as engagement-as-process rather than engagement-as-decision-input.',
+ fix:'Maintain a running matrix during engagement: input received → discussion → design change (or rationale for not changing). Include a one-page version as a narrative exhibit.' },
+ { cat:'q4', title:'DAC engagement happened only at city hall',
+ desc:'When all engagement venues are at the agency offices, DAC residents face geographic and trust barriers to participation. Rubric explicitly rewards DAC-neighborhood meetings.',
+ fix:'Hold at least one engagement event in the DAC neighborhood the project serves. School cafeterias, faith-community spaces, and CBO offices score well.' },
+
+ { cat:'q5', title:'No best-practice elements identified',
+ desc:'Application proposes a project entirely composed of standard treatments (Class II bike lanes, standard crosswalks). Rubric rewards Class IV separation, protected intersections, leading pedestrian intervals, traffic calming, and quick-build elements.',
+ fix:'Even modest projects can include one or two best-practice elements: a leading pedestrian interval at a key intersection, a protected corner, a raised crosswalk. Document the "why this design" choice.' },
+ { cat:'q5', title:'Aesthetic-utility balance not addressed',
+ desc:'The rubric awards points for thoughtful balance: projects optimized purely for engineering throughput or purely for aesthetics both score lower than those that document the trade-off.',
+ fix:'Include a short narrative on design choices that reflect community preferences (materials, landscaping, public art opportunities) integrated with safety and functionality.' },
+
+ { cat:'q6', title:'Transformative claim not supported by network analysis',
+ desc:'Asserting a project is "transformative" without showing how it changes regional connectivity, mode share, or land use. Q6 is Large-only and rewards demonstrable network effects.',
+ fix:'Map the project in the context of the regional bike/ped network. Show before/after connectivity, transit access changes, or destinations newly within walk/bike shed.' },
+
+ { cat:'q7', title:'Documentation inconsistency across narrative, estimate, and exhibits',
+ desc:'Att. A narrative says one scope, Att. F estimate has different quantities, Att. H plans show a third version, and the PPR / Att. 25-I has a fourth. This is the most common Q7 finding and is fully avoidable.',
+ fix:'Run a single pre-submittal reconciliation pass at T-3 weeks. One person reads every document side-by-side and flags every numerical, geographic, and scope difference for resolution.' },
+ { cat:'q7', title:'Cost-effectiveness narrative absent or qualitative-only',
+ desc:'"This project is cost-effective" without dollar-per-user, dollar-per-foot of separated bikeway, or alternatives analysis. Quantitative cost-effectiveness narratives consistently score in the upper half.',
+ fix:'Quantify: $/user-mile, $/lane-foot, alternatives analysis with selected option\'s benefit-cost ratio, or comparison to peer-project costs.' },
+
+ { cat:'q8', title:'In-kind contributions counted as match',
+ desc:'CTC considers cash funds only. Staff time, equipment use, and pre-construction phase costs do not count as leveraging.',
+ fix:'Show cash match programmed in adopted CIP, council-resolution-committed, or encumbered. If only in-kind is available, do not claim it as match in Q8.' },
+ { cat:'q8', title:'Match commitment is verbal or letter-of-intent only',
+ desc:'Verbal or LOI commitments score lower than CIP programming or resolution-committed match. They also create deliverability risk if award depends on the match materializing.',
+ fix:'Schedule the resolution before the application is finalized. CIP programming through your normal budget cycle is the strongest commitment short of cash on hand.' },
+
+ { cat:'procedural', title:'Missed MPO/RTPA supplemental application deadline',
+ desc:'Larger MPOs (MTC, SCAG, SACOG, SANDAG) require a regional supplemental form that may close 4–8 weeks before the statewide CTC deadline. Missing it disqualifies regional consideration even if the statewide application is otherwise strong.',
+ fix:'Confirm regional supplemental requirements with your MPO/RTPA in the first month of pre-application. Calendar the regional deadline as a hard milestone, not a soft target.' },
+ { cat:'procedural', title:'RTP/SCS or RTIP inconsistency surfaced late',
+ desc:'Project not consistent with the adopted RTP/SCS, or required to be in the RTIP and not currently programmed. RTIP amendment cycles can take 4–6 months: too long for in-cycle resolution.',
+ fix:'Run RTP and RTIP consistency checks in the first 4 weeks of pre-application work. If an amendment is needed, treat it as a parallel critical-path workstream from day one.' },
+ { cat:'procedural', title:'Engineer\'s checklist signed by uncertified engineer',
+ desc:'Att. B requires a CA-licensed Civil or Traffic Engineer\'s stamp. Some applications have been submitted with planning-staff signatures or out-of-state stamps and rejected at administrative review.',
+ fix:'Confirm the engineer of record is CA-licensed and current. If SHS-adjacent, also obtain DLAE sign-off: schedule this 8+ weeks before submittal.' },
+ { cat:'procedural', title:'SHS coordination forms incomplete',
+ desc:'Project touches the State Highway System but the application omits the Caltrans concurrence letter or DLAE sign-off. Caltrans lead times for concurrence are 6–12 weeks and cannot be shortened in normal operations.',
+ fix:'Initiate SHS coordination at least 16 weeks before submittal. If lead times are too short, descope SHS elements rather than submitting an incomplete package.' },
+ { cat:'procedural', title:'Council resolution adopted after submittal',
+ desc:'Application requires a governing-body resolution authorizing submission and committing match. Adopting after submittal is grounds for administrative rejection.',
+ fix:'Brown Act notice + agenda + adoption requires a 4–6 week lead. Schedule the resolution at T-4 weeks minimum, with a backup at T-6 weeks for delays.' },
+ { cat:'procedural', title:'PPR / Att. 25-I exhibit not reconciled with narrative',
+ desc:'PPR phase costs, schedule, or scope differ from the Att. A narrative. Evaluators flag this as both a Q7 documentation issue and a deliverability concern.',
+ fix:'Update the PPR and Att. 25-I exhibit after the narrative and estimate are finalized: not before. The PPR/exhibit should be the last document touched.' },
+
+ { cat:'q2', title:'Mode-shift claim relies on a national figure',
+ desc:'Applications that say "research shows protected bikeways increase ridership 50%" without a project-area substitution. National figures are valid context but score lower than locally-grounded estimates.',
+ fix:'Use the national figure as the citation, then translate into project-area expected outcomes using local population, demographic, and trip-purpose data.' },
+ { cat:'q3', title:'No reference to Caltrans LRSM or FHWA CRF/CMF',
+ desc:'Countermeasures listed without citations to recognized crash-modification factors. Evaluators expect Caltrans Local Roadway Safety Manual or FHWA CMF Clearinghouse references for each treatment.',
+ fix:'For each countermeasure, cite the CRF/CMF source and value. Format: "RRFB at midblock crosswalk: CRF 47% for ped crashes (Caltrans LRSM Tbl. 4.2)."' },
+ { cat:'procedural', title:'File naming inconsistency causes evaluator friction',
+ desc:'Different document versions, inconsistent naming (Att A v3 final FINAL.pdf), and missing exhibits create evaluator friction that, while not directly scored, correlates with lower review attention.',
+ fix:'Standardize file names per the application instructions. Version-control internally, but submit clean filenames matching the required exhibit list.' }
+];
+
+function renderLessons(){
+ document.getElementById('lessons-container').innerHTML = LESSONS.map(l => {
+ const tagMap = {
+ q1:'tag-blue', q2:'tag-gold', q3:'tag-red', q4:'tag-green',
+ q5:'tag-purple', q6:'tag-purple', q7:'tag-orange', q8:'tag-teal',
+ procedural:'tag-grey'
+ };
+ const labelMap = {
+ q1:'Q1 · DAC', q2:'Q2 · Increase Users', q3:'Q3 · Reduce Collisions',
+ q4:'Q4 · Public Participation', q5:'Q5 · Innovation', q6:'Q6 · Transformative',
+ q7:'Q7 · Scope/Cost', q8:'Q8 · Leveraging', procedural:'Procedural'
+ };
+ return `
+ <div class="ll-card" data-cat="${l.cat}">
+ <div class="ll-head">
+ <span class="tag ${tagMap[l.cat]}">${labelMap[l.cat]}</span>
+ <h5>${l.title}</h5>
+ </div>
+ <p>${l.desc}</p>
+ <div class="ll-fix"><strong>Fix:</strong> ${l.fix}</div>
+ </div>`;
+ }).join('');
+}
+
+function filterLessons(cat){
+ document.querySelectorAll('.ll-filter button').forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+ document.querySelectorAll('.ll-card').forEach(c => {
+ c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+ });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ INITIALIZATION
+ ═══════════════════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+ // Set start date to today
+ const today = new Date();
+ document.getElementById('tg-start').value = today.toISOString().split('T')[0];
+
+ // Render checklist
+ renderChecklist();
+
+ // Render lessons
+ renderLessons();
+
+ // Initial scoring update
+ onCategoryChange();
+
+ // Initial timeline
+ generateTimeline(false);
+});
+</script>
+
+<!-- Year stamp + reveal-on-scroll (matches site.js behavior) -->
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<script src="site-blanket-disclosure.js" defer></script>
+</body>
+</html>

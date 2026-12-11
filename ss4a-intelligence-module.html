@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en" data-tg-intel-gate="locked">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS4A Intelligence Module · TrafficGrants.ai</title>
+<meta name="description" content="SS4A grant intelligence: federal Safe Streets and Roads for All awards FY22 to FY25, application strategy, and FY26 NOFO key facts for California local agencies.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://trafficgrants.ai/ss4a-intelligence-module.html">
+<meta property="og:title" content="SS4A Intelligence Module · TrafficGrants.ai">
+<meta property="og:description" content="Four years of federal Safe Streets and Roads for All awards: national geography, California-specific intelligence, and FY26 application strategy.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* =====================================================================
+   SS4A Intelligence Module. Light Theme
+   ===================================================================== */
+
+:root {
+  --navy:       #003F7F;
+  --gold:       #FFC72C;
+  --bg:         #faf8f3;
+  --paper:      #ffffff;
+  --ink:        #142037;
+  --ink-soft:   #3b4a66;
+  --muted:      #7a8497;
+  --rule:       #e8e2d1;
+  --rule-soft:  #f0ead9;
+
+  --surface:        #ffffff;
+  --surface-warm:   #fdfaf2;
+  --surface-tint:   #f4ecda;
+
+  --status-ok:      #2f7d4f;  --status-ok-bg:    #e8f1eb;
+  --status-warn:    #b08512;  --status-warn-bg:  #faf2dc;
+  --status-risk:    #b85d1e;  --status-risk-bg:  #f7e9dc;
+  --status-stop:    #a32a2a;  --status-stop-bg:  #f7e1e1;
+
+  --accent-blue:    #1d5fa6;  --accent-blue-bg:    #e6effa;
+  --accent-teal:    #1d6e6e;  --accent-teal-bg:    #e3f0ee;
+  --accent-purple:  #5e3a9a;  --accent-purple-bg:  #ece5f5;
+  --accent-orange:  #b85d1e;  --accent-orange-bg:  #f7e9dc;
+  --accent-green:   #2f7d4f;  --accent-green-bg:   #e8f1eb;
+  --accent-red:     #a32a2a;  --accent-red-bg:     #f7e1e1;
+  --accent-yellow:  #8a6510;  --accent-yellow-bg:  #faf2dc;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+body {
+  font-family:'DM Sans', system-ui, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:16px;
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 80% -10%, rgba(0,63,127,0.04), transparent 60%),
+    radial-gradient(ellipse 800px 400px at 0% 100%, rgba(255,199,44,0.05), transparent 60%);
+}
+::selection { background:var(--gold); color:var(--navy); }
+a { color:var(--navy); text-decoration:none; transition:color 0.18s; }
+a:hover { color:var(--ink); }
+
+/* SITE HEADER */
+.site-header {
+  position:sticky; top:0; z-index:50;
+  background:rgba(250,248,243,0.85);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.site-header-inner {
+  max-width:1600px; margin:0 auto; padding:18px 32px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.site-logo {
+  display:flex; align-items:baseline; gap:2px;
+  font-family:'DM Serif Display', serif;
+  color:var(--navy);
+  letter-spacing:-0.01em;
+  font-size:22px; line-height:1;
+}
+.site-logo .dot {
+  display:inline-block; width:7px; height:7px; border-radius:50%;
+  background:var(--gold); margin:0 1px 0 4px; transform:translateY(-1px);
+}
+.site-logo .ai { font-size:22px; color:var(--ink); font-style:italic; }
+.site-nav { display:flex; align-items:center; gap:28px; }
+.site-nav a {
+  font-size:13px; font-weight:500; color:var(--ink-soft);
+  letter-spacing:0.01em; padding:4px 0;
+  position:relative; transition:color 0.2s;
+}
+.site-nav a:hover { color:var(--navy); }
+.site-nav a.active { color:var(--navy); }
+.site-nav a.active::after {
+  content:''; position:absolute; left:0; right:0; bottom:-2px;
+  height:2px; background:var(--gold);
+}
+
+/* PAGE HERO */
+.page-hero {
+  max-width:1600px; margin:0 auto;
+  padding:56px 32px 32px;
+  border-bottom:1px solid var(--rule);
+}
+.page-hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--navy); font-weight:600;
+  margin-bottom:18px;
+}
+.page-hero-eyebrow::before {
+  content:''; display:inline-block; width:24px; height:2px; background:var(--gold);
+}
+.page-hero-title {
+  font-family:'DM Serif Display', serif;
+  font-size:clamp(2rem, 4vw, 2.8rem);
+  line-height:1.1;
+  color:var(--ink);
+  letter-spacing:-0.01em;
+  margin-bottom:14px;
+  max-width:900px;
+}
+.page-hero-sub {
+  font-size:16px; color:var(--ink-soft);
+  max-width:880px;
+  margin-bottom:28px;
+  line-height:1.65;
+}
+.page-hero-stats {
+  display:flex; flex-wrap:wrap; gap:0;
+  border-top:1px solid var(--rule);
+  margin-top:16px;
+}
+.page-hero-stat {
+  flex:1 1 180px; padding:18px 24px 18px 0;
+  border-right:1px solid var(--rule-soft);
+  min-width:0;
+}
+.page-hero-stat:last-child { border-right:none; }
+.page-hero-stat .val {
+  font-family:'DM Serif Display', serif;
+  font-size:26px; line-height:1.05;
+  color:var(--navy);
+  letter-spacing:-0.005em;
+}
+.page-hero-stat .lbl {
+  font-size:10.5px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:0.18em;
+  margin-top:6px; font-weight:600;
+}
+
+/* TAB BAR */
+.tab-bar {
+  background:rgba(250,248,243,0.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--rule);
+  padding:0 32px;
+  display:flex; gap:0;
+  overflow-x:auto;
+  position:sticky; top:60px; z-index:40;
+  max-width:1600px; margin:0 auto;
+}
+.tab-bar::-webkit-scrollbar { height:3px; }
+.tab-bar::-webkit-scrollbar-thumb { background:var(--rule); }
+.tab-btn {
+  padding:14px 18px;
+  font-size:13px; font-weight:600;
+  color:var(--muted);
+  cursor:pointer; border:none; background:none;
+  border-bottom:2px solid transparent;
+  transition:all 0.18s;
+  white-space:nowrap;
+  font-family:'DM Sans', sans-serif;
+  letter-spacing:0.01em;
+}
+.tab-btn:hover { color:var(--ink); background:var(--surface-warm); }
+.tab-btn.active { color:var(--navy); border-bottom-color:var(--gold); }
+
+/* CONTENT */
+.content {
+  max-width:1600px; margin:0 auto;
+  padding:32px;
+}
+.tab-content { display:none; animation:fadeIn 0.25s ease-out; }
+.tab-content.active { display:block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+
+/* GRIDS */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; margin-bottom:18px; }
+.grid-4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-bottom:18px; }
+@media (max-width:1100px) { .grid-2, .grid-3, .grid-4 { grid-template-columns:1fr; } }
+
+/* CARDS */
+.card {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:24px 26px;
+  margin-bottom:18px;
+  box-shadow:0 1px 0 rgba(20,32,55,0.02);
+}
+.card-header {
+  font-family:'DM Serif Display', serif;
+  font-size:18px; line-height:1.25;
+  color:var(--ink);
+  margin-bottom:14px;
+  letter-spacing:-0.005em;
+  display:flex; align-items:center; gap:10px;
+  flex-wrap:wrap;
+}
+.card-header .icon { display:none; }  /* icons removed */
+.card p { font-size:14px; line-height:1.7; color:var(--ink-soft); margin-bottom:12px; }
+.card p:last-child { margin-bottom:0; }
+.card strong { color:var(--ink); font-weight:600; }
+
+/* METRIC BOX (overview cards) */
+.metric-box {
+  background:var(--surface-warm);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:18px 20px;
+  text-align:center;
+}
+.metric-box .val {
+  font-family:'DM Serif Display', serif;
+  font-size:28px; line-height:1.05;
+  color:var(--navy);
+  letter-spacing:-0.005em;
+}
+.metric-box .lbl {
+  font-size:10.5px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:0.16em;
+  margin-top:8px; font-weight:600;
+}
+.metric-box .sub {
+  font-size:12px; color:var(--ink-soft);
+  margin-top:6px; line-height:1.5;
+}
+
+/* CHART CONTAINERS */
+.chart-wrap {
+  position:relative;
+  height:280px;
+  background:var(--surface);
+  padding:8px 0;
+}
+
+/* TABLES */
+.data-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+.data-table thead th {
+  background:var(--surface-warm);
+  color:var(--ink);
+  font-weight:600;
+  text-align:left;
+  padding:10px 12px;
+  border-bottom:1.5px solid var(--rule);
+  font-size:11.5px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  position:sticky; top:0;
+}
+.data-table td {
+  padding:10px 12px;
+  border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;
+  color:var(--ink-soft);
+  line-height:1.5;
+}
+.data-table tbody tr:hover { background:var(--surface-warm); cursor:pointer; }
+.data-table tbody tr:last-child td { border-bottom:none; }
+.data-table td a { color:var(--navy); border-bottom:1px solid rgba(0,63,127,0.2); }
+.data-table td a:hover { border-bottom-color:var(--gold); }
+.table-wrap {
+  overflow:auto;
+  max-width:100%;
+  border:1px solid var(--rule);
+  border-radius:2px;
+}
+
+/* TAGS */
+.tag {
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:2px;
+  font-size:10.5px; font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  border:1px solid;
+  vertical-align:middle;
+  margin-right:4px;
+}
+.tag-gold,   .tag.gold   { background:var(--surface-tint);     color:var(--navy);          border-color:var(--rule); }
+.tag-green,  .tag.green  { background:var(--accent-green-bg);  color:var(--accent-green);  border-color:rgba(47,125,79,0.25); }
+.tag-blue,   .tag.blue   { background:var(--accent-blue-bg);   color:var(--accent-blue);   border-color:rgba(29,95,166,0.25); }
+.tag-red,    .tag.red    { background:var(--accent-red-bg);    color:var(--accent-red);    border-color:rgba(163,42,42,0.25); }
+.tag-orange, .tag.orange { background:var(--accent-orange-bg); color:var(--accent-orange); border-color:rgba(184,93,30,0.25); }
+.tag-yellow, .tag.yellow { background:var(--accent-yellow-bg); color:var(--accent-yellow); border-color:rgba(138,101,16,0.25); }
+.tag-purple, .tag.purple { background:var(--accent-purple-bg); color:var(--accent-purple); border-color:rgba(94,58,154,0.25); }
+.tag-teal,   .tag.teal   { background:var(--accent-teal-bg);   color:var(--accent-teal);   border-color:rgba(29,110,110,0.25); }
+
+/* INLINE TEXT COLOR HELPERS */
+.gold   { color:var(--navy); font-weight:600; }
+.green  { color:var(--status-ok); font-weight:600; }
+.red    { color:var(--status-stop); font-weight:600; }
+.blue   { color:var(--accent-blue); font-weight:600; }
+.purple { color:var(--accent-purple); font-weight:600; }
+.money  { font-family:'DM Serif Display', serif; color:var(--navy); }
+
+/* CITY SELECTOR */
+.city-selector {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.city-selector label {
+  font-size:12px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:0.14em;
+  font-weight:600;
+}
+.city-search {
+  flex:1; min-width:240px;
+  padding:10px 14px;
+  background:var(--surface-warm);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  color:var(--ink);
+  font-family:'DM Sans', sans-serif;
+  font-size:14px;
+  transition:border-color 0.18s, background 0.18s;
+}
+.city-search:focus {
+  outline:none;
+  border-color:var(--navy);
+  background:var(--surface);
+}
+.city-selector select {
+  flex:0 0 auto; min-width:240px;
+  padding:10px 14px;
+  background:var(--surface-warm);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  color:var(--ink);
+  font-family:'DM Sans', sans-serif;
+  font-size:14px;
+  cursor:pointer;
+}
+.city-selector select:focus { outline:none; border-color:var(--navy); }
+
+/* CITY DETAIL HEADER */
+.city-header {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--gold);
+  border-radius:4px;
+  padding:24px 28px;
+  margin-bottom:18px;
+  display:flex; align-items:flex-start; justify-content:space-between;
+  gap:18px; flex-wrap:wrap;
+}
+.city-name {
+  font-family:'DM Serif Display', serif;
+  font-size:24px; line-height:1.15;
+  color:var(--ink);
+  letter-spacing:-0.005em;
+  margin-bottom:4px;
+}
+.city-rank {
+  font-family:'DM Serif Display', serif;
+  font-size:36px; line-height:1;
+  color:var(--navy);
+}
+
+/* CYCLE TIMELINE (dots showing which cycles agency won) */
+.cycle-timeline {
+  display:flex; align-items:center; gap:8px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.cycle-dot {
+  width:34px; height:34px;
+  border-radius:50%;
+  background:var(--rule-soft);
+  border:1.5px solid var(--rule);
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family:'DM Serif Display', serif;
+  font-weight:700;
+  font-size:13px;
+  color:var(--muted);
+  position:relative;
+}
+.cycle-dot.dot {
+  background:var(--surface-tint);
+  border-color:var(--gold);
+  color:var(--navy);
+}
+
+/* STRATEGY CARDS (priority recommendations) */
+.strategy-card {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--navy);
+  border-radius:2px;
+  padding:16px 20px;
+  margin-bottom:10px;
+}
+.strategy-card.platinum { border-left-color:var(--accent-purple); }
+.strategy-card.gold     { border-left-color:var(--gold); }
+.strategy-card.green    { border-left-color:var(--status-ok); }
+.strategy-card .title {
+  font-family:'DM Serif Display', serif;
+  font-size:16px; line-height:1.3;
+  color:var(--ink);
+  margin-bottom:6px;
+  letter-spacing:-0.005em;
+}
+.strategy-card .reason {
+  font-size:13px; color:var(--ink-soft);
+  line-height:1.65;
+  margin:6px 0;
+}
+.strategy-card .conf {
+  display:inline-block;
+  font-size:10.5px; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  padding:3px 10px;
+  background:var(--surface-warm);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  color:var(--ink-soft);
+  margin-right:6px;
+}
+
+/* RULE CARD (universal rule callout) */
+.rule-card {
+  display:grid;
+  grid-template-columns:36px 1fr;
+  gap:14px;
+  align-items:start;
+  padding:14px 16px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  margin-bottom:8px;
+}
+.rule-num {
+  width:30px; height:30px;
+  background:var(--surface-tint);
+  color:var(--navy);
+  border:1px solid var(--rule);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Serif Display', serif;
+  font-weight:700;
+  font-size:14px;
+  flex-shrink:0;
+}
+.rule-title {
+  font-size:14px; font-weight:600;
+  color:var(--ink);
+  margin-bottom:4px;
+  line-height:1.3;
+}
+.rule-desc {
+  font-size:13px; color:var(--ink-soft);
+  line-height:1.6;
+}
+
+/* AVOID-ITEM (deprioritize cards) */
+.avoid-item {
+  background:var(--status-stop-bg);
+  border:1px solid rgba(163,42,42,0.18);
+  border-left:3px solid var(--status-stop);
+  border-radius:2px;
+  padding:14px 18px;
+  margin-bottom:8px;
+}
+.avoid-item .title {
+  font-size:13.5px; font-weight:700;
+  color:var(--status-stop);
+  margin-bottom:4px;
+}
+.avoid-item .reason {
+  font-size:13px; color:var(--ink-soft);
+  line-height:1.6;
+}
+
+/* RECOMMENDATION ITEMS (city tab) */
+.reco-panel {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--gold);
+  border-radius:4px;
+  padding:24px 28px;
+  margin-bottom:18px;
+}
+.reco-panel h3 {
+  font-family:'DM Serif Display', serif;
+  font-size:20px; line-height:1.25;
+  color:var(--ink);
+  margin-bottom:8px;
+  letter-spacing:-0.005em;
+}
+.reco-item {
+  background:var(--surface-warm);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--navy);
+  border-radius:2px;
+  padding:14px 18px;
+  margin-bottom:8px;
+}
+.reco-item .title {
+  font-family:'DM Serif Display', serif;
+  font-size:15px; line-height:1.3;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.reco-item .reason {
+  font-size:12.5px; color:var(--ink-soft);
+  line-height:1.6;
+}
+
+/* SPARKLINE / BAR-CONTAINER (used in countermeasure trends) */
+.bar-container, .sparkline {
+  display:flex;
+  align-items:flex-end;
+  gap:2px;
+  height:36px;
+  margin-top:4px;
+}
+.bar-fill, .spark-bar {
+  flex:1;
+  background:var(--accent-blue);
+  border-radius:1px 1px 0 0;
+  min-height:2px;
+  transition:background 0.15s;
+}
+.bar-fill.x, .spark-bar.x {
+  background:var(--rule);
+}
+
+/* RANGE BAR (e.g. funding range visualization) */
+.range {
+  display:inline-block;
+  font-family:'DM Serif Display', serif;
+  color:var(--navy);
+  font-size:14px;
+}
+
+/* FOOTER */
+.site-footer {
+  border-top:1px solid var(--rule);
+  background:var(--bg);
+  padding:32px;
+  margin-top:48px;
+}
+.site-footer-inner {
+  max-width:1600px; margin:0 auto;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:16px;
+  font-size:12px; color:var(--muted);
+  letter-spacing:0.01em;
+}
+.site-footer-logo {
+  font-family:'DM Serif Display', serif;
+  font-size:14px; color:var(--navy);
+}
+.site-footer-logo .ai { font-style:italic; color:var(--ink-soft); }
+.site-footer-links { display:flex; gap:20px; }
+.site-footer-links a { color:var(--muted); }
+.site-footer-links a:hover { color:var(--navy); }
+
+/* RESPONSIVE */
+@media (max-width: 880px) {
+  .site-header-inner { padding:14px 20px; }
+  .site-nav { gap:18px; }
+  .page-hero { padding:36px 20px 24px; }
+  .page-hero-stat { padding:14px 16px 14px 0; }
+  .tab-bar { padding:0 16px; }
+  .tab-btn { padding:12px 14px; font-size:12px; }
+  .content { padding:22px 20px; }
+  .site-footer { padding:24px 20px; }
+  .site-footer-inner { flex-direction:column; align-items:flex-start; }
+  .city-selector { flex-direction:column; align-items:stretch; }
+}
+@media (max-width: 480px) {
+  .site-nav a:not(.active) { display:none; }
+  .page-hero-title { font-size:1.8rem; }
+  .page-hero-stats { display:grid; grid-template-columns:1fr 1fr; }
+  .page-hero-stat { border-right:none; border-bottom:1px solid var(--rule-soft); }
+}
+
+
+
+/* INSIGHT CARDS (color-coded) */
+.insight-card {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--gold);
+  border-radius:2px;
+  padding:18px 22px;
+  margin-bottom:12px;
+}
+.insight-card.blue   { border-left-color:var(--accent-blue); }
+.insight-card.green  { border-left-color:var(--status-ok); }
+.insight-card.red    { border-left-color:var(--status-stop); }
+.insight-card.purple { border-left-color:var(--accent-purple); }
+.insight-card.orange { border-left-color:var(--accent-orange); }
+.insight-card.yellow { border-left-color:var(--accent-yellow); }
+.insight-card h4, .insight-card .strat-title {
+  font-family:'DM Serif Display', serif;
+  font-size:16px;
+  color:var(--ink);
+  margin-bottom:8px;
+  letter-spacing:-0.005em;
+}
+.insight-card p {
+  font-size:13.5px;
+  color:var(--ink-soft);
+  line-height:1.65;
+  margin:0 0 8px;
+}
+.insight-card p:last-child { margin-bottom:0; }
+.insight-card strong { color:var(--ink); font-weight:600; }
+.insight-card ul { margin:6px 0 0; padding-left:20px; font-size:13.5px; color:var(--ink-soft); line-height:1.7; }
+
+/* CALLOUTS (alert / info / gold boxes) */
+.alert-box, .info-box, .gold-box {
+  border:1px solid;
+  border-left:3px solid;
+  border-radius:2px;
+  padding:16px 22px;
+  margin:16px 0;
+}
+.alert-box {
+  background:var(--status-stop-bg);
+  border-color:rgba(163,42,42,0.2);
+  border-left-color:var(--status-stop);
+}
+.info-box {
+  background:var(--accent-blue-bg);
+  border-color:rgba(29,95,166,0.2);
+  border-left-color:var(--accent-blue);
+}
+.gold-box {
+  background:var(--surface-tint);
+  border-color:rgba(212,160,16,0.3);
+  border-left-color:var(--accent-yellow);
+}
+.alert-box h4, .info-box h4, .gold-box h4 {
+  font-size:13px; font-weight:700;
+  margin-bottom:6px;
+  letter-spacing:0.02em;
+}
+.alert-box h4 { color:var(--status-stop); }
+.info-box h4 { color:var(--accent-blue); }
+.gold-box h4 { color:var(--accent-yellow); }
+.alert-box p, .info-box p, .gold-box p {
+  font-size:13.5px;
+  color:var(--ink-soft);
+  line-height:1.7;
+  margin:0;
+}
+.alert-box strong, .info-box strong, .gold-box strong {
+  color:var(--ink);
+  font-weight:600;
+}
+.alert-box ul, .info-box ul, .gold-box ul {
+  margin:8px 0 0;
+  padding-left:20px;
+  font-size:13.5px;
+  color:var(--ink-soft);
+}
+
+/* NOFO ITEMS (lettered process steps) */
+.nofo-item {
+  display:grid;
+  grid-template-columns:42px 1fr;
+  gap:14px;
+  align-items:start;
+  padding:14px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.nofo-item:last-child { border-bottom:none; }
+.nofo-item .num {
+  width:34px; height:34px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Serif Display', serif;
+  font-weight:700;
+  font-size:15px;
+  flex-shrink:0;
+}
+.nofo-item h4 {
+  font-family:'DM Serif Display', serif;
+  font-size:15px; line-height:1.3;
+  color:var(--ink);
+  margin-bottom:4px;
+  letter-spacing:-0.005em;
+}
+.nofo-item p {
+  font-size:13.5px; color:var(--ink-soft);
+  line-height:1.65;
+  margin:0 0 6px;
+}
+.nofo-item p:last-child { margin-bottom:0; }
+
+/* STRATEGY CARDS (tier1/2/3 ranked recommendations) */
+.strategy-card {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--navy);
+  border-radius:2px;
+  padding:18px 22px;
+  margin-bottom:12px;
+}
+.strategy-card.tier1 { border-left-color:var(--gold); }
+.strategy-card.tier2 { border-left-color:var(--status-ok); }
+.strategy-card.tier3 { border-left-color:var(--accent-blue); }
+.strategy-card.platinum { border-left-color:var(--accent-purple); }
+.strategy-card.gold     { border-left-color:var(--gold); }
+.strategy-card.green    { border-left-color:var(--status-ok); }
+.strategy-card .strat-title, .strategy-card .title {
+  font-family:'DM Serif Display', serif;
+  font-size:16px; line-height:1.3;
+  color:var(--ink);
+  margin-bottom:6px;
+  letter-spacing:-0.005em;
+}
+.strategy-card .strat-desc, .strategy-card .reason {
+  font-size:13px; color:var(--ink-soft);
+  line-height:1.65;
+  margin:6px 0 10px;
+}
+.strategy-card .conf {
+  display:inline-block;
+  font-size:10.5px; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  padding:3px 10px;
+  background:var(--surface-warm);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  color:var(--ink-soft);
+  margin-right:6px;
+}
+.examples {
+  display:flex; flex-wrap:wrap; gap:6px;
+  margin-top:10px;
+}
+
+/* SCORING TABLE */
+.score-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  margin:14px 0;
+}
+.score-table thead th {
+  background:var(--surface-warm);
+  color:var(--ink);
+  font-weight:600;
+  text-align:center;
+  padding:12px 10px;
+  border-bottom:1.5px solid var(--rule);
+  font-size:11px;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+}
+.score-table thead th:first-child { text-align:left; }
+.score-table tbody td {
+  padding:10px 12px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:center;
+  vertical-align:middle;
+  color:var(--ink-soft);
+  font-size:13px;
+}
+.score-table tbody td:first-child {
+  text-align:left;
+  color:var(--ink);
+  font-weight:500;
+}
+.score-table tbody tr:last-child td { border-bottom:none; }
+.score-table tr.total-row { background:var(--surface-warm); border-top:1.5px solid var(--rule); }
+.score-table tr.total-row td { font-weight:700; color:var(--ink); padding:14px 12px; }
+.score-num {
+  font-family:'DM Serif Display', serif;
+  font-weight:700;
+  color:var(--navy);
+  font-size:15px;
+}
+.score-na {
+  color:var(--muted);
+  font-style:italic;
+  font-size:12px;
+}
+.score-minus {
+  color:var(--status-stop);
+  font-family:'DM Serif Display', serif;
+}
+.score-total {
+  font-family:'DM Serif Display', serif;
+  color:var(--navy);
+  font-size:18px;
+}
+
+/* CHECK / CROSS / TIP markers */
+.check {
+  display:inline-block;
+  width:18px; height:18px;
+  background:var(--status-ok);
+  color:var(--paper);
+  border-radius:50%;
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  line-height:18px;
+  margin-right:8px;
+  flex-shrink:0;
+}
+.cross {
+  display:inline-block;
+  width:18px; height:18px;
+  background:var(--status-stop);
+  color:var(--paper);
+  border-radius:50%;
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  line-height:18px;
+  margin-right:8px;
+  flex-shrink:0;
+}
+.tip {
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:2px 8px;
+  background:var(--accent-yellow-bg);
+  color:var(--accent-yellow);
+  border:1px solid rgba(138,101,16,0.25);
+  border-radius:2px;
+  margin-right:8px;
+}
+
+/* CHECKLIST ITEMS */
+.checklist-item {
+  display:flex; align-items:flex-start;
+  padding:10px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.checklist-item:last-child { border-bottom:none; }
+.checklist-item p {
+  flex:1;
+  font-size:13.5px;
+  color:var(--ink-soft);
+  line-height:1.65;
+  margin:0;
+}
+.checklist-item strong { color:var(--ink); font-weight:600; }
+
+/* INLINE TEXT MARKERS */
+.highlight {
+  background:var(--surface-tint);
+  padding:1px 5px;
+  border-radius:2px;
+  color:var(--navy);
+  font-weight:500;
+}
+.deadline {
+  font-family:'DM Serif Display', serif;
+  color:var(--accent-red);
+}
+.new {
+  display:inline-block;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  padding:2px 7px;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:2px;
+  text-transform:uppercase;
+  margin-left:6px;
+  vertical-align:middle;
+}
+
+/* METRIC BOX color variants */
+.metric-box.gold .val   { color:var(--accent-yellow); }
+.metric-box.blue .val   { color:var(--accent-blue); }
+.metric-box.green .val  { color:var(--status-ok); }
+.metric-box.red .val    { color:var(--status-stop); }
+.metric-box.orange .val { color:var(--accent-orange); }
+.metric-box.purple .val { color:var(--accent-purple); }
+
+
+@media print {
+  .site-header, .tab-bar, .site-footer { display:none; }
+  .tab-content { display:block !important; page-break-after:always; }
+  body { background:#fff; }
+}
+/* === Dropdown nav (added by site assembly) === */
+.site-nav .has-dropdown { position:relative; }
+.dropdown-toggle {
+  background:none; border:0; cursor:pointer;
+  font-family:'DM Sans', sans-serif;
+  font-size:13px; font-weight:500;
+  color:var(--ink-soft);
+  letter-spacing:0.01em; padding:4px 0;
+  display:inline-flex; align-items:center; gap:4px;
+  transition:color 0.2s; position:relative;
+}
+.dropdown-toggle::after {
+  content:''; display:inline-block;
+  width:5px; height:5px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translateY(-2px);
+  margin-left:4px;
+}
+.dropdown-toggle:hover { color:var(--navy); }
+.dropdown-toggle.active { color:var(--navy); }
+.dropdown-toggle.active::before {
+  content:''; position:absolute;
+  left:0; right:14px; bottom:-2px;
+  height:2px; background:var(--gold);
+}
+.dropdown-menu {
+  position:absolute; top:100%; right:0;
+  min-width:240px; margin-top:8px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:2px; padding:6px;
+  box-shadow:0 8px 24px rgba(20,32,55,0.08);
+  opacity:0; visibility:hidden;
+  transform:translateY(-4px);
+  transition:opacity 0.15s, transform 0.15s, visibility 0.15s;
+  z-index:60; list-style:none;
+}
+.has-dropdown:hover .dropdown-menu,
+.has-dropdown:focus-within .dropdown-menu,
+.dropdown-menu:hover {
+  opacity:1; visibility:visible; transform:translateY(0);
+}
+.dropdown-menu a {
+  display:block; padding:8px 12px;
+  font-size:13px; color:var(--ink-soft);
+  border-radius:2px; letter-spacing:0.01em;
+  transition:all 0.12s;
+}
+.dropdown-menu a:hover { background:var(--surface-warm); color:var(--navy); }
+.dropdown-menu a.active { background:var(--surface-tint); color:var(--navy); font-weight:600; }
+.dropdown-menu a::after { content:none; }
+@media (max-width: 880px) { .has-dropdown { display:none; } }
+
+/* === Breadcrumb === */
+.breadcrumb {
+  max-width:1600px; margin:0 auto;
+  padding:14px 32px 0;
+  font-size:12px; color:var(--muted);
+  letter-spacing:0.02em;
+}
+.breadcrumb a {
+  color:var(--ink-soft);
+  border-bottom:1px dotted var(--rule);
+  padding-bottom:1px;
+}
+.breadcrumb a:hover { color:var(--navy); border-bottom-style:solid; }
+.breadcrumb .sep { color:var(--rule); margin:0 8px; user-select:none; }
+.breadcrumb .current { color:var(--ink); font-weight:500; }
+@media (max-width: 880px) { .breadcrumb { padding:10px 20px 0; } }
+
+/* === Related tools block === */
+.related-tools {
+  max-width:1600px; margin:48px auto 0;
+  padding:32px;
+  border-top:1px solid var(--rule);
+}
+.related-tools-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--navy); font-weight:600; margin-bottom:18px;
+}
+.related-tools-eyebrow::before {
+  content:''; display:inline-block;
+  width:18px; height:2px; background:var(--gold);
+}
+.related-tools h2 {
+  font-family:'DM Serif Display', serif;
+  font-size:1.4rem; line-height:1.2;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:18px;
+}
+.related-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:14px;
+}
+.related-card {
+  display:block;
+  padding:18px 22px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  transition:all 0.18s;
+  text-decoration:none;
+}
+.related-card:hover {
+  border-color:var(--navy);
+  box-shadow:0 2px 8px rgba(20,32,55,0.06);
+  transform:translateY(-1px);
+}
+.related-card-eyebrow {
+  font-size:10.5px; font-weight:700;
+  letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:6px;
+}
+.related-card-title {
+  font-family:'DM Serif Display', serif;
+  font-size:16px; line-height:1.25;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:6px;
+}
+.related-card-desc {
+  font-size:13px; color:var(--ink-soft);
+  line-height:1.55;
+}
+.related-card-arrow {
+  display:inline-block; margin-top:10px;
+  font-size:12px; color:var(--navy);
+  font-weight:600; letter-spacing:0.02em;
+}
+.related-card:hover .related-card-arrow { color:var(--ink); }
+@media (max-width: 880px) {
+  .related-tools { padding:24px 20px; }
+}
+
+</style>
+
+<script>
+/* Intel-gate early unlock check (prevents flash-of-overlay for return visitors) */
+(function(){try{
+  if(sessionStorage.getItem('tg_intel_gate_v1')==='40d69dde7a01b584997be1da8977932b7703e0a8e79ffdd564f44ee200a9e7ea'){
+    document.documentElement.removeAttribute('data-tg-intel-gate');
+  }
+}catch(e){}})();
+</script>
+<style data-source="intel-gate-overlay">
+/* Hide body while gate is locked; overlay stays visible */
+html[data-tg-intel-gate] body > *:not(#tg-intel-gate-overlay) {
+  visibility: hidden !important;
+}
+html[data-tg-intel-gate] body {
+  overflow: hidden;
+}
+
+/* Overlay (full-screen modal) */
+#tg-intel-gate-overlay {
+  position: fixed; inset: 0; z-index: 2147483647;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: #faf8f3;
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 80% -10%, rgba(0,63,127,0.06), transparent 60%),
+    radial-gradient(ellipse 800px 400px at 0% 100%, rgba(255,199,44,0.08), transparent 60%);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: #142037;
+  -webkit-font-smoothing: antialiased;
+  visibility: visible !important;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-card {
+  width: 100%; max-width: 440px;
+  background: #ffffff;
+  border: 1px solid #e8e2d1;
+  padding: 40px 36px 36px;
+  box-shadow: 0 24px 48px -24px rgba(20,32,55,0.18), 0 8px 16px -8px rgba(20,32,55,0.06);
+  border-radius: 2px;
+  position: relative;
+}
+#tg-intel-gate-overlay .tg-intel-gate-card::before {
+  content: ''; position: absolute; top: -1px; left: -1px;
+  width: 36px; height: 36px;
+  border-top: 2px solid #FFC72C;
+  border-left: 2px solid #FFC72C;
+}
+#tg-intel-gate-overlay .tg-intel-gate-card::after {
+  content: ''; position: absolute; bottom: -1px; right: -1px;
+  width: 36px; height: 36px;
+  border-bottom: 2px solid #FFC72C;
+  border-right: 2px solid #FFC72C;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-logo {
+  display: inline-flex; align-items: baseline; gap: 2px;
+  font-family: 'DM Serif Display', serif;
+  color: #003F7F;
+  letter-spacing: -0.01em;
+  font-size: 22px; line-height: 1;
+  text-decoration: none;
+  margin-bottom: 28px;
+}
+#tg-intel-gate-overlay .tg-intel-gate-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #FFC72C; margin: 0 1px 0 4px; transform: translateY(-1px);
+}
+#tg-intel-gate-overlay .tg-intel-gate-ai {
+  font-size: 22px; color: #142037; font-style: italic;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #003F7F; font-weight: 600; margin-bottom: 14px;
+}
+#tg-intel-gate-overlay .tg-intel-gate-eyebrow::before {
+  content: ''; display: inline-block; width: 24px; height: 2px;
+  background: #FFC72C;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-heading {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px; line-height: 1.15;
+  color: #142037; letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+#tg-intel-gate-overlay .tg-intel-gate-sub {
+  font-size: 14.5px; color: #3b4a66;
+  line-height: 1.55; margin: 0 0 24px;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-form {
+  display: flex; flex-direction: column; gap: 8px;
+}
+#tg-intel-gate-overlay .tg-intel-gate-label {
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #7a8497; font-weight: 600;
+}
+#tg-intel-gate-overlay .tg-intel-gate-form input {
+  width: 100%; padding: 12px 14px;
+  font-size: 15px; font-family: inherit;
+  background: #fdfaf2;
+  border: 1px solid #e8e2d1;
+  color: #142037;
+  border-radius: 2px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#tg-intel-gate-overlay .tg-intel-gate-form input:focus {
+  outline: none;
+  border-color: #003F7F;
+  box-shadow: 0 0 0 3px rgba(0,63,127,0.10);
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-error {
+  margin-top: 4px;
+  padding: 8px 12px;
+  background: #fdecec;
+  border-left: 3px solid #a32a2a;
+  color: #a32a2a;
+  font-size: 13px;
+  border-radius: 2px;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-btn {
+  margin-top: 12px;
+  padding: 12px 22px;
+  background: #003F7F; color: #ffffff;
+  border: 0; border-radius: 2px;
+  font-size: 14px; font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer; font-family: inherit;
+  transition: background 0.18s;
+}
+#tg-intel-gate-overlay .tg-intel-gate-btn:hover {
+  background: #002a55;
+}
+#tg-intel-gate-overlay .tg-intel-gate-btn:disabled {
+  opacity: 0.6; cursor: not-allowed;
+}
+
+#tg-intel-gate-overlay .tg-intel-gate-foot {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #f0ead9;
+  font-size: 12.5px;
+  color: #7a8497;
+}
+#tg-intel-gate-overlay .tg-intel-gate-foot a {
+  color: #003F7F; text-decoration: none;
+}
+#tg-intel-gate-overlay .tg-intel-gate-foot a:hover { color: #142037; }
+
+@media (max-width: 480px) {
+  #tg-intel-gate-overlay .tg-intel-gate-card { padding: 32px 24px 28px; }
+  #tg-intel-gate-overlay .tg-intel-gate-heading { font-size: 24px; }
+}
+</style>
+<script src="intel-gate.js" defer></script>
+</head>
+<body>
+
+<!-- ─── UNIFIED SITE HEADER (TrafficGrants.ai) ─── -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
+      TrafficGrants<span class="dot"></span><span class="ai">ai</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="about.html">About</a>
+      <a href="index.html#active-grants">Active Grants</a>
+      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">Tools</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="countermeasure-selectorv2.html" role="menuitem">Countermeasure Selector</a></li>
+          <li><a href="traffic-calming-program-tool.html" role="menuitem">Traffic Calming</a></li>
+        </ul>
+      </div>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle active" aria-haspopup="true">Grant Intelligence</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="ATP_Application_Pathway.html" role="menuitem">ATP Application Pathway</a></li>
+          <li><a href="atp-intelligence-module.html" role="menuitem">ATP Intelligence Module</a></li>
+          <li><a href="ss4a-intelligence-module.html" class="active" role="menuitem">SS4A Intelligence Module</a></li>
+          <li><a href="hsip-intelligence-module.html" role="menuitem">HSIP Intelligence Module</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-eyebrow">Safe Streets and Roads for All</div>
+  <h1 class="page-hero-title">SS4A Intelligence Module.</h1>
+  <p class="page-hero-sub">All five years of IIJA federal Safe Streets and Roads for All awards (FY22 to FY26, including the October 30, 2026 FY26 announcement) analyzed: who won across 2,661 awards, California's 272-grant deep dive, the FY26 shift toward post-crash trauma care and public safety infrastructure, and reauthorization strategy.</p>
+  <div class="page-hero-stats">
+    <div class="page-hero-stat">
+      <div class="val">2,661</div>
+      <div class="lbl">Total Awards FY22 to 26</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">$4.93B</div>
+      <div class="lbl">Federal Funding (5 Yrs)</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">322</div>
+      <div class="lbl">Implementation Grants</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">$559.6M</div>
+      <div class="lbl">California Awards (272)</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">Oct 30, 2026</div>
+      <div class="lbl">FY26 Awards Announced</div>
+    </div>
+  </div>
+</section>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html">Home</a><span class="sep">/</span><span>Grant Intelligence</span><span class="sep">/</span><span class="current">SS4A Intelligence</span>
+</nav>
+
+<!-- TAB BAR -->
+<nav class="tab-bar" aria-label="Module sections">
+  <button class="tab-btn active" onclick="switchTab('overview')">Program Overview</button>
+  <button class="tab-btn" onclick="switchTab('national')">National Geography</button>
+  <button class="tab-btn" onclick="switchTab('california')">California Intelligence</button>
+  <button class="tab-btn" onclick="switchTab('projects')">What Gets Funded</button>
+  <button class="tab-btn" onclick="switchTab('strategy')">Application Strategy</button>
+  <button class="tab-btn" onclick="switchTab('nofo')">FY26 Results &amp; Outlook</button>
+</nav>
+
+
+
+<div class="content">
+
+<!-- ══════════════════════════════════ TAB 1: OVERVIEW ══════════════════════════════════ -->
+<div id="tab-overview" class="tab-content active">
+
+  <div class="gold-box" style="margin-bottom:20px;">
+    <h4>FY2026 Awards Announced October 30, 2026 — $1.013B Across 297 Communities (Final IIJA Round)</h4>
+    <p>USDOT awarded <strong>$1,012,969,919 to 297 recipients</strong> in the fifth and final round under IIJA: <strong>100 Implementation Grants ($683.68M, avg $6.84M)</strong> on corridors that recorded ~8,000 fatalities and 60,000+ serious injuries (2019–2023), plus <strong>197 Planning &amp; Demonstration Grants ($329.29M, avg $1.67M)</strong>. Notably, <strong>95 awards ($335M+) focused on post-crash trauma care and first-responder safety</strong>, <strong>52% of awards benefited rural communities ($425M+ rural/Tribal)</strong>, and 10 projects addressed truck parking safety. Future rounds depend on Congressional surface transportation reauthorization (e.g., H.R. 8870).</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px;">
+    <div class="metric-box gold">
+      <div class="val">$802M</div><div class="lbl">FY22 Total</div><div class="sub">513 awards · avg $1.57M</div>
+    </div>
+    <div class="metric-box blue">
+      <div class="val">$896M</div><div class="lbl">FY23 Total</div><div class="sub">620 awards · avg $1.44M</div>
+    </div>
+    <div class="metric-box green">
+      <div class="val">$1.24B</div><div class="lbl">FY24 Total</div><div class="sub">710 awards · avg $1.75M</div>
+    </div>
+    <div class="metric-box purple">
+      <div class="val">$982M</div><div class="lbl">FY25 Total</div><div class="sub">521 awards · avg $1.89M</div>
+    </div>
+    <div class="metric-box orange">
+      <div class="val">$1.013B</div><div class="lbl">FY26 Total (Oct 2026)</div><div class="sub">297 awards · avg $3.41M</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> Federal Funding by Fiscal Year ($M, FY22–FY26)</div>
+      <div class="chart-wrap"><canvas id="chartFYTrend"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> Grant Type Mix: Five Years Combined (2,661 Awards)</div>
+      <div class="chart-wrap"><canvas id="chartGrantTypePie"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> Urban vs. Rural: Awards &amp; Funding (FY22–26)</div>
+      <p>Remarkably balanced program: in FY26, 52% of awards went to rural communities ($425M+ rural and Tribal), continuing the nearly 50/50 urban-rural award split seen across FY22–26.</p>
+      <div class="chart-wrap"><canvas id="chartRuralUrban"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> Who Wins? Applicant Type Breakdown</div>
+      <p>Cities and townships dominate (~58% of all awards), followed by counties, MPOs/regional agencies, Tribes, and — surging in FY25–26 — fire/EMS agencies and university trauma/ITS research partners.</p>
+      <div class="chart-wrap"><canvas id="chartApplicantType"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> Implementation Grant Size Distribution (Historical Calibration)</div>
+    <p>Across 322 implementation grants (avg ~$10.5M overall; $6.84M in FY26 as 100 grants shared $683.7M), the $5M–$25M sweet spot accounts for over 60% of implementation awards. Single awards above $25M remain rare.</p>
+    <div class="grid-2">
+      <div class="chart-wrap"><canvas id="chartImplSize"></canvas></div>
+      <div>
+        <div style="margin-top:12px;">
+          <div style="margin-bottom:10px; font-size:13px; color:var(--ink-soft);">FY22–25 Baseline Distribution by Size Bucket (222 Impl Awards)</div>
+          <div id="implSizeBars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════ TAB 2: NATIONAL GEOGRAPHY ══════════════════════════════════ -->
+<div id="tab-national" class="tab-content">
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> State-by-State Performance: Total Federal Awards (CA Updated Through FY26)</div>
+    <p>California remains the #1 state nationally with 272 awards and $559.6M in federal SS4A funding across FY22–FY26 ($528.0M in FY22–25 + $31.67M across 12 awards in FY26), roughly double second-place Florida. (Non-CA bars below show FY22–25 baseline totals.)</p>
+    <div class="chart-wrap-tall"><canvas id="chartStateRanking"></canvas></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> Top 25 States: Federal SS4A Funding</div>
+      <div class="table-wrap">
+        <table class="data-table" id="tableStateTotal"></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> Implementation Grant Leaders by State</div>
+      <p>States with 5+ implementation awards. California leads the nation in total implementation grant count (32 awards totaling $361.7M across FY22–26).</p>
+      <div class="table-wrap">
+        <table class="data-table" id="tableStateImpl"></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> Regional Intelligence Takeaways (Updated Post-FY26)</div>
+    <div class="grid-3">
+      <div class="insight-card">
+        <h4> West Coast Dominance — With a FY26 Rural Pivot</h4>
+        <p>CA, WA, and OR captured over $710M across the 5-year IIJA cycle (~14.5% of national funds). However, California's annual share dipped from $189.4M (FY24) and $56.1M (FY25) to $31.7M (FY26) as USDOT steered 52% of FY26 awards to rural communities and $335M+ to post-crash care.</p>
+      </div>
+      <div class="insight-card blue">
+        <h4> Rural &amp; Post-Crash Care Surged in FY26</h4>
+        <p>In FY26, USDOT funded 100 Implementation Grants (double FY25's pace at a leaner $6.84M average) and directed $335M+ across 95 awards to post-crash EMS, trauma response, C-V2X preemption, and drone/blood delivery pilots.</p>
+      </div>
+      <div class="insight-card green">
+        <h4> 15% Statutory State Cap &amp; Reauthorization</h4>
+        <p>Section 24112(c)(2)(A) caps any single state at 15% of annual funds (Tribal lands count separately). Over 5 years California captured ~11.3% of all SS4A dollars ($559.6M of $4.93B), leaving headroom under any FY27–31 reauthorization bill.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════ TAB 3: CALIFORNIA ══════════════════════════════════ -->
+<div id="tab-california" class="tab-content">
+
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="metric-box gold">
+      <div class="val">272</div><div class="lbl">CA Total Awards</div><div class="sub">FY22–26 combined (12 in FY26)</div>
+    </div>
+    <div class="metric-box green">
+      <div class="val">$559.6M</div><div class="lbl">CA Federal Funding</div><div class="sub">#1 state nationally ($31.7M FY26)</div>
+    </div>
+    <div class="metric-box blue">
+      <div class="val">32</div><div class="lbl">CA Impl Grants</div><div class="sub">$361.7M · avg $11.3M (1 in FY26)</div>
+    </div>
+    <div class="metric-box purple">
+      <div class="val">240</div><div class="lbl">CA Planning &amp; Demo</div><div class="sub">$197.9M · avg $825K (11 in FY26)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> All 12 California FY2026 SS4A Awards ($31.67M — Announced October 30, 2026)</div>
+    <p>California's FY26 cohort vividly illustrates USDOT's new <strong>Public Safety Infrastructure &amp; Post-Crash Care</strong> priority: <strong>City of Indian Wells ($5.68M)</strong> won California's sole FY26 Implementation Grant, while 8 of the 11 Planning &amp; Demonstration awards ($21.43M) funded first-responder, trauma, drone, C-V2X emergency response, or roadside responder-protection pilots — led in the Bay Area by <strong>CCTA ($2.80M)</strong>, <strong>City of Berkeley ($2.20M)</strong>, and <strong>Alameda CTC ($1.76M)</strong>.</p>
+    <div class="table-wrap">
+      <table class="data-table" id="tableCA26"></table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> CA Funding by Year &amp; Type ($M, FY22–FY26)</div>
+      <div class="chart-wrap"><canvas id="chartCAByYear"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> Top 15 CA Implementation Grants (FY22–FY26)</div>
+      <div class="table-wrap">
+        <table class="data-table" id="tableCAImpl"></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> Notable California SS4A Recipients by Region (FY22–FY26)</div>
+    <p>Planning, demonstration, and implementation grants span every region of California: from Tribal governments and Bay Area CMAs to fire/EMS agencies and UC trauma/transportation labs.</p>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:12px; color:var(--navy); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Notable Bay Area / Northern CA Awards</div>
+        <div id="caNorthList"></div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--navy); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Notable SoCal / Central Valley Awards</div>
+        <div id="caSouthList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> California-Specific Strategic Insights (FY22–FY26)</div>
+    <div class="grid-2">
+      <div>
+        <div class="insight-card">
+          <h4> Corridor Infrastructure + Post-Crash Tech</h4>
+          <p>Traditional HIN corridor capital bundles won 31 CA Implementation Grants in FY22–25 (plus Indian Wells' $5.68M Hwy 111 / Fred Waring project in FY26), while FY26 Planning &amp; Demo winners paired road safety with EMS, fire, C-V2X, and trauma response pilots.</p>
+        </div>
+        <div class="insight-card green">
+          <h4> 240 CA Action Plans = Massive Reauthorization Pipeline</h4>
+          <p>With 240 SS4A Planning &amp; Demo awards across California (FY22–26), hundreds of CA cities, counties, and Tribes now hold adopted CSAPs — creating unprecedented demand for Implementation funding once Congress reauthorizes SS4A.</p>
+        </div>
+        <div class="insight-card blue">
+          <h4> MPOs &amp; CTAs Win Across Multiple Cycles</h4>
+          <p>CCTA ($28.9M FY22 Impl, $1.6M FY24 Plan, $3.3M FY25 Plan, $2.8M FY26 C-V2X Emergency Response) and Alameda CTC ($1.76M FY26 Priority Corridors + $27.6M San Pablo Ave agreement signed Jul 2026) show how county CMAs win repeatedly.</p>
+        </div>
+      </div>
+      <div>
+        <div class="insight-card purple">
+          <h4> Multi-Intersection Bundles Work</h4>
+          <p>Most CA implementation awardees bundle 8–25 intersections or 2–4 corridors. Single-site applications rarely exceed $3M. A multi-intersection project list targeting your HIN directly aligns with this winning strategy.</p>
+        </div>
+        <div class="insight-card insight-card-orange">
+          <h4> Equity Census Tracts Are Table Stakes</h4>
+          <p>Every CA implementation awardee explicitly identified underserved community census tracts in their project area. This is not optional: it affects both merit scoring and SRT selection.</p>
+        </div>
+        <div class="insight-card green">
+          <h4> Sweet Spot: $5M–$16M for Cities</h4>
+          <p>City-level CA implementation grants cluster tightly in the $5M–$16M range (e.g., Indian Wells $5.68M in FY26, Palm Desert $5.68M and Apple Valley $9.95M in FY25, Alameda $16.0M in FY24).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════ TAB 4: WHAT GETS FUNDED ══════════════════════════════════ -->
+<div id="tab-projects" class="tab-content">
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> Infrastructure &amp; Post-Crash Project Types That Win</div>
+    <p>Across 322 Implementation Grants (FY22–26), proven physical countermeasures remain the backbone of capital awards — while FY26's October 30, 2026 results proved that Public Safety Infrastructure and post-crash trauma care ($335M+ across 95 awards) are now major standalone and bundled winners.</p>
+
+    <div class="strategy-card tier1">
+      <div class="strat-title"> TIER 1: Highest Frequency (Proven Winners)</div>
+      <div class="strat-desc">These project types appear in the overwhelming majority of funded implementation grants across all 5 years. Capital applications should anchor around at least 2–3 of these.</div>
+      <div class="examples">
+        <span class="tag tag-gold">High-Visibility Crosswalks</span>
+        <span class="tag tag-gold">ADA-Compliant Curb Ramps</span>
+        <span class="tag tag-gold">HAWK / PHB Signals</span>
+        <span class="tag tag-gold">Rectangular Rapid-Flashing Beacons (RRFB)</span>
+        <span class="tag tag-gold">Pedestrian Refuge Islands</span>
+        <span class="tag tag-gold">Sidewalk Construction / Gap Closures</span>
+        <span class="tag tag-gold">Signal Retiming / Protected-Permissive Left Turns</span>
+        <span class="tag tag-gold">Speed Feedback Signs</span>
+      </div>
+    </div>
+
+    <div class="strategy-card tier2">
+      <div class="strat-title"> TIER 2: Strong Supporting Projects</div>
+      <div class="strat-desc">Appear frequently as components of larger bundles. Rarely the primary project type alone, but add competitive strength to applications.</div>
+      <div class="examples">
+        <span class="tag tag-green">Protected Bike Lanes / Class IV</span>
+        <span class="tag tag-green">Multi-Use Paths (Class I)</span>
+        <span class="tag tag-green">Intersection Lighting</span>
+        <span class="tag tag-green">Roundabouts</span>
+        <span class="tag tag-green">Retroreflective Backplates</span>
+        <span class="tag tag-green">Green Conflict Zone Markings</span>
+        <span class="tag tag-green">Bus Stop Safety Upgrades</span>
+        <span class="tag tag-green">Centerline / Edgeline Rumble Strips</span>
+        <span class="tag tag-green">Dynamic Message / Warning Signs</span>
+      </div>
+    </div>
+
+    <div class="strategy-card tier3">
+      <div class="strat-title"> TIER 3: Breakout FY26 Winners ($335M+ Post-Crash Care &amp; Public Safety Tech)</div>
+      <div class="strat-desc">Elevated in the FY26 NOFO and validated on Oct 30, 2026 with 95 post-crash trauma awards ($335M+) and 10 truck parking safety awards nationwide — including 8 of California's 12 FY26 grants.</div>
+      <div class="examples">
+        <span class="tag tag-blue">Connected Vehicle / C-V2X Emergency Preemption</span>
+        <span class="tag tag-blue">Post-Crash Trauma &amp; EMS Response Vehicles</span>
+        <span class="tag tag-blue">Drones as First Responders / Field Blood Delivery</span>
+        <span class="tag tag-blue">Roadside Responder Strike-Reduction Tech</span>
+        <span class="tag tag-blue">Adaptive Signal Control</span>
+        <span class="tag tag-blue">Automated Pedestrian Detection</span>
+        <span class="tag tag-blue">School Zone Enhancements</span>
+        <span class="tag tag-blue">Truck Parking Safety Nexus Projects (10 in FY26)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> Project Characteristics That Score High</div>
+      <div class="checklist-item"><span class="check">✓</span><p><strong>On the High-Injury Network:</strong> Projects must be on or directly tied to the HIN. DOT reviewers verify this against your maps.</p></div>
+      <div class="checklist-item"><span class="check">✓</span><p><strong>FHWA Proven Safety Countermeasures:</strong> Cite specific CMFs and reference FHWA's PSC list. Quantified safety benefit projections (15–40% crash reduction) dramatically strengthen Safety Impact scores.</p></div>
+      <div class="checklist-item"><span class="check">✓</span><p><strong>Bundled / Systemic Approach:</strong> Multiple locations addressing the same safety problem score higher than single-site applications at similar funding levels.</p></div>
+      <div class="checklist-item"><span class="check">✓</span><p><strong>KSI Data Supporting Each Location:</strong> Projects with documented fatality or serious injury history score highest. Use 2019–2023 data: the NOFO requires it.</p></div>
+      <div class="checklist-item"><span class="check">✓</span><p><strong>Equity Overlap:</strong> Project areas in or adjacent to underserved community census tracts explicitly noted in application. Affects both merit score and SRT prioritization.</p></div>
+      <div class="checklist-item"><span class="check">✓</span><p><strong>Project Readiness:</strong> NEPA class of action identified, right-of-way confirmed, utility conflicts assessed, realistic 5-year schedule with clear milestones.</p></div>
+      <div class="checklist-item"><span class="check">✓</span><p><strong>Technology Integration:</strong> FY26 NOFO elevates "Public Safety Infrastructure" as a new priority. Connected vehicle, signal technology, or EMS coordination components add competitive edge.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> What Gets Deducted or Disqualifies</div>
+      <div class="checklist-item"><span class="cross"></span><p><strong>Capacity Expansion:</strong> Adding lanes or level-of-service improvements without a clear safety nexus are explicitly ineligible. DOT scrutinizes this heavily.</p></div>
+      <div class="checklist-item"><span class="cross"></span><p><strong>Dedicated Bike Lanes That Reduce Vehicular Capacity:</strong> New protected bike lanes that remove vehicle capacity are a Less Favorable Consideration at SRT review. Frame carefully.</p></div>
+      <div class="checklist-item"><span class="cross"></span><p><strong>Automated Traffic Enforcement (Speed Cameras):</strong> Explicitly listed as a Less Favorable Consideration except in work zones, school zones, or on school buses.</p></div>
+      <div class="checklist-item"><span class="cross"></span><p><strong>Maintenance Activities:</strong> Pavement preservation or state-of-good-repair projects are ineligible. Must be safety-motivated modifications, not maintenance.</p></div>
+      <div class="checklist-item"><span class="cross"></span><p><strong>New Roadway Construction:</strong> Building new roadways for motor vehicles is ineligible. New pedestrian-only facilities (bridges, underpasses) are eligible if safety-justified.</p></div>
+      <div class="checklist-item"><span class="cross"></span><p><strong>Infrastructure Reducing Emergency Vehicle Access:</strong> Any design that impairs emergency vehicle movements is specifically flagged as less favorable at SRT review.</p></div>
+      <div class="checklist-item"><span class="cross"></span><p><strong>Vague Project Descriptions Without Data:</strong> "General safety improvements" without crash data, HIN mapping, and CMF citations will receive Low or Non-Responsive Safety Need ratings.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> Implementation Grant Architecture: What a Winning Application Looks Like</div>
+    <div class="grid-3">
+      <div class="insight-card blue">
+        <h4> Safety Need Section</h4>
+        <p>Lead with KSI data (2019–2023 SWITRS/TIMS). Show HIN map. Identify crash types, contributing factors, and at-risk user groups. Cite fatality rate per 100K population. Reference your adopted Action Plan (CSAP or equivalent). <strong>All three components must be addressed for a High rating.</strong></p>
+      </div>
+      <div class="insight-card green">
+        <h4> Safety Impact Section</h4>
+        <p>Name each project, cite its FHWA PSC classification, reference CMF values. Show coverage across HIN. Demonstrate wide geographic reach (systemic approach beats site-specific). Must hit at least 5 of 7 components for High rating. <strong>Safety Impact must be High to receive Highly Recommended overall.</strong></p>
+      </div>
+      <div class="insight-card">
+        <h4> Implementation Costs Section</h4>
+        <p>Itemize every location with cost breakdown. Show KSI per $M of federal funding: this is explicitly evaluated. Demonstrate leverage (20%+ match, any in-kind). Use the SS4A budget template exactly. <strong>Costs reviewed for reasonableness against comparable projects.</strong></p>
+      </div>
+      <div class="insight-card purple">
+        <h4> Engagement Section</h4>
+        <p>Document community meetings, equity analysis, underserved tract involvement, and stakeholder letters. Include at least one letter from a public safety agency (police, fire, EMS). <strong>Letters from First Responder Labor Unions are explicitly called out as a Favorable Consideration.</strong></p>
+      </div>
+      <div class="insight-card insight-card-orange">
+        <h4> Project Readiness Section</h4>
+        <p>Include a Gantt-style milestone schedule: NEPA class, design completion, procurement, construction start. Confirm right-of-way ownership and utility conflicts. <strong>Applications with "Unlikely" readiness ratings are removed from the Highly Recommended list before Secretary review.</strong></p>
+      </div>
+      <div class="insight-card green">
+        <h4> Action Plan Attachment</h4>
+        <p>Upload your adopted Action Plan (CSAP or equivalent) or provide a public URL. Complete the Self-Certification Eligibility Worksheet. All 6 Table 1 components must be addressed. <strong>Missing even one component requires a plan update commitment as a condition of award.</strong></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════ TAB 5: STRATEGY ══════════════════════════════════ -->
+<div id="tab-strategy" class="tab-content">
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> Expert Consultant Playbook: How to Maximize Your SS4A Score</div>
+
+    <div style="font-size:12px; color:var(--navy); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:16px;">STRATEGIC FOUNDATION</div>
+
+    <div class="nofo-item">
+      <div class="num">1</div>
+      <div>
+        <h4>Lead with KSI: Not Just Collision Volume</h4>
+        <p>DOT scores Safety Need on fatalities and serious injuries, not total crash counts. Applications that open with "X KSI crashes at these locations between 2019–2023" immediately signal alignment with the program's core metric. Translate your city's KSI data to a fatality rate per 100,000 population: the NOFO requires it for scoring.</p>
+        <span class="tip">TIP: Always state 2019–2023 FARS-aligned data even if you use SWITRS internally</span>
+      </div>
+    </div>
+
+    <div class="nofo-item">
+      <div class="num">2</div>
+      <div>
+        <h4>Systemic + Specific = Winning Formula</h4>
+        <p>The highest-scoring applications combine a systemic countermeasure (deployed at many locations citywide, like retroreflective backplates or RRFB upgrades) with specific high-KSI intersection improvements. This satisfies both the "wide geographic area" and "high-injury network" components of the Safety Impact rubric simultaneously. Review your 23 intersection project list through this lens.</p>
+        <span class="tip">TIP: Bundle 4–6 systemic corridor upgrades alongside your top 5–8 KSI intersections</span>
+      </div>
+    </div>
+
+    <div class="nofo-item">
+      <div class="num">3</div>
+      <div>
+        <h4>$10–12M Sweet Spot Is Well-Calibrated</h4>
+        <p>The $10–$15M range falls squarely in the most competitive and most frequently funded band ($5–15M = 48% of all implementation awards). It is large enough to demonstrate meaningful safety impact but well below thresholds that trigger heightened scrutiny. The $25M cap per award is rarely approached by city-level applicants.</p>
+        <span class="tip">TIP: Show KSI-per-million ratio: DOT explicitly evaluates "effective use of Federal funds relative to fatalities"</span>
+      </div>
+    </div>
+
+    <div class="nofo-item">
+      <div class="num">4</div>
+      <div>
+        <h4>Connected Vehicle Technology = FY26 Differentiator</h4>
+        <p>The FY26 NOFO introduces "Public Safety Infrastructure" as a new explicit priority for the first time. Connected vehicle technology (C-V2X RSUs), adaptive signal control, and digital alert systems are now explicitly listed as eligible activities. Agencies that can bundle connected vehicle or AI-powered signal technology components have a genuine competitive differentiator: frame it prominently under both Safety Impact (technology criterion) and the new Public Safety Infrastructure priority.</p>
+        <span class="tip">TIP: Cite specific crash reduction projections from connected vehicle pilots in other cities to quantify expected CMF</span>
+      </div>
+    </div>
+
+    <div class="nofo-item">
+      <div class="num">5</div>
+      <div>
+        <h4>Equity Is Scored Quantitatively: Map It</h4>
+        <p>DOT calculates the percentage of your jurisdiction's population in underserved community census tracts. This is a quantitative merit criterion (#3 for Planning, factored into SRT for Implementation). The SRT also explicitly prioritizes applications where a higher percentage of implementation funds benefit underserved locations. Identify all census tracts in your jurisdiction that meet the poverty threshold and ensure your project list includes locations in or adjacent to those tracts.</p>
+        <span class="tip">TIP: Include a dedicated equity map overlay showing project locations relative to underserved census tracts</span>
+      </div>
+    </div>
+
+    <div class="nofo-item">
+      <div class="num">6</div>
+      <div>
+        <h4>Letters of Support: Police Chief, Fire Chief, EMS, Labor</h4>
+        <p>The FY26 NOFO explicitly calls out "letters of support especially from relevant stakeholders and Public Safety Agencies and associated Labor Unions representing First Responders" as a Favorable Consideration at SRT review. This is not boilerplate language: it directly reflects the Administration's priorities. Secure letters from your local Police Department, Fire Department, EMS, and if possible, the relevant first responder union (IAFF local).</p>
+        <span class="tip">TIP: Letters should reference specific project locations and expected safety outcomes, not generic support</span>
+      </div>
+    </div>
+
+    <div class="nofo-item">
+      <div class="num">7</div>
+      <div>
+        <h4>Project Readiness Is a Binary Gate</h4>
+        <p>The NOFO is explicit: applications rated "Unlikely" for project readiness are removed from the Highly Recommended list before Secretary review. This means you must document NEPA class of action (likely Categorical Exclusion for signal and striping work), confirm you own or have jurisdiction over all project roadways, identify utility conflicts, and provide a milestone schedule to construction start within ~18–24 months. Do not underestimate this section.</p>
+        <span class="tip">TIP: Confirm NEPA class as CE for all signal/striping/crosswalk projects; flag any that might need EA</span>
+      </div>
+    </div>
+
+    <div class="nofo-item">
+      <div class="num">8</div>
+      <div>
+        <h4>Avoid the "Less Favorable" Tripwires</h4>
+        <p>Three specific project types are called out as Less Favorable at SRT review: (1) infrastructure reducing vehicular level of service or emergency vehicle access, (2) automated traffic enforcement except in school/work zones, (3) new dedicated bike lanes that reduce vehicular capacity. If your project list includes any of these elements, reframe them carefully: or remove them if they are not critical to the safety case.</p>
+        <span class="tip">TIP: Frame all bike infrastructure as filling pedestrian/bicycle gap in safety network, not as capacity reductions</span>
+      </div>
+    </div>
+
+    <div class="nofo-item">
+      <div class="num">9</div>
+      <div>
+        <h4>Use Pre-Application Action Plan Eligibility Review Early</h4>
+        <p>In FY26, USDOT offered pre-application eligibility review of Action Plans against the Self-Certification Eligibility Worksheet (April 24, 2026 ahead of the May 26 close). Whenever a future reauthorized NOFO opens, submit your CSAP immediately during the pre-review window so any missing Table 1 element is caught weeks before submission.</p>
+        <span class="tip">BEST PRACTICE: Validate all 6 Table 1 Action Plan elements during USDOT's pre-review window</span>
+      </div>
+    </div>
+
+    <div class="nofo-item">
+      <div class="num">10</div>
+      <div>
+        <h4>Projects of Merit Carryover &amp; Reauthorization Positioning</h4>
+        <p>The FY26 NOFO introduced a formal "Projects of Merit" designation: Highly Recommended applications that could not be funded within FY26 appropriations are positioned for priority carryover if Congress reauthorizes SS4A for FY27–31 (e.g., H.R. 8870 BUILD America 250 Act). Unfunded FY26 applicants should request a USDOT debrief now and keep NEPA/match readiness warm for FY27.</p>
+        <span class="tip">POST-FY26 ACTION: Request your USDOT FY26 debrief to confirm whether your project received Highly Recommended / Projects of Merit status</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> Competitive Benchmarking: Strong vs. Typical Application</div>
+    <div id="benchmarkBars"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════ TAB 6: NOFO KEY FACTS & RESULTS ══════════════════════════════════ -->
+<div id="tab-nofo" class="tab-content">
+
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="metric-box green">
+      <div class="val">Oct 30</div><div class="lbl">FY26 Awards Announced</div><div class="sub">2026 · 297 awards across 50 states &amp; PR</div>
+    </div>
+    <div class="metric-box blue">
+      <div class="val">$1.013B</div><div class="lbl">Total FY26 Awarded</div><div class="sub">$683.7M Impl (100) · $329.3M Plan (197)</div>
+    </div>
+    <div class="metric-box gold">
+      <div class="val">$335M+</div><div class="lbl">Post-Crash &amp; EMS Awards</div><div class="sub">95 trauma/responder projects · 52% rural</div>
+    </div>
+    <div class="metric-box purple">
+      <div class="val">Pending</div><div class="lbl">FY27 Reauthorization</div><div class="sub">IIJA 5-yr $5B complete · Watch Congress</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> Critical Rules: Implementation &amp; Post-Award Delivery</div>
+
+      <div class="nofo-item">
+        <div class="num">1</div>
+        <div>
+          <h4>Action Plan Must Be Adopted &amp; Recent</h4>
+          <p>Under FY26 rules, eligible Action Plans had to be finalized or updated between 2021 and May 26, 2026. Agencies completing FY24–26 Planning &amp; Demonstration grants should ensure all 6 Table 1 components are formally adopted by City Council / Board resolution ahead of any reauthorized FY27 call.</p>
+          <span class="tip">KEY: Keep your CSAP updated within a 5-year rolling window with public URL access</span>
+        </div>
+      </div>
+
+      <div class="nofo-item">
+        <div class="num">2</div>
+        <div>
+          <h4>One Application Only Per Applicant Per Round</h4>
+          <p>Each eligible applicant may submit only one application per round: either Implementation or Planning &amp; Demonstration, not both (and State DOTs cannot apply or be co-applicants). Supplemental planning and demonstration pilots can be bundled inside an Implementation request.</p>
+          <span class="deadline">RULE: Direct federal grant agreement with USDOT OST — no state pass-through</span>
+        </div>
+      </div>
+
+      <div class="nofo-item">
+        <div class="num">3</div>
+        <div>
+          <h4>15% Per-State Cap &amp; 30% Planning Threshold (P.L. 119-75)</h4>
+          <p>Section 24112(c)(2)(A) caps any single state at 15% of annual funds (Tribal lands treated separately). Public Law 119-75 (enacted Feb 3, 2026) lowered the statutory planning minimum from 40% to 30% for FY26, resulting in $329.3M (32.5%) for Planning/Demo and $683.7M (67.5%) for Implementation.</p>
+        </div>
+      </div>
+
+      <div class="nofo-item">
+        <div class="num">4</div>
+        <div>
+          <h4>12-Month Grant Agreement Execution Window</h4>
+          <p>USDOT expects FY26 recipients (announced Oct 30, 2026) to execute grant agreements within 12 months (by Fall 2027), with a 24-month to 5-year period of performance. NEPA approval is required before obligating final design, ROW, or construction funds.</p>
+          <span class="tip">KEY: State Categorical Exclusion (CE) class of action early for signal/striping/crosswalk scopes</span>
+        </div>
+      </div>
+
+      <div class="nofo-item">
+        <div class="num">5</div>
+        <div>
+          <h4>Buy America (BABA) Applies</h4>
+          <p>Infrastructure and demonstration projects are subject to Build America, Buy America Act (BABA). Iron, steel, manufactured products, and construction materials must be domestic. Factor BABA compliance into C-V2X, signal, and beacon procurement schedules.</p>
+        </div>
+      </div>
+
+      <div class="nofo-item">
+        <div class="num">6</div>
+        <div>
+          <h4>Federal Anti-Discrimination Compliance Certification</h4>
+          <p>FY26 grant agreements require recipients to certify compliance with federal anti-discrimination laws (per EO 14173). Coordinate early with your City Attorney / County Counsel during grant agreement execution.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="icon"></span> How FY26 Priorities Shaped the Oct 30, 2026 Awards</div>
+
+      <div class="nofo-item">
+        <div class="num"></div>
+        <div>
+          <h4>OUTCOME: $335M+ to Post-Crash Care &amp; Public Safety (95 Awards)</h4>
+          <p>FY26's headline addition — Public Safety Infrastructure — drove nearly one-third of all FY26 dollars ($335M+ across 95 projects), funding EMS trauma response, prehospital blood delivery, first-responder drones, 9-1-1 dispatch upgrades, C-V2X emergency preemption, and responder strike-prevention tech (including 8 of California's 12 awards).</p>
+          <span class="tip">VALIDATED: Police/Fire/EMS &amp; university trauma partnerships were FY26's biggest winners</span>
+        </div>
+      </div>
+
+      <div class="nofo-item">
+        <div class="num"></div>
+        <div>
+          <h4>OUTCOME: 52% Rural Share ($425M+ Rural &amp; Tribal)</h4>
+          <p>Over half of all FY26 awards (and $425M+ in federal funding) went to rural and Tribal communities, including $4.0M to California's Habematolel Pomo of Upper Lake for multi-jurisdiction public safety and post-crash demonstrations.</p>
+        </div>
+      </div>
+
+      <div class="nofo-item">
+        <div class="num"></div>
+        <div>
+          <h4>OUTCOME: 100 Implementation Grants at Leaner $6.84M Avg</h4>
+          <p>USDOT spread $683.7M across 100 Implementation Grants (e.g., City of Indian Wells' $5.68M award in California) covering corridors with ~8,000 fatalities and 60,000+ serious injuries (2019–2023), favoring targeted, construction-ready safety bundles over mega-requests.</p>
+        </div>
+      </div>
+
+      <div class="nofo-item">
+        <div class="num"></div>
+        <div>
+          <h4>OUTCOME: 10 Truck Parking Safety Nexus Awards</h4>
+          <p>Ten FY26 SS4A awards addressed commercial motor vehicle parking shortages with documented roadway shoulder/fatigue crash histories — complementing FHWA's Oct 2026 $200M INFRA Track 2 truck parking awards.</p>
+        </div>
+      </div>
+
+      <div class="nofo-item">
+        <div class="num"></div>
+        <div>
+          <h4>OUTLOOK: Congressional Reauthorization &amp; Projects of Merit</h4>
+          <p>IIJA's 5-year, $5B advance appropriation (FY22–FY26) is now fully awarded ($4.93B net of 2% admin). Continuation in FY27+ depends on Congressional surface transportation reauthorization (such as H.R. 8870, the BUILD America 250 Act); Highly Recommended FY26 "Projects of Merit" are queued for carryover if reauthorized.</p>
+          <span class="tip">WATCH 2027: Track Congressional reauthorization for FY27 SS4A NOFO authority</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> FY26 Cycle &amp; Post-Award Timeline</div>
+    <div id="timeline"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="icon"></span> Implementation Grant Merit Criteria: Scoring Rubric Summary</div>
+    <p>Four required criteria rated High / Medium / Low / Non-Responsive. To achieve Highly Recommended (required to reach Secretary's desk): at least 3 of 4 must be High, Safety Impact must be High, and none can be Low or Non-Responsive.</p>
+    <div class="grid-4">
+      <div class="metric-box gold">
+        <div class="val">#1</div><div class="lbl">Safety Need</div><div class="sub">HIN + crash data + risk analysis</div>
+      </div>
+      <div class="metric-box red">
+        <div class="val">#2</div><div class="lbl">Safety Impact </div><div class="sub">Must be HIGH: non-negotiable</div>
+      </div>
+      <div class="metric-box blue">
+        <div class="val">#3</div><div class="lbl">Implementation Costs</div><div class="sub">Itemized + KSI per $M</div>
+      </div>
+      <div class="metric-box green">
+        <div class="val">#4</div><div class="lbl">Engagement</div><div class="sub">Equity + stakeholders + letters</div>
+      </div>
+    </div>
+    <div style="margin-top:16px; padding:14px; background:var(--surface-warm); border-radius:8px; border:1px solid rgba(229,62,62,0.3);">
+      <div style="font-size:13px; color:var(--accent-red); font-weight:700; margin-bottom:6px;"> Project Readiness: The Hidden Gate</div>
+      <div style="font-size:13px; color:var(--ink-soft); line-height:1.6;">Project Readiness is rated separately (Likely / Unlikely) and is NOT factored into the overall merit rating. However, any Highly Recommended application rated "Unlikely" for readiness is reviewed by SRT for scope reduction or removal from consideration before reaching the Secretary. A strong merit score can still be eliminated at this stage.</div>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- /content -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="brand">traffic<span>grants</span>.ai</div>
+  <div class="sub">© 2026 TrafficGrants.ai: SS4A Intelligence Module · Built for California Transportation Professionals<br>Sources: USDOT SS4A FY2022–FY2026 Award Lists (Oct 30, 2026 Release), USAspending, NHTSA FARS · Last Updated December 2026</div>
+</div>
+
+
+<!-- SITE FOOTER -->
+<section class="related-tools" aria-label="Related tools">
+  <div class="related-tools-eyebrow">Related</div>
+  <h2>Continue with one of these</h2>
+  <div class="related-grid">
+    <a class="related-card" href="index.html#active-grants">
+      <div class="related-card-eyebrow">Open &amp; upcoming opportunities</div>
+      <div class="related-card-title">Active Grants</div>
+      <div class="related-card-desc">Currently-open and upcoming federal, state, regional, and county grants for California local agencies.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+    <a class="related-card" href="countermeasure-selectorv2.html">
+      <div class="related-card-eyebrow">Tool</div>
+      <div class="related-card-title">Countermeasure Selector</div>
+      <div class="related-card-desc">Match collision patterns (SWITRS PCFs and collision types) to FHWA, Caltrans LRSM, and SS4A countermeasures.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+    <a class="related-card" href="hsip-intelligence-module.html">
+      <div class="related-card-eyebrow">Award intelligence</div>
+      <div class="related-card-title">HSIP Intelligence Module</div>
+      <div class="related-card-desc">Five HSIP cycles analyzed: countermeasure trends, agency leaderboards, and Cycle 13 application strategy.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+  </div>
+</section>
+
+<!-- SITE FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-logo">TrafficGrants<span class="ai"> · ai</span></div>
+    <div class="site-footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#active-grants">Active Grants</a>
+      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
+</div>
+    <div>© <span id="year"></span> TrafficGrants.ai · Independent grant intelligence for California transportation agencies</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function switchTab(id){
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (typeof event !== 'undefined' && event && event.target) event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script>
+
+Chart.defaults.color = '#94a3b8';
+Chart.defaults.borderColor = '#2a3f60';
+Chart.defaults.font.family = 'DM Sans';
+
+const GOLD='#FFC72C', BLUE='#005EB8', GREEN='#38A169', RED='#E53E3E', PURPLE='#805AD5', CYAN='#3182CE', ORANGE='#DD6B20';
+
+// ── OVERVIEW CHARTS (FY22–FY26) ──
+
+// FY Trend
+new Chart(document.getElementById('chartFYTrend'), {
+  type:'bar',
+  data:{
+    labels:['FY22','FY23','FY24','FY25','FY26'],
+    datasets:[
+      {label:'Implementation ($M)',data:[590,605.1,806.6,686.5,683.7],backgroundColor:BLUE,borderRadius:4},
+      {label:'Planning & Demo ($M)',data:[212.2,290.7,434.9,295.7,329.3],backgroundColor:GOLD,borderRadius:4}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'Federal Funding ($M)'}}}}
+});
+
+// Grant type pie (5-year cumulative = 2,661 awards; 2 non-categorized misc adjustments in early rounds)
+new Chart(document.getElementById('chartGrantTypePie'), {
+  type:'doughnut',
+  data:{
+    labels:['Planning & Demo (1,863)','Action Plan — FY22 (450)','Implementation (322)','Supplemental Planning (24)'],
+    datasets:[{data:[1863,450,322,24],backgroundColor:[BLUE,GOLD,GREEN,PURPLE],borderWidth:0,hoverOffset:8}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},padding:12}}}}
+});
+
+// Rural/Urban (5-year cumulative including FY26 52% rural awards / $425M+ rural & Tribal)
+new Chart(document.getElementById('chartRuralUrban'), {
+  type:'bar',
+  data:{
+    labels:['Rural Awards (5-Yr)','Urban Awards (5-Yr)','FY26 Rural/Tribal ($M)','FY26 Urban ($M)'],
+    datasets:[{data:[1325,1334,425,588],backgroundColor:[GOLD,BLUE,GOLD,BLUE],borderRadius:4}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'Award Count / $M'}}}}
+});
+
+// Applicant type (5-year cumulative)
+new Chart(document.getElementById('chartApplicantType'), {
+  type:'doughnut',
+  data:{
+    labels:['City/Township (1,545)','County (502)','Regional Org / COG (142)','MPO / CTA (122)','Transit / Fire / EMS (126)','Tribal Gov (101)','Multi-Juris / Univ (123)'],
+    datasets:[{data:[1545,502,142,122,126,101,123],backgroundColor:[BLUE,GOLD,GREEN,PURPLE,ORANGE,RED,CYAN],borderWidth:0}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:8}}}}
+});
+
+// Impl size
+new Chart(document.getElementById('chartImplSize'), {
+  type:'bar',
+  data:{
+    labels:['<$2.5M','$2.5-5M','$5-10M','$10-15M','$15-20M','$20-25M','>$25M'],
+    datasets:[{label:'# of Awards (FY22–25 Baseline)',data:[17,25,74,32,32,33,9],backgroundColor:[RED,ORANGE,GREEN,BLUE,BLUE,GOLD,PURPLE],borderRadius:4}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'Number of Awards'}}}}
+});
+
+// Size bars
+const implSizeData = [
+  {label:'<$2.5M',n:17,pct:7.7,color:RED},
+  {label:'$2.5–5M',n:25,pct:11.3,color:ORANGE},
+  {label:'$5–10M',n:74,pct:33.3,color:GREEN},
+  {label:'$10–15M',n:32,pct:14.4,color:BLUE},
+  {label:'$15–20M',n:32,pct:14.4,color:BLUE},
+  {label:'$20–25M',n:33,pct:14.9,color:GOLD},
+  {label:'>$25M',n:9,pct:4.1,color:PURPLE}
+];
+const sizeContainer = document.getElementById('implSizeBars');
+implSizeData.forEach(d => {
+  sizeContainer.innerHTML += `
+    <div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;">
+        <span>${d.label}</span><span style="color:var(--ink-soft)">${d.n} awards (${d.pct}%)</span>
+      </div>
+      <div class="bar-container"><div class="bar-fill" style="width:${d.pct/33.3*100}%;background:${d.color};"></div></div>
+    </div>`;
+});
+
+// ── NATIONAL CHARTS (CA updated through FY26: 272 awards, $559.6M) ──
+
+const stateData = [
+  {s:'CA (FY22-26)',total:559.6,n:272},{s:'FL',total:265.4,n:161},{s:'TX',total:249.1,n:150},
+  {s:'MI',total:151.4,n:50},{s:'GA',total:140.5,n:80},{s:'NY',total:137.2,n:65},
+  {s:'PA',total:135.9,n:51},{s:'TN',total:118.5,n:88},{s:'AZ',total:108.7,n:46},
+  {s:'OH',total:108.6,n:86},{s:'KY',total:99.4,n:36},{s:'WI',total:93.6,n:39},
+  {s:'MA',total:93.0,n:64},{s:'WA',total:88.9,n:78},{s:'OK',total:83.5,n:33},
+  {s:'AL',total:82.1,n:55},{s:'AR',total:78.6,n:27},{s:'SC',total:78.2,n:49},
+  {s:'MD',total:77.1,n:41},{s:'CO',total:73.2,n:54}
+];
+
+new Chart(document.getElementById('chartStateRanking'), {
+  type:'bar',
+  data:{
+    labels:stateData.map(d=>d.s),
+    datasets:[{
+      label:'Total Federal Funding ($M)',
+      data:stateData.map(d=>d.total),
+      backgroundColor:stateData.map(d=>d.s.indexOf('CA')===0?GOLD:BLUE),
+      borderRadius:4
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{y:{title:{display:true,text:'Federal Funding ($M)'}}}}
+});
+
+// State total table
+const stateAllData = [
+  ['CA (FY22–26)',272,559.6,2.06],['FL (FY22–25)',161,265.4,1.65],['TX (FY22–25)',150,249.1,1.66],['MI (FY22–25)',50,151.4,3.03],
+  ['GA (FY22–25)',80,140.5,1.76],['NY (FY22–25)',65,137.2,2.11],['PA (FY22–25)',51,135.9,2.66],['TN (FY22–25)',88,118.5,1.35],
+  ['AZ (FY22–25)',46,108.7,2.36],['OH (FY22–25)',86,108.6,1.26],['KY (FY22–25)',36,99.4,2.76],['WI (FY22–25)',39,93.6,2.40],
+  ['MA (FY22–25)',64,93.0,1.45],['WA (FY22–25)',78,88.9,1.14],['OK (FY22–25)',33,83.5,2.53],['AL (FY22–25)',55,82.1,1.49],
+  ['AR (FY22–25)',27,78.6,2.91],['SC (FY22–25)',49,78.2,1.60],['MD (FY22–25)',41,77.1,1.88],['CO (FY22–25)',54,73.2,1.36],
+  ['IL (FY22–25)',32,66.6,2.08],['KS (FY22–25)',60,66.2,1.10],['IN (FY22–25)',66,65.5,0.99],['OR (FY22–25)',37,65.0,1.76],
+  ['VA (FY22–25)',54,64.1,1.19]
+];
+const sTbl = document.getElementById('tableStateTotal');
+sTbl.innerHTML = `<thead><tr><th>#</th><th>State</th><th>Awards</th><th>Total Federal ($M)</th><th>Avg Award ($M)</th></tr></thead><tbody>`;
+stateAllData.forEach((r,i) => {
+  const hl = r[0].indexOf('CA')===0?'class="highlight"':'';
+  sTbl.innerHTML += `<tr ${hl}><td>${i+1}</td><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td class="money">$${r[2].toFixed(1)}M</td><td>$${r[3].toFixed(2)}M</td></tr>`;
+});
+sTbl.innerHTML += '</tbody>';
+
+// State impl table
+const stateImplData = [
+  ['CA (FY22–26)',32,11.3,361.7],['TX (FY22–25)',12,13.7,163.9],['FL (FY22–25)',11,12.6,138.4],['PA (FY22–25)',7,15.1,105.9],
+  ['MI (FY22–25)',5,20.9,104.3],['NY (FY22–25)',7,14.2,99.5],['KY (FY22–25)',8,11.5,91.8],['WI (FY22–25)',7,11.5,80.3],
+  ['AZ (FY22–25)',5,14.9,74.4],['OH (FY22–25)',5,14.1,70.7],['AR (FY22–25)',5,13.2,66.1],['AL (FY22–25)',5,12.4,61.8]
+];
+const iTbl = document.getElementById('tableStateImpl');
+iTbl.innerHTML = `<thead><tr><th>State</th><th>Impl Grants</th><th>Avg ($M)</th><th>Total ($M)</th></tr></thead><tbody>`;
+stateImplData.forEach(r => {
+  const hl = r[0].indexOf('CA')===0?'class="highlight"':'';
+  iTbl.innerHTML += `<tr ${hl}><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td class="money">$${r[2].toFixed(1)}M</td><td class="money">$${r[3].toFixed(1)}M</td></tr>`;
+});
+iTbl.innerHTML += '</tbody>';
+
+// ── CALIFORNIA CHARTS & TABLES (FY22–FY26: 272 awards, $559.64M) ──
+
+const ca26Data = [
+  ['City of Indian Wells','Implementation','Indian Wells Safety Action Implementation Project (Hwy 111 / Fred Waring)','$5,684,784','Corridor Capital'],
+  ['City of Huntington Beach Fire Dept','Planning & Demo','Optimizing First Responder Health & Response Capability in Post-Crash Trauma Care','$4,495,280','Post-Crash EMS'],
+  ['Habematolel Pomo of Upper Lake','Planning & Demo','Multi-Jurisdiction CSAP + Public Safety Infrastructure & Post-Crash Care Demos','$4,000,000','Tribal / Post-Crash'],
+  ['City of Santa Cruz','Planning & Demo','Santa Cruz Fire Department Medical Response Vehicle Pilot','$3,837,779','Post-Crash EMS'],
+  ['University of California, Riverside','Planning & Demo','Next-Gen AI-Driven Post-Crash Care Platform with Drones as First Responders','$3,800,000','Post-Crash Tech / UAS'],
+  ['Contra Costa Transportation Authority','Planning & Demo','Connected Emergency Response and Road Safety for Contra Costa County','$2,800,000','Bay Area · C-V2X EMS'],
+  ['University of California, San Diego','Planning & Demo','Multi-Agency Public Safety Demo to Reduce Roadside Responder Strikes','$2,331,858','Responder Safety Tech'],
+  ['City of Berkeley','Planning & Demo','Berkeley Street Trauma Prevention Action Plan','$2,203,618','Bay Area · Trauma Plan'],
+  ['Alameda County Transportation Comm.','Planning & Demo','Alameda Countywide Priority Corridors Safety Initiative','$1,760,000','Bay Area · Corridors'],
+  ['City of Delano','Planning & Demo','Delano Comprehensive Safety Action Plan','$280,000','Action Plan'],
+  ['City of Upland','Planning & Demo','Upland Citywide Vision Zero Action Plan','$280,000','Action Plan'],
+  ['Orange County Fire Authority','Planning & Demo','Advanced Lifesaving and Analytics for Roadway Mitigation','$195,937','Post-Crash Analytics'],
+];
+const ca26Tbl = document.getElementById('tableCA26');
+ca26Tbl.innerHTML = `<thead><tr><th>California Recipient (FY2026)</th><th>Grant Type</th><th>Project Title</th><th>Federal Award</th><th>Focus</th></tr></thead><tbody>`;
+ca26Data.forEach(r => {
+  const tClass = r[1]==='Implementation' ? 'tag-green' : 'tag-blue';
+  const hl = (r[4].indexOf('Bay Area')===0 || r[1]==='Implementation') ? 'class="highlight"' : '';
+  ca26Tbl.innerHTML += `<tr ${hl}><td><strong>${r[0]}</strong></td><td><span class="tag ${tClass}" style="font-size:10px;">${r[1]}</span></td><td style="font-size:12px;">${r[2]}</td><td class="money">${r[3]}</td><td><span class="tag tag-gold" style="font-size:10px;">${r[4]}</span></td></tr>`;
+});
+ca26Tbl.innerHTML += '</tbody>';
+
+new Chart(document.getElementById('chartCAByYear'), {
+  type:'bar',
+  data:{
+    labels:['FY22 (50)','FY23 (74)','FY24 (83)','FY25 (53)','FY26 (12)'],
+    datasets:[
+      {label:'Implementation ($M)',data:[107.2,91.2,129.2,28.4,5.7],backgroundColor:BLUE,borderRadius:4},
+      {label:'Planning & Demo ($M)',data:[25.6,58.5,60.2,27.7,26.0],backgroundColor:GOLD,borderRadius:4}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'$M Federal (CA Total $559.6M)'}}}}
+});
+
+// CA Impl table
+const caImplData = [
+  ['Los Angeles County','FY24',29.8,'Implementation'],
+  ['Contra Costa Transportation Authority','FY22',28.9,'Implementation'],
+  ['City of Long Beach','FY24',25.0,'Implementation'],
+  ['Los Angeles County','FY22',21.5,'Implementation'],
+  ['City of Fontana','FY23',19.8,'Implementation'],
+  ['City of Lancaster','FY23',19.7,'Implementation'],
+  ['City of San Francisco','FY22',17.6,'Implementation'],
+  ['City of Alameda','FY24',16.0,'Implementation'],
+  ['City of Salinas','FY23',16.0,'Implementation'],
+  ['Alameda County','FY22',15.0,'Implementation'],
+  ['Modoc County','FY22',13.0,'Implementation'],
+  ['City of San Jose','FY23',12.9,'Implementation'],
+  ['City of Riverside','FY23',11.1,'Implementation'],
+  ['City of Vacaville','FY24',11.0,'Implementation'],
+  ['HACLA Los Angeles','FY24',11.0,'Implementation']
+];
+const caTbl = document.getElementById('tableCAImpl');
+caTbl.innerHTML = `<thead><tr><th>Applicant</th><th>FY</th><th>Federal</th></tr></thead><tbody>`;
+caImplData.forEach(r => {
+  caTbl.innerHTML += `<tr><td>${r[0]}</td><td><span class="tag tag-blue">${r[1]}</span></td><td class="money">$${r[2].toFixed(1)}M</td></tr>`;
+});
+caTbl.innerHTML += '</tbody>';
+
+// CA North/South lists
+const caNorth = [
+  {name:'Metropolitan Transportation Commission',fy:'FY23',amt:'$10.0M',type:'Planning'},
+  {name:'City of San Jose',fy:'FY24',amt:'$8.5M',type:'Planning'},
+  {name:'Sonoma County Transportation Authority',fy:'FY24',amt:'$4.6M',type:'Planning'},
+  {name:'Habematolel Pomo of Upper Lake',fy:'FY26',amt:'$4.0M',type:'Planning'},
+  {name:'City of Santa Cruz Fire Medical Pilot',fy:'FY26',amt:'$3.8M',type:'Planning'},
+  {name:'Contra Costa Transportation Authority',fy:'FY25',amt:'$3.3M',type:'Planning'},
+  {name:'Contra Costa Transportation Authority',fy:'FY26',amt:'$2.8M',type:'Planning'},
+  {name:'City of Berkeley Trauma Action Plan',fy:'FY26',amt:'$2.2M',type:'Planning'},
+  {name:'Alameda CTC Priority Corridors',fy:'FY26',amt:'$1.8M',type:'Planning'},
+];
+const caSouth = [
+  {name:'SCAG (Southern CA MPO)',fy:'FY23',amt:'$12.0M',type:'Planning'},
+  {name:'Town of Apple Valley',fy:'FY25',amt:'$9.9M',type:'Impl'},
+  {name:'City of Stockton',fy:'FY24',amt:'$8.4M',type:'Impl'},
+  {name:'City of Indian Wells',fy:'FY26',amt:'$5.7M',type:'Impl'},
+  {name:'City of Palm Desert',fy:'FY25',amt:'$5.7M',type:'Impl'},
+  {name:'Huntington Beach Fire Trauma Care',fy:'FY26',amt:'$4.5M',type:'Planning'},
+  {name:'UC Riverside AI Drones Post-Crash',fy:'FY26',amt:'$3.8M',type:'Planning'},
+  {name:'City of Ontario UAS Blood Delivery',fy:'FY25',amt:'$3.4M',type:'Planning'},
+  {name:'UC San Diego Responder Protection',fy:'FY26',amt:'$2.3M',type:'Planning'},
+];
+
+function buildList(data, elId) {
+  const el = document.getElementById(elId);
+  data.forEach(d => {
+    const tagClass = d.type==='Planning'?'tag-blue':'tag-green';
+    el.innerHTML += `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:13px;">
+      <span>${d.name} <span class="tag ${tagClass}" style="font-size:10px;">${d.fy}</span></span>
+      <span class="money">${d.amt}</span>
+    </div>`;
+  });
+}
+buildList(caNorth,'caNorthList');
+buildList(caSouth,'caSouthList');
+
+// ── STRATEGY BENCHMARK BARS ──
+const benchmarks = [
+  {label:'HIN-Based Project Selection',strong:95,typical:70,color:GREEN},
+  {label:'KSI Data Documentation (2019-23)',strong:90,typical:65,color:BLUE},
+  {label:'Adopted Action Plan (CSAP or Equivalent)',strong:85,typical:60,color:GOLD},
+  {label:'Public Safety Tech / Post-Crash Care (C-V2X, EMS, Signals)',strong:92,typical:35,color:PURPLE},
+  {label:'Multi-Intersection Bundle (8–25 sites)',strong:95,typical:55,color:CYAN},
+  {label:'Equity/Underserved Census Tracts',strong:80,typical:60,color:ORANGE},
+  {label:'Public Safety Agency & First-Responder Letters',strong:85,typical:50,color:RED},
+  {label:'Project Readiness (NEPA/Schedule)',strong:80,typical:55,color:GREEN},
+];
+const bbEl = document.getElementById('benchmarkBars');
+benchmarks.forEach(b => {
+  bbEl.innerHTML += `
+    <div style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+        <span style="font-weight:600;">${b.label}</span>
+        <span style="color:var(--ink-soft);font-size:11px;">Strong Application <span style="color:${b.color};font-weight:700;">${b.strong}%</span> vs. Typical Applicant <span style="color:var(--ink-soft);">${b.typical}%</span></span>
+      </div>
+      <div style="position:relative;height:16px;background:var(--rule);border-radius:4px;overflow:hidden;">
+        <div style="height:100%;width:${b.typical}%;background:var(--rule);border-radius:4px;position:absolute;"></div>
+        <div style="height:100%;width:${b.strong}%;background:${b.color};border-radius:4px;position:absolute;opacity:0.85;"></div>
+      </div>
+    </div>`;
+});
+
+// ── TIMELINE ──
+const events = [
+  {date:'Mar 27, 2026',label:'FY26 NOFO Released ($993.5M Base + Carryover)',tag:'Completed',color:GREEN},
+  {date:'Apr 24, 2026',label:'Pre-Application Action Plan Eligibility Review Closed',tag:'Completed',color:GREEN},
+  {date:'May 26, 2026 · 5PM EDT',label:'FY26 Applications Closed (Fifth & Final IIJA Round)',tag:'Closed',color:GREEN},
+  {date:'Oct 30, 2026',label:'USDOT Announced 297 FY26 Awards Totaling $1,012,969,919 (12 in CA = $31.7M)',tag:'ANNOUNCED',color:GREEN},
+  {date:'Nov 2026 – Oct 2027',label:'FY26 Grant Agreements Executed (12-Month Target Window)',tag:'Active Now',color:GOLD},
+  {date:'2027 Congress',label:'Surface Transportation Reauthorization Watch (FY27–31 SS4A & Projects of Merit)',tag:'Watch 2027',color:PURPLE},
+];
+const tlEl = document.getElementById('timeline');
+events.forEach(e => {
+  const tagStyle = `background:${e.color}20;color:${e.color};border:1px solid ${e.color}40;`;
+  tlEl.innerHTML += `
+    <div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:center;">
+      <div style="min-width:160px;font-size:12px;font-weight:600;color:${e.color};">${e.date}</div>
+      <div style="flex:1;font-size:13px;color:var(--ink);">${e.label}</div>
+      <div style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;${tagStyle}">${e.tag}</div>
+    </div>`;
+});
+
+// ── TAB SWITCHER ──
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+</script>
+
+<script src="site-blanket-disclosure.js" defer></script>
+</body>
+</html>

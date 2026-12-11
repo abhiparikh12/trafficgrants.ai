@@ -1,0 +1,3075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countermeasure Selector · TrafficGrants.ai</title>
+<meta name="description" content="An interactive tool linking SWITRS Primary Collision Factors to FHWA Proven Safety Countermeasures and Caltrans LRSM treatments with CMF data for HSIP and SS4A grant applications.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://trafficgrants.ai/countermeasure-selector.html">
+<meta property="og:title" content="Countermeasure Selector · TrafficGrants.ai">
+<meta property="og:description" content="Match collision patterns to FHWA, Caltrans LRSM, and SS4A countermeasures with CMF data.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   Countermeasure Selector. Light Theme
+   ===================================================================== */
+
+:root {
+  --navy:       #003F7F;
+  --gold:       #FFC72C;
+  --bg:         #faf8f3;
+  --paper:      #ffffff;
+  --ink:        #142037;
+  --ink-soft:   #3b4a66;
+  --muted:      #7a8497;
+  --rule:       #e8e2d1;
+  --rule-soft:  #f0ead9;
+  --border-strong: #d4caa8;
+
+  --surface:        #ffffff;
+  --surface-warm:   #fdfaf2;
+  --surface-tint:   #f4ecda;
+
+  --status-ok:      #2f7d4f;  --status-ok-bg:    #e8f1eb;
+  --status-warn:    #b08512;  --status-warn-bg:  #faf2dc;
+  --status-risk:    #b85d1e;  --status-risk-bg:  #f7e9dc;
+  --status-stop:    #a32a2a;  --status-stop-bg:  #f7e1e1;
+
+  --accent-blue:    #1d5fa6;  --accent-blue-bg:    #e6effa;
+  --accent-teal:    #1d6e6e;  --accent-teal-bg:    #e3f0ee;
+  --accent-purple:  #5e3a9a;  --accent-purple-bg:  #ece5f5;
+  --accent-orange:  #b85d1e;  --accent-orange-bg:  #f7e9dc;
+  --accent-green:   #2f7d4f;  --accent-green-bg:   #e8f1eb;
+  --accent-red:     #a32a2a;  --accent-red-bg:     #f7e1e1;
+  --accent-yellow:  #8a6510;  --accent-yellow-bg:  #faf2dc;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+body {
+  font-family:'DM Sans', system-ui, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:16px;
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 80% -10%, rgba(0,63,127,0.04), transparent 60%),
+    radial-gradient(ellipse 800px 400px at 0% 100%, rgba(255,199,44,0.05), transparent 60%);
+}
+::selection { background:var(--gold); color:var(--navy); }
+a { color:var(--navy); text-decoration:none; transition:color 0.18s; }
+a:hover { color:var(--ink); }
+
+.hidden { display:none !important; }
+
+/* SITE HEADER */
+.site-header {
+  position:sticky; top:0; z-index:50;
+  background:rgba(250,248,243,0.85);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.site-header-inner {
+  max-width:1600px; margin:0 auto; padding:18px 32px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.site-logo {
+  display:flex; align-items:baseline; gap:2px;
+  font-family:'DM Serif Display', serif;
+  color:var(--navy); letter-spacing:-0.01em;
+  font-size:22px; line-height:1;
+}
+.site-logo .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--gold); margin:0 1px 0 4px; transform:translateY(-1px); }
+.site-logo .ai { font-size:22px; color:var(--ink); font-style:italic; }
+.site-nav { display:flex; align-items:center; gap:28px; }
+.site-nav a {
+  font-size:13px; font-weight:500; color:var(--ink-soft);
+  letter-spacing:0.01em; padding:4px 0;
+  position:relative; transition:color 0.2s;
+}
+.site-nav a:hover { color:var(--navy); }
+.site-nav a.active { color:var(--navy); }
+.site-nav a.active::after {
+  content:''; position:absolute; left:0; right:0; bottom:-2px;
+  height:2px; background:var(--gold);
+}
+
+/* PAGE HERO */
+.page-hero {
+  max-width:1600px; margin:0 auto;
+  padding:48px 32px 28px;
+  border-bottom:1px solid var(--rule);
+}
+.page-hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--navy); font-weight:600; margin-bottom:18px;
+}
+.page-hero-eyebrow::before {
+  content:''; display:inline-block; width:24px; height:2px; background:var(--gold);
+}
+.page-hero-title {
+  font-family:'DM Serif Display', serif;
+  font-size:clamp(2rem, 4vw, 2.6rem);
+  line-height:1.1; color:var(--ink);
+  letter-spacing:-0.01em; margin-bottom:14px;
+  max-width:900px;
+}
+.page-hero-sub {
+  font-size:15.5px; color:var(--ink-soft);
+  max-width:880px; margin-bottom:24px; line-height:1.65;
+}
+.page-hero-stats {
+  display:flex; flex-wrap:wrap; gap:0;
+  border-top:1px solid var(--rule); margin-top:14px;
+}
+.page-hero-stat {
+  flex:1 1 180px; padding:16px 24px 16px 0;
+  border-right:1px solid var(--rule-soft); min-width:0;
+}
+.page-hero-stat:last-child { border-right:none; }
+.page-hero-stat .val {
+  font-family:'DM Serif Display', serif;
+  font-size:24px; line-height:1.05;
+  color:var(--navy); letter-spacing:-0.005em;
+}
+.page-hero-stat .lbl {
+  font-size:10.5px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:0.18em;
+  margin-top:6px; font-weight:600;
+}
+
+/* WORKFLOW STEPPER */
+.workflow-bar {
+  background:rgba(250,248,243,0.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--rule);
+  position:sticky; top:60px; z-index:40;
+}
+.workflow-inner {
+  max-width:1600px; margin:0 auto;
+  padding:14px 32px;
+  display:flex; align-items:center;
+  gap:6px; overflow-x:auto;
+}
+.workflow-inner::-webkit-scrollbar { height:3px; }
+.workflow-inner::-webkit-scrollbar-thumb { background:var(--rule); }
+.step-item {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 14px;
+  border-radius:2px;
+  cursor:pointer;
+  transition:all 0.18s;
+  white-space:nowrap;
+  color:var(--muted);
+  flex-shrink:0;
+}
+.step-item:hover { background:var(--surface-warm); color:var(--ink); }
+.step-item.active { background:var(--surface-tint); color:var(--ink); }
+.step-item.active .step-num {
+  background:var(--navy);
+  color:var(--gold);
+  border-color:var(--navy);
+}
+.step-item.done .step-num {
+  background:var(--status-ok);
+  color:var(--paper);
+  border-color:var(--status-ok);
+}
+.step-num {
+  width:26px; height:26px;
+  border-radius:50%;
+  border:1.5px solid var(--border-strong);
+  background:var(--surface);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Serif Display', serif;
+  font-weight:700; font-size:13px;
+  color:var(--muted);
+  transition:all 0.18s;
+  flex-shrink:0;
+}
+.step-text {
+  font-size:13px; font-weight:600;
+  letter-spacing:0.01em;
+}
+.step-arrow {
+  color:var(--rule);
+  font-size:18px; line-height:1;
+  flex-shrink:0;
+  user-select:none;
+}
+
+/* TOOL BODY */
+.cm-tool-body {
+  max-width:1600px; margin:0 auto;
+  padding:32px;
+}
+
+/* PANELS (one per step) */
+.panel { display:none; animation:fadeIn 0.25s ease-out; }
+.panel.active { display:block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+
+.panel-hdr { margin-bottom:24px; max-width:1100px; }
+.panel-hdr h2 {
+  font-family:'DM Serif Display', serif;
+  font-size:clamp(1.5rem, 2.5vw, 1.9rem);
+  line-height:1.2; letter-spacing:-0.005em;
+  color:var(--ink); margin-bottom:10px;
+}
+.panel-hdr p {
+  font-size:14.5px; line-height:1.7;
+  color:var(--ink-soft); max-width:880px;
+}
+.panel-hdr p strong { color:var(--ink); font-weight:600; }
+
+/* INFO STRIP */
+.info-strip {
+  background:var(--accent-blue-bg);
+  border:1px solid rgba(29,95,166,0.2);
+  border-left:3px solid var(--accent-blue);
+  border-radius:2px;
+  padding:14px 18px;
+  margin-bottom:22px;
+}
+.info-strip p {
+  font-size:13.5px; line-height:1.65;
+  color:var(--ink-soft); margin:0;
+}
+.info-strip strong { color:var(--ink); }
+
+/* STEP 1: THREE-COLUMN LAYOUT */
+.step1-cols {
+  display:grid;
+  grid-template-columns:1fr 280px 1fr;
+  gap:18px;
+  margin-bottom:18px;
+}
+@media (max-width:1100px) {
+  .step1-cols { grid-template-columns:1fr; }
+}
+.step1-col {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  overflow:hidden;
+}
+
+.col-header {
+  display:flex; align-items:center; gap:12px;
+  padding:14px 16px;
+  background:var(--surface-warm);
+  border-bottom:1px solid var(--rule);
+}
+.col-badge {
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:800;
+  letter-spacing:0.14em;
+  padding:4px 8px;
+  border-radius:2px;
+  flex-shrink:0;
+}
+.pcf-badge { background:var(--accent-purple-bg); color:var(--accent-purple); border:1px solid rgba(94,58,154,0.25); }
+.ct-badge { background:var(--accent-teal-bg); color:var(--accent-teal); border:1px solid rgba(29,110,110,0.25); }
+.col-title {
+  font-family:'DM Serif Display', serif;
+  font-size:15px; line-height:1.2;
+  color:var(--ink); letter-spacing:-0.005em;
+}
+.col-sub {
+  font-size:11.5px; color:var(--muted);
+  margin-top:1px;
+}
+.col-count {
+  margin-left:auto;
+  font-size:11px; font-weight:700;
+  letter-spacing:0.1em; text-transform:uppercase;
+  padding:3px 9px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  color:var(--ink-soft);
+  flex-shrink:0;
+}
+
+/* PCF / CT lists (selectable rows) */
+.pcf-list, .ct-list {
+  max-height:600px; overflow-y:auto;
+  padding:6px;
+}
+.pcf-list::-webkit-scrollbar, .ct-list::-webkit-scrollbar { width:6px; }
+.pcf-list::-webkit-scrollbar-thumb, .ct-list::-webkit-scrollbar-thumb { background:var(--rule); border-radius:3px; }
+.pcf-row, .ct-row {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:10px 12px;
+  border-radius:2px;
+  cursor:pointer;
+  transition:background 0.15s;
+  border:1px solid transparent;
+}
+.pcf-row:hover, .ct-row:hover {
+  background:var(--surface-warm);
+  border-color:var(--rule);
+}
+.pcf-row.active, .ct-row.active {
+  background:var(--surface-tint);
+  border-color:var(--navy);
+}
+.pcf-row .row-check, .ct-row .row-check {
+  width:18px; height:18px;
+  border:1.5px solid var(--border-strong);
+  border-radius:2px;
+  background:var(--surface);
+  flex-shrink:0; margin-top:2px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:700;
+  color:transparent;
+  transition:all 0.15s;
+}
+.pcf-row.active .row-check, .ct-row.active .row-check {
+  background:var(--navy);
+  border-color:var(--navy);
+  color:var(--gold);
+}
+.row-body { flex:1; min-width:0; }
+.row-name {
+  font-size:13px; font-weight:600;
+  color:var(--ink); line-height:1.35;
+  margin-bottom:2px;
+}
+.row-code {
+  display:inline-block;
+  font-family:'DM Sans', sans-serif;
+  font-size:10.5px; font-weight:700;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  margin-right:8px;
+}
+.row-icon { display:none; }   /* icon strip */
+
+/* RELATIONSHIP MATRIX */
+.matrix-col {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  padding:14px;
+}
+.matrix-title {
+  font-family:'DM Serif Display', serif;
+  font-size:14px; color:var(--ink);
+  text-align:center;
+  margin-bottom:4px;
+}
+.matrix-subtitle {
+  font-size:11px; color:var(--muted);
+  text-align:center; margin-bottom:14px;
+}
+.matrix-wrap {
+  display:flex; flex-direction:column;
+  gap:2px;
+}
+.matrix-row { display:flex; gap:2px; }
+.matrix-cell {
+  flex:1; aspect-ratio:1;
+  background:var(--rule-soft);
+  border-radius:1px;
+  min-height:14px;
+  transition:background 0.15s;
+}
+.matrix-cell.strong { background:rgba(255,199,44,0.7); }
+.matrix-cell.moderate { background:rgba(29,110,110,0.4); }
+.matrix-legend {
+  display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:center;
+  gap:6px;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--rule-soft);
+  font-size:11px; color:var(--ink-soft);
+}
+.ml-dot {
+  display:inline-block;
+  width:12px; height:12px;
+  border-radius:2px;
+  flex-shrink:0;
+}
+.ml-lbl { font-size:11px; color:var(--ink-soft); }
+
+/* SELECTION SUMMARY (sel-*) */
+.selection-summary {
+  background:var(--surface-tint);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--gold);
+  border-radius:2px;
+  padding:18px 22px;
+  margin-bottom:18px;
+}
+.sel-sum-hdr {
+  font-family:'DM Serif Display', serif;
+  font-size:15px; color:var(--ink);
+  letter-spacing:-0.005em;
+  margin-bottom:10px;
+}
+.sel-sum-body {
+  font-size:13.5px; color:var(--ink-soft);
+  line-height:1.65;
+}
+.sel-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.sel-tag, .sel-chip {
+  display:inline-block;
+  padding:3px 10px;
+  font-size:11.5px; font-weight:600;
+  border:1px solid var(--rule);
+  border-radius:2px;
+  background:var(--surface);
+  color:var(--ink-soft);
+}
+.sel-chip-pcf {
+  background:var(--accent-purple-bg);
+  color:var(--accent-purple);
+  border-color:rgba(94,58,154,0.25);
+}
+.sel-chip-ct {
+  background:var(--accent-teal-bg);
+  color:var(--accent-teal);
+  border-color:rgba(29,110,110,0.25);
+}
+.sel-label {
+  font-size:11px; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--muted); margin-right:6px;
+}
+.sel-action {
+  margin-top:12px;
+  display:flex; gap:10px; flex-wrap:wrap;
+}
+
+.selection-bar {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  padding:12px 16px;
+  margin-bottom:14px;
+  display:flex; align-items:center; gap:12px;
+  flex-wrap:wrap;
+}
+
+/* STEP 1 VALIDATION MESSAGE */
+.step1-validation-msg {
+  margin-top:14px;
+  padding:12px 16px;
+  background:var(--status-warn-bg);
+  border:1px solid rgba(176,133,18,0.3);
+  border-left:3px solid var(--status-warn);
+  border-radius:2px;
+  color:var(--status-warn);
+  font-size:13.5px;
+  font-weight:500;
+}
+
+/* BUTTONS */
+.btn-primary, .btn-secondary {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:8px; padding:11px 18px;
+  font-family:'DM Sans', sans-serif;
+  font-size:13.5px; font-weight:600;
+  letter-spacing:0.01em;
+  border-radius:2px;
+  cursor:pointer;
+  transition:all 0.18s;
+  text-decoration:none;
+  border:1px solid;
+}
+.btn-primary {
+  background:var(--navy);
+  color:var(--paper);
+  border-color:var(--navy);
+}
+.btn-primary:hover {
+  background:var(--ink);
+  border-color:var(--ink);
+  transform:translateY(-1px);
+}
+.btn-primary--inactive {
+  background:var(--rule);
+  color:var(--muted);
+  border-color:var(--rule);
+  cursor:not-allowed;
+}
+.btn-primary--inactive:hover {
+  background:var(--rule);
+  transform:none;
+}
+.btn-secondary {
+  background:transparent;
+  color:var(--navy);
+  border-color:var(--navy);
+}
+.btn-secondary:hover {
+  background:var(--navy);
+  color:var(--paper);
+}
+
+/* STEP 2: LOCATION CARDS */
+.loc-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:14px;
+  margin-bottom:22px;
+}
+.loc-card {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  padding:24px 22px;
+  cursor:pointer;
+  transition:all 0.18s;
+  text-align:center;
+}
+.loc-card:hover {
+  border-color:var(--navy);
+  box-shadow:0 2px 8px rgba(20,32,55,0.06);
+  transform:translateY(-1px);
+}
+.loc-card.active {
+  background:var(--surface-tint);
+  border-color:var(--navy);
+  border-top:3px solid var(--gold);
+}
+.loc-icon { display:none; }
+.loc-name {
+  font-family:'DM Serif Display', serif;
+  font-size:17px; line-height:1.25;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:6px;
+}
+.loc-desc {
+  font-size:12.5px; line-height:1.55;
+  color:var(--ink-soft);
+}
+
+/* STEP 3: COUNTERMEASURE CARDS */
+.results-header {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:12px;
+  margin-bottom:18px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--rule);
+}
+.results-title {
+  font-family:'DM Serif Display', serif;
+  font-size:18px; line-height:1.25;
+  color:var(--ink); letter-spacing:-0.005em;
+}
+.results-count {
+  font-size:11px; font-weight:700;
+  letter-spacing:0.1em; text-transform:uppercase;
+  padding:3px 10px;
+  background:var(--surface-tint);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  color:var(--navy);
+  margin-left:8px;
+}
+.result-sort {
+  display:flex; align-items:center; gap:8px;
+  font-size:12.5px;
+}
+.sort-btn {
+  padding:7px 12px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  color:var(--ink-soft);
+  font-size:12px; font-weight:600;
+  cursor:pointer;
+  transition:all 0.15s;
+  font-family:'DM Sans', sans-serif;
+}
+.sort-btn:hover { border-color:var(--navy); color:var(--ink); }
+.sort-btn.active {
+  background:var(--navy);
+  color:var(--paper);
+  border-color:var(--navy);
+}
+
+.filter-chips {
+  display:flex; flex-wrap:wrap; gap:6px;
+  margin-bottom:14px;
+}
+.chip {
+  padding:6px 12px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  font-size:11.5px; font-weight:600;
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:all 0.15s;
+  letter-spacing:0.01em;
+}
+.chip:hover { border-color:var(--navy); color:var(--ink); }
+.chip.active {
+  background:var(--navy);
+  color:var(--paper);
+  border-color:var(--navy);
+}
+
+.cm-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(420px, 1fr));
+  gap:16px;
+}
+@media (max-width:780px) { .cm-grid { grid-template-columns:1fr; } }
+
+.cm-card {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  padding:18px 20px;
+  display:flex; flex-direction:column;
+  gap:10px;
+}
+.cm-card-top {
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:14px;
+  align-items:start;
+}
+.cm-priority {
+  width:48px; height:48px;
+  border-radius:50%;
+  background:var(--surface-tint);
+  border:2px solid var(--rule);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Serif Display', serif;
+  font-weight:700; font-size:15px;
+  color:var(--navy);
+  flex-shrink:0;
+  text-align:center;
+  line-height:1.1;
+}
+.cm-priority.platinum { background:var(--accent-purple-bg); border-color:var(--accent-purple); color:var(--accent-purple); }
+.cm-priority.gold { background:var(--surface-tint); border-color:var(--gold); color:var(--navy); }
+.cm-priority.silver { background:var(--surface-warm); border-color:var(--border-strong); color:var(--ink-soft); }
+.cm-priority.bronze { background:var(--accent-orange-bg); border-color:var(--accent-orange); color:var(--accent-orange); }
+.cm-main { min-width:0; }
+.cm-name {
+  font-family:'DM Serif Display', serif;
+  font-size:17px; line-height:1.25;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:6px;
+}
+.cm-code-row {
+  display:flex; flex-wrap:wrap; gap:6px;
+  margin-bottom:8px;
+}
+.cm-desc {
+  font-size:13px; line-height:1.6;
+  color:var(--ink-soft);
+}
+
+/* BADGES */
+.badge {
+  display:inline-flex; align-items:center;
+  padding:3px 10px;
+  font-size:10.5px; font-weight:700;
+  letter-spacing:0.1em;
+  border-radius:2px;
+  border:1px solid;
+  text-transform:uppercase;
+}
+.badge-fhwa {
+  background:var(--accent-blue-bg);
+  color:var(--accent-blue);
+  border-color:rgba(29,95,166,0.25);
+}
+.badge-lrsm {
+  background:var(--accent-yellow-bg);
+  color:var(--accent-yellow);
+  border-color:rgba(138,101,16,0.25);
+}
+.badge-ss4a {
+  background:var(--accent-purple-bg);
+  color:var(--accent-purple);
+  border-color:rgba(94,58,154,0.25);
+}
+.badge-caltrans {
+  background:var(--surface-tint);
+  color:var(--navy);
+  border-color:var(--rule);
+}
+.badge-cost-low {
+  background:var(--accent-green-bg);
+  color:var(--accent-green);
+  border-color:rgba(47,125,79,0.25);
+}
+.badge-cost-med {
+  background:var(--accent-yellow-bg);
+  color:var(--accent-yellow);
+  border-color:rgba(138,101,16,0.25);
+}
+.badge-cost-high {
+  background:var(--accent-orange-bg);
+  color:var(--accent-orange);
+  border-color:rgba(184,93,30,0.25);
+}
+
+/* CM CARD METRICS */
+.cm-card-metrics {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));
+  gap:10px;
+  padding:10px 12px;
+  background:var(--surface-warm);
+  border:1px solid var(--rule);
+  border-radius:2px;
+}
+.cm-metric {
+  text-align:center;
+}
+.m-val {
+  font-family:'DM Serif Display', serif;
+  font-size:18px; line-height:1.05;
+  color:var(--navy);
+  letter-spacing:-0.005em;
+}
+.m-lbl {
+  font-size:9.5px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:0.14em;
+  margin-top:4px; font-weight:600;
+}
+
+/* CMF BAR */
+.cmf-bar-wrap {
+  height:8px; width:100%;
+  background:var(--rule-soft);
+  border-radius:4px;
+  overflow:hidden;
+  margin-top:6px;
+}
+.cmf-bar-fill {
+  height:100%;
+  background:linear-gradient(90deg, var(--gold), var(--accent-green));
+  border-radius:4px;
+  transition:width 0.3s;
+}
+
+/* CM CARD FOOTER (bottom row with PCF tags / links) */
+.cm-card-footer {
+  padding-top:12px;
+  border-top:1px solid var(--rule-soft);
+  display:flex; flex-direction:column; gap:8px;
+}
+.cm-pcf-tags {
+  display:flex; flex-wrap:wrap; gap:5px;
+}
+.pcf-mini-tag {
+  display:inline-block;
+  padding:2px 8px;
+  font-size:10px; font-weight:600;
+  letter-spacing:0.06em;
+  background:var(--accent-purple-bg);
+  color:var(--accent-purple);
+  border:1px solid rgba(94,58,154,0.2);
+  border-radius:2px;
+}
+.cm-links {
+  display:flex; flex-wrap:wrap; gap:12px;
+  font-size:12px;
+}
+.cm-links a, .ref-link {
+  color:var(--navy);
+  border-bottom:1px solid rgba(0,63,127,0.2);
+  font-weight:500;
+}
+.cm-links a:hover, .ref-link:hover {
+  border-bottom-color:var(--gold);
+}
+
+/* PROGRAM PIPS (FHWA / LRSM / SS4A / Multi indicators) */
+.prog-pip {
+  display:inline-flex; align-items:center;
+  padding:2px 8px;
+  font-size:10px; font-weight:700;
+  letter-spacing:0.1em;
+  border-radius:2px;
+  border:1px solid;
+}
+.pip-fhwa { background:var(--accent-blue-bg); color:var(--accent-blue); border-color:rgba(29,95,166,0.25); }
+.pip-lrsm { background:var(--accent-yellow-bg); color:var(--accent-yellow); border-color:rgba(138,101,16,0.25); }
+.pip-ss4a { background:var(--accent-purple-bg); color:var(--accent-purple); border-color:rgba(94,58,154,0.25); }
+.pip-multi { background:var(--surface-tint); color:var(--navy); border-color:var(--rule); }
+.prog-legend {
+  display:flex; align-items:center; flex-wrap:wrap;
+  gap:14px; margin:14px 0;
+  font-size:11.5px;
+  color:var(--ink-soft);
+}
+.prog-legend-label {
+  font-size:11px; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* SS PILLS (smaller, less prominent program tags) */
+.ss-pills {
+  display:flex; flex-wrap:wrap; gap:5px;
+}
+.ss-pill {
+  display:inline-block;
+  padding:2px 8px;
+  font-size:10.5px; font-weight:600;
+  background:var(--surface-warm);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  color:var(--ink-soft);
+}
+
+/* LRSM / SS4A / FHWA chips (lighter inline reference) */
+.lrsm-chip, .ss4a-chip, .fhwa-chip {
+  display:inline-block;
+  padding:1px 7px;
+  font-size:10px; font-weight:700;
+  letter-spacing:0.08em;
+  border-radius:2px;
+  border:1px solid;
+}
+.lrsm-chip { background:var(--accent-yellow-bg); color:var(--accent-yellow); border-color:rgba(138,101,16,0.25); }
+.ss4a-chip { background:var(--accent-purple-bg); color:var(--accent-purple); border-color:rgba(94,58,154,0.25); }
+.fhwa-chip { background:var(--accent-blue-bg); color:var(--accent-blue); border-color:rgba(29,95,166,0.25); }
+
+/* KSI BADGE */
+.ksi-badge {
+  display:inline-block;
+  padding:2px 8px;
+  font-size:10px; font-weight:800;
+  letter-spacing:0.14em;
+  background:var(--accent-red-bg);
+  color:var(--accent-red);
+  border:1px solid rgba(163,42,42,0.25);
+  border-radius:2px;
+  text-transform:uppercase;
+  margin-left:6px;
+}
+
+/* NO RESULTS */
+.no-results {
+  text-align:center;
+  padding:60px 32px;
+  background:var(--surface);
+  border:1px dashed var(--rule);
+  border-radius:2px;
+}
+.nr-icon { display:none; }
+.no-results h3 {
+  font-family:'DM Serif Display', serif;
+  font-size:18px;
+  color:var(--ink);
+  margin-bottom:6px;
+}
+.no-results p {
+  font-size:13.5px;
+  color:var(--ink-soft);
+  max-width:540px;
+  margin:0 auto;
+  line-height:1.6;
+}
+
+/* STEP 4: GRANT ELIGIBILITY */
+.summary-card {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--gold);
+  border-radius:2px;
+  padding:24px 28px;
+  margin-bottom:18px;
+}
+.summary-card h2 {
+  font-family:'DM Serif Display', serif;
+  font-size:1.5rem; line-height:1.2;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:14px;
+}
+.grant-row {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:14px; align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.grant-row:last-child { border-bottom:none; }
+.grant-icon { display:none; }
+.grant-name {
+  font-family:'DM Serif Display', serif;
+  font-size:15px; line-height:1.3;
+  color:var(--ink);
+  letter-spacing:-0.005em;
+}
+.grant-name small {
+  display:block;
+  font-family:'DM Sans', sans-serif;
+  font-size:11px; font-weight:500;
+  color:var(--muted);
+  margin-top:2px;
+  letter-spacing:0.02em;
+}
+.grant-elig {
+  font-size:11px; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  padding:5px 12px;
+  border-radius:2px;
+  border:1px solid;
+}
+.grant-elig.ok {
+  background:var(--accent-green-bg);
+  color:var(--status-ok);
+  border-color:rgba(47,125,79,0.25);
+}
+.grant-elig.partial {
+  background:var(--status-warn-bg);
+  color:var(--status-warn);
+  border-color:rgba(176,133,18,0.25);
+}
+.grant-elig.no {
+  background:var(--accent-red-bg);
+  color:var(--status-stop);
+  border-color:rgba(163,42,42,0.25);
+}
+.grant-note {
+  font-size:13px;
+  color:var(--ink-soft);
+  line-height:1.6;
+  grid-column:2;
+}
+
+/* DIVIDER */
+.divider {
+  height:1px;
+  background:var(--rule-soft);
+  margin:18px 0;
+}
+
+/* SITE FOOTER */
+.site-footer {
+  border-top:1px solid var(--rule);
+  background:var(--bg);
+  padding:32px;
+  margin-top:48px;
+}
+.site-footer-inner {
+  max-width:1600px; margin:0 auto;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:16px;
+  font-size:12px; color:var(--muted);
+  letter-spacing:0.01em;
+}
+.site-footer-logo {
+  font-family:'DM Serif Display', serif;
+  font-size:14px; color:var(--navy);
+}
+.site-footer-logo .ai { font-style:italic; color:var(--ink-soft); }
+.site-footer-links { display:flex; gap:20px; }
+.site-footer-links a { color:var(--muted); }
+.site-footer-links a:hover { color:var(--navy); }
+
+/* RESPONSIVE */
+@media (max-width: 880px) {
+  .site-header-inner { padding:14px 20px; }
+  .site-nav { gap:18px; }
+  .page-hero { padding:36px 20px 22px; }
+  .page-hero-stat { padding:12px 16px 12px 0; }
+  .workflow-inner { padding:10px 16px; }
+  .step-text { display:none; }
+  .cm-tool-body { padding:22px 20px; }
+  .site-footer { padding:24px 20px; }
+  .site-footer-inner { flex-direction:column; align-items:flex-start; }
+  .step1-cols { grid-template-columns:1fr; }
+  .matrix-col { display:none; }   /* hide matrix on small screens */
+}
+@media (max-width: 480px) {
+  .site-nav a:not(.active) { display:none; }
+  .page-hero-title { font-size:1.7rem; }
+  .page-hero-stats { display:grid; grid-template-columns:1fr 1fr; }
+  .page-hero-stat { border-right:none; border-bottom:1px solid var(--rule-soft); }
+}
+
+@media print {
+  .site-header, .workflow-bar, .site-footer { display:none; }
+  .panel { display:block !important; page-break-after:always; }
+  body { background:#fff; }
+}
+/* === Dropdown nav (added by site assembly) === */
+.site-nav .has-dropdown { position:relative; }
+.dropdown-toggle {
+  background:none; border:0; cursor:pointer;
+  font-family:'DM Sans', sans-serif;
+  font-size:13px; font-weight:500;
+  color:var(--ink-soft);
+  letter-spacing:0.01em; padding:4px 0;
+  display:inline-flex; align-items:center; gap:4px;
+  transition:color 0.2s; position:relative;
+}
+.dropdown-toggle::after {
+  content:''; display:inline-block;
+  width:5px; height:5px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translateY(-2px);
+  margin-left:4px;
+}
+.dropdown-toggle:hover { color:var(--navy); }
+.dropdown-toggle.active { color:var(--navy); }
+.dropdown-toggle.active::before {
+  content:''; position:absolute;
+  left:0; right:14px; bottom:-2px;
+  height:2px; background:var(--gold);
+}
+.dropdown-menu {
+  position:absolute; top:100%; right:0;
+  min-width:240px; margin-top:8px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:2px; padding:6px;
+  box-shadow:0 8px 24px rgba(20,32,55,0.08);
+  opacity:0; visibility:hidden;
+  transform:translateY(-4px);
+  transition:opacity 0.15s, transform 0.15s, visibility 0.15s;
+  z-index:60; list-style:none;
+}
+.has-dropdown:hover .dropdown-menu,
+.has-dropdown:focus-within .dropdown-menu,
+.dropdown-menu:hover {
+  opacity:1; visibility:visible; transform:translateY(0);
+}
+.dropdown-menu a {
+  display:block; padding:8px 12px;
+  font-size:13px; color:var(--ink-soft);
+  border-radius:2px; letter-spacing:0.01em;
+  transition:all 0.12s;
+}
+.dropdown-menu a:hover { background:var(--surface-warm); color:var(--navy); }
+.dropdown-menu a.active { background:var(--surface-tint); color:var(--navy); font-weight:600; }
+.dropdown-menu a::after { content:none; }
+@media (max-width: 880px) { .has-dropdown { display:none; } }
+
+/* === Breadcrumb === */
+.breadcrumb {
+  max-width:1600px; margin:0 auto;
+  padding:14px 32px 0;
+  font-size:12px; color:var(--muted);
+  letter-spacing:0.02em;
+}
+.breadcrumb a {
+  color:var(--ink-soft);
+  border-bottom:1px dotted var(--rule);
+  padding-bottom:1px;
+}
+.breadcrumb a:hover { color:var(--navy); border-bottom-style:solid; }
+.breadcrumb .sep { color:var(--rule); margin:0 8px; user-select:none; }
+.breadcrumb .current { color:var(--ink); font-weight:500; }
+@media (max-width: 880px) { .breadcrumb { padding:10px 20px 0; } }
+
+/* === Related tools block === */
+.related-tools {
+  max-width:1600px; margin:48px auto 0;
+  padding:32px;
+  border-top:1px solid var(--rule);
+}
+.related-tools-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--navy); font-weight:600; margin-bottom:18px;
+}
+.related-tools-eyebrow::before {
+  content:''; display:inline-block;
+  width:18px; height:2px; background:var(--gold);
+}
+.related-tools h2 {
+  font-family:'DM Serif Display', serif;
+  font-size:1.4rem; line-height:1.2;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:18px;
+}
+.related-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:14px;
+}
+.related-card {
+  display:block;
+  padding:18px 22px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  transition:all 0.18s;
+  text-decoration:none;
+}
+.related-card:hover {
+  border-color:var(--navy);
+  box-shadow:0 2px 8px rgba(20,32,55,0.06);
+  transform:translateY(-1px);
+}
+.related-card-eyebrow {
+  font-size:10.5px; font-weight:700;
+  letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:6px;
+}
+.related-card-title {
+  font-family:'DM Serif Display', serif;
+  font-size:16px; line-height:1.25;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:6px;
+}
+.related-card-desc {
+  font-size:13px; color:var(--ink-soft);
+  line-height:1.55;
+}
+.related-card-arrow {
+  display:inline-block; margin-top:10px;
+  font-size:12px; color:var(--navy);
+  font-weight:600; letter-spacing:0.02em;
+}
+.related-card:hover .related-card-arrow { color:var(--ink); }
+@media (max-width: 880px) {
+  .related-tools { padding:24px 20px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ─── UNIFIED SITE HEADER (TrafficGrants.ai) ─── -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
+      TrafficGrants<span class="dot"></span><span class="ai">ai</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="about.html">About</a>
+      <a href="index.html#active-grants">Active Grants</a>
+      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle active" aria-haspopup="true">Tools</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="countermeasure-selectorv2.html" class="active" role="menuitem">Countermeasure Selector</a></li>
+          <li><a href="traffic-calming-program-tool.html" role="menuitem">Traffic Calming</a></li>
+        </ul>
+      </div>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">Grant Intelligence</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="ATP_Application_Pathway.html" role="menuitem">ATP Application Pathway</a></li>
+          <li><a href="atp-intelligence-module.html" role="menuitem">ATP Intelligence Module</a></li>
+          <li><a href="ss4a-intelligence-module.html" role="menuitem">SS4A Intelligence Module</a></li>
+          <li><a href="hsip-intelligence-module.html" role="menuitem">HSIP Intelligence Module</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-eyebrow">Countermeasure Selector to Grant Finder</div>
+  <h1 class="page-hero-title">Match collision patterns to the right countermeasure.</h1>
+  <p class="page-hero-sub">A four-step tool that links SWITRS Primary Collision Factors and collision types to FHWA Proven Safety Countermeasures, Caltrans LRSM-coded treatments, and SS4A-eligible interventions, with CMF data and grant program fit. Built for HSIP and SS4A application planning.</p>
+  <div class="page-hero-stats">
+    <div class="page-hero-stat">
+      <div class="val">28</div>
+      <div class="lbl">FHWA Proven Countermeasures</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">70+</div>
+      <div class="lbl">Caltrans LRSM Treatments</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">20+</div>
+      <div class="lbl">SS4A-Exclusive Treatments</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">15</div>
+      <div class="lbl">SWITRS Primary Collision Factors</div>
+    </div>
+  </div>
+</section>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html">Home</a><span class="sep">/</span><span>Tools</span><span class="sep">/</span><span class="current">Countermeasure Selector</span>
+</nav>
+
+<!-- WORKFLOW STEPS -->
+<div class="workflow-bar">
+  <div class="workflow-inner">
+    <div class="step-item active" id="step1-nav" onclick="goToStep(1)">
+      <div class="step-num" id="sn1">1</div>
+      <div class="step-text">PCFs &amp; Collision Types</div>
+    </div>
+    <div class="step-arrow">›</div>
+    <div class="step-item" id="step2-nav" onclick="requestStep2()">
+      <div class="step-num" id="sn2">2</div>
+      <div class="step-text">Select Location Type</div>
+    </div>
+    <div class="step-arrow">›</div>
+    <div class="step-item" id="step3-nav" onclick="goToStep(3)">
+      <div class="step-num" id="sn3">3</div>
+      <div class="step-text">View Countermeasures &amp; CMFs</div>
+    </div>
+    <div class="step-arrow">›</div>
+    <div class="step-item" id="step4-nav" onclick="goToStep(4)">
+      <div class="step-num" id="sn4">4</div>
+      <div class="step-text">Grant Eligibility Summary</div>
+    </div>
+  </div>
+</div>
+
+<div class="cm-tool-body">
+
+<!-- ═══ STEP 1: PCF + COLLISION TYPE SELECTION ═══ -->
+<div class="panel active" id="panel1">
+  <div class="panel-hdr">
+    <h2>Step 1: Select Collision Patterns from Your TIMS Analysis</h2>
+    <p>Select the <strong style="color:var(--gold);">Primary Collision Factors (PCFs)</strong> and <strong style="color:#4FD1C5;">Collision Types</strong> found in your SWITRS/TIMS query. Both dimensions drive countermeasure matching: together they pinpoint the right treatment for your specific crash pattern.</p>
+  </div>
+
+  <div class="info-strip">
+    <p><strong>How to use:</strong> In TIMS (tims.berkeley.edu), run a 5-year query filtered to your jurisdiction. Pull the <em>Primary Collision Factor</em> breakdown and the <em>Collision Type</em> (manner of collision) breakdown. Select every PCF and collision type that appears prominently: especially those driving KSI crashes. The relationship matrix below shows how they interact.</p>
+  </div>
+
+  <!-- TWO-COLUMN LAYOUT -->
+  <div class="step1-cols">
+
+    <!-- LEFT: PCF -->
+    <div class="step1-col">
+      <div class="col-header pcf-col-hdr">
+        <span class="col-badge pcf-badge">PCF</span>
+        <div>
+          <div class="col-title">Primary Collision Factors</div>
+          <div class="col-sub">CHP-assigned cause: from CVC violation codes</div>
+        </div>
+        <div class="col-count" id="pcf-count-badge">0 selected</div>
+      </div>
+      <div class="pcf-list" id="pcf-list">
+        <!-- JS populated -->
+      </div>
+    </div>
+
+    <!-- RELATIONSHIP MATRIX (center) -->
+    <div class="matrix-col">
+      <div class="matrix-title">Relationship Matrix</div>
+      <div class="matrix-subtitle">Highlighted when both dimensions selected</div>
+      <div class="matrix-wrap" id="relationship-matrix">
+        <!-- JS populated -->
+      </div>
+      <div class="matrix-legend">
+        <span class="ml-dot" style="background:rgba(255,199,44,0.7);"></span><span class="ml-lbl">Strong link</span>
+        <span class="ml-dot" style="background:rgba(79,209,197,0.5);margin-left:10px;"></span><span class="ml-lbl">Moderate link</span>
+        <span class="ml-dot" style="background:var(--rule);margin-left:10px;"></span><span class="ml-lbl">No link</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: COLLISION TYPES -->
+    <div class="step1-col">
+      <div class="col-header ct-col-hdr">
+        <span class="col-badge ct-badge">TYPE</span>
+        <div>
+          <div class="col-title">Collision Types</div>
+          <div class="col-sub">SWITRS manner of collision: how the crash happened physically</div>
+        </div>
+        <div class="col-count" id="ct-count-badge">0 selected</div>
+      </div>
+      <div class="ct-list" id="ct-list">
+        <!-- JS populated -->
+      </div>
+    </div>
+
+  </div><!-- /step1-cols -->
+
+  <!-- SELECTION SUMMARY -->
+  <div class="selection-summary" id="sel-summary" style="display:none;">
+    <div class="sel-sum-hdr"> Your Collision Profile</div>
+    <div class="sel-sum-body" id="sel-sum-body"></div>
+  </div>
+
+  <div id="step1-validation-msg" class="step1-validation-msg hidden" role="alert" aria-live="polite"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+    <button type="button" class="btn-primary btn-primary--inactive" onclick="requestStep2()" id="next1-btn" data-step1-ready="false" title="Select at least one PCF and one collision type, or click to see what is missing.">Continue: Select Location Type →</button>
+  </div>
+</div>
+
+<!-- ═══ STEP 2: LOCATION TYPE ═══ -->
+<div class="panel" id="panel2">
+  <div class="panel-hdr">
+    <h2>Step 2: Select Location Type</h2>
+    <p>Countermeasure eligibility and CMF values vary by facility type. Select the primary location where these PCFs are occurring.</p>
+  </div>
+
+  <div class="loc-grid">
+    <div class="loc-card" onclick="selectLocation('signalized')" id="loc-signalized">
+      <span class="loc-icon"></span>
+      <div class="loc-name">Signalized Intersection</div>
+      <div class="loc-desc">Intersection controlled by traffic signal. Includes multi-leg, T-intersections with signals.</div>
+    </div>
+    <div class="loc-card" onclick="selectLocation('stop')" id="loc-stop">
+      <span class="loc-icon"></span>
+      <div class="loc-name">Stop-Controlled Intersection</div>
+      <div class="loc-desc">Two-way or all-way stop control. No traffic signal present.</div>
+    </div>
+    <div class="loc-card" onclick="selectLocation('midblock')" id="loc-midblock">
+      <span class="loc-icon"></span>
+      <div class="loc-name">Midblock / Roadway Segment</div>
+      <div class="loc-desc">Between intersections on arterials, collectors, or local roads. Includes pedestrian midblock crossings.</div>
+    </div>
+    <div class="loc-card" onclick="selectLocation('curve')" id="loc-curve">
+      <span class="loc-icon">↩️</span>
+      <div class="loc-name">Horizontal Curve</div>
+      <div class="loc-desc">Roadway departure crashes on curved alignments. Includes rural and urban contexts.</div>
+    </div>
+    <div class="loc-card" onclick="selectLocation('ped-crossing')" id="loc-ped-crossing">
+      <span class="loc-icon"></span>
+      <div class="loc-name">Pedestrian / Bicycle Facility</div>
+      <div class="loc-desc">Crosswalks, sidewalks, bike lanes, shared-use paths, trail crossings.</div>
+    </div>
+    <div class="loc-card" onclick="selectLocation('multilane')" id="loc-multilane">
+      <span class="loc-icon"></span>
+      <div class="loc-name">Multilane Arterial / Highway</div>
+      <div class="loc-desc">4+ lane divided or undivided arterials. High-volume corridors with access.</div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:8px;">
+    <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
+    <button class="btn-primary" onclick="goToStep(3)" id="next2-btn" disabled>View Countermeasures →</button>
+  </div>
+</div>
+
+<!-- ═══ STEP 3: COUNTERMEASURES ═══ -->
+<div class="panel" id="panel3">
+  <div class="panel-hdr">
+    <h2>Step 3: Recommended Countermeasures</h2>
+    <p>Treatments matched to your collision profile, ranked by CMF effectiveness. Each card has a <strong>colored left border</strong> showing its program source: filter by program using the chips below. A treatment may belong to multiple programs.</p>
+  </div>
+
+  <!-- Program source legend -->
+  <div class="prog-legend">
+    <span class="prog-legend-label">Program Key:</span>
+    <span class="prog-pip pip-fhwa">🇺🇸 FHWA Proven Safety Countermeasure</span>
+    <span class="prog-pip pip-lrsm"> Caltrans LRSM v1.7</span>
+    <span class="prog-pip pip-ss4a"> SS4A Implementation</span>
+    <span class="prog-pip pip-multi"> Multiple Programs</span>
+    <span style="font-size:10px;color:var(--muted);flex:1;text-align:right;">Left border color on each card indicates program source</span>
+  </div>
+
+  <!-- Filter chips -->
+  <div class="filter-chips" id="filter-chips">
+    <button class="chip active" onclick="filterResults('all',this)">All Treatments</button>
+    <button class="chip fhwa-chip" onclick="filterResults('fhwa',this)">🇺🇸 FHWA Proven Only</button>
+    <button class="chip lrsm-chip" onclick="filterResults('lrsm',this)"> Caltrans LRSM Only</button>
+    <button class="chip ss4a-chip" onclick="filterResults('ss4a',this)"> SS4A Only</button>
+    <button class="chip" onclick="filterResults('low-cost',this)"> Low Cost (&lt;$100K)</button>
+    <button class="chip" onclick="filterResults('high-cmf',this)"> CMF &gt;30% Reduction</button>
+    <button class="chip" onclick="filterResults('systemic',this)"> Systemic / Network</button>
+  </div>
+
+  <div class="results-header">
+    <div>
+      <div class="results-title" id="results-title">Countermeasures</div>
+      <div class="results-count" id="results-count"></div>
+    </div>
+    <div class="result-sort">
+      <span style="font-size:12px;color:var(--muted);align-self:center;margin-right:4px;">Sort:</span>
+      <button class="sort-btn active" onclick="sortResults('cmf',this)">CMF Effectiveness</button>
+      <button class="sort-btn" onclick="sortResults('relevance',this)">Best Match</button>
+      <button class="sort-btn" onclick="sortResults('cost',this)">Cost (Low→High)</button>
+      <button class="sort-btn" onclick="sortResults('speed',this)">Speed</button>
+    </div>
+  </div>
+
+  <div class="cm-grid" id="cm-grid">
+    <!-- Populated by JS -->
+  </div>
+
+  <div class="no-results hidden" id="no-results">
+    <span class="nr-icon"></span>
+    <p>No countermeasures match the current filter. Try a different filter above.</p>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:20px;">
+    <button class="btn-secondary" onclick="goToStep(2)">← Back</button>
+    <button class="btn-primary" onclick="goToStep(4)">View Grant Eligibility Summary →</button>
+  </div>
+</div>
+
+<!-- ═══ STEP 4: GRANT ELIGIBILITY SUMMARY ═══ -->
+<div class="panel" id="panel4">
+  <div class="panel-hdr">
+    <h2>Step 4: Grant Eligibility &amp; Application Strategy</h2>
+    <p>Based on your collision pattern and selected countermeasures, here is how these treatments align with available grant programs.</p>
+  </div>
+
+  <div class="info-strip">
+    <p><strong>Grant Application Tip:</strong> HSIP requires a 90/10 federal/local split. Projects must be identified via crash experience, crash potential, or crash rate analysis (TIMS). Your LRSP or SS4A Action Plan serves as the qualifying safety plan. List all countermeasures with their <strong>Caltrans LRSM code</strong> (e.g., SI01, R15) and CMF in the application: this is directly used by HSIP Analyzer for B/C calculation.</p>
+  </div>
+
+  <div class="summary-card" id="pcf-summary-card">
+    <h3> Your Collision Profile</h3>
+    <div id="pcf-summary-content"></div>
+  </div>
+
+  <div class="summary-card">
+    <h3> Grant Program Eligibility</h3>
+    <div class="grant-row">
+      <span class="grant-icon"></span>
+      <div>
+        <div class="grant-name">HSIP: Highway Safety Improvement Program (Cycle 13 Closed Nov 2 · Awards Spring 2027)</div>
+        <div class="grant-note">90% federal / 10% local (100% systemic/ped) · 441 Cy13 apps ($670M) under review · Requires LRSP/CSAP · LRSM-coded countermeasures</div>
+      </div>
+      <div class="grant-elig">
+        <span class="badge badge-caltrans">✓ Primary Program</span>
+      </div>
+    </div>
+    <div class="grant-row">
+      <span class="grant-icon"></span>
+      <div>
+        <div class="grant-name">SS4A: Safe Streets &amp; Roads for All (FY26 $1.013B Awarded Oct 30, 2026 · Reauth Pending)</div>
+        <div class="grant-note">Planning &amp; implementation grants · 20% match · Requires adopted Action Plan · Safe System &amp; post-crash care alignment</div>
+      </div>
+      <div class="grant-elig">
+        <span class="badge badge-fhwa">✓ Implementation Eligible</span>
+      </div>
+    </div>
+    <div class="grant-row">
+      <span class="grant-icon"></span>
+      <div>
+        <div class="grant-name">ATP Cycle 8: Active Transportation Program (SW/SUR Adopted Dec 3, 2026 · MPO Jun 2027)</div>
+        <div class="grant-note">Pedestrian/bicycle countermeasures · $619.3M total (94 SW / 93 SUR cutoffs; $247.7M MPO pending) · DAC benefit required</div>
+      </div>
+      <div class="grant-elig" id="atp-elig">
+        <span class="badge badge-cost-med"> If Ped/Bike PCFs Selected</span>
+      </div>
+    </div>
+    <div class="grant-row">
+      <span class="grant-icon"></span>
+      <div>
+        <div class="grant-name">OBAG 4 / MTC: One Bay Area Grant (MTC Adoption Jan 2027 · $45M TOC Open to Jul 1, 2027)</div>
+        <div class="grant-note">$820M total · County CMA nominations submitted Oct 2026 · 11.47% match · Complete streets, safety, and TOC investments</div>
+      </div>
+      <div class="grant-elig">
+        <span class="badge badge-caltrans">✓ Capital Eligible</span>
+      </div>
+    </div>
+    <div class="grant-row">
+      <span class="grant-icon"></span>
+      <div>
+        <div class="grant-name">OTS Grants: Office of Traffic Safety (FFY2028 Open Now — Due Jan 31, 2027)</div>
+        <div class="grant-note">DUI, speed, ped/bike (§405h), EMS response · ~$120M/yr · 100% federal (no match) · Apply via GEMS</div>
+      </div>
+      <div class="grant-elig" id="ots-elig">
+        <span class="badge badge-cost-low">✓ If DUI/Speed PCFs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-card" id="cm-summary-card">
+    <h3> Countermeasure Coding for HSIP Application</h3>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:16px;">Enter these codes and CMF values directly into the Caltrans HSIP Analyzer tool. Benefit is calculated as: <strong style="color:var(--gold);">B = CRF × Crashes/yr × Crash Cost × Service Life</strong></p>
+    <div id="hsip-code-table"></div>
+  </div>
+
+  <div class="summary-card">
+    <h3> Key Resources</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <a href="https://tims.berkeley.edu" target="_blank" style="text-decoration:none;">
+        <div style="background:var(--surface-warm);border:1px solid var(--rule);border-radius:8px;padding:14px;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,199,44,0.4)'" onmouseout="this.style.borderColor='var(--rule)'">
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;"> TIMS: Transportation Injury Mapping System</div>
+          <div style="font-size:11px;color:var(--ink-soft);">UC Berkeley · SWITRS query tool · Spot, corridor, and systemic analysis · Free for CA agencies</div>
+        </div>
+      </a>
+      <a href="https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf" target="_blank" style="text-decoration:none;">
+        <div style="background:var(--surface-warm);border:1px solid var(--rule);border-radius:8px;padding:14px;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,199,44,0.4)'" onmouseout="this.style.borderColor='var(--rule)'">
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;"> Caltrans Local Roadway Safety Manual (2024)</div>
+          <div style="font-size:11px;color:var(--ink-soft);">Complete countermeasure codes, CMFs, and HSIP Analyzer instructions</div>
+        </div>
+      </a>
+      <a href="https://highways.dot.gov/safety/proven-safety-countermeasures" target="_blank" style="text-decoration:none;">
+        <div style="background:var(--surface-warm);border:1px solid var(--rule);border-radius:8px;padding:14px;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,199,44,0.4)'" onmouseout="this.style.borderColor='var(--rule)'">
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;">🇺🇸 FHWA Proven Safety Countermeasures (All 28)</div>
+          <div style="font-size:11px;color:var(--ink-soft);">Official FHWA PSC initiative · Fact sheets, CMF data, implementation guides</div>
+        </div>
+      </a>
+      <a href="https://www.cmfclearinghouse.org" target="_blank" style="text-decoration:none;">
+        <div style="background:var(--surface-warm);border:1px solid var(--rule);border-radius:8px;padding:14px;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(255,199,44,0.4)'" onmouseout="this.style.borderColor='var(--rule)'">
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;"> CMF Clearinghouse: FHWA</div>
+          <div style="font-size:11px;color:var(--ink-soft);">3,000+ CMFs searchable by facility type, crash type, and treatment · Star-rated quality</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:8px;">
+    <button class="btn-secondary" onclick="goToStep(3)">← Back to Countermeasures</button>
+    <button class="btn-primary" onclick="resetTool()"> Start New Analysis</button>
+  </div>
+</div>
+
+</div><!-- /cm-tool-body -->
+
+<!-- SELECTION SUMMARY BAR -->
+<div class="selection-bar hidden" id="selection-bar">
+  <span class="sel-label">Your selection:</span>
+  <div class="sel-tags" id="sel-tags-display"></div>
+  <div class="sel-action">
+    <button class="btn-secondary" onclick="clearSelection()">Clear</button>
+  </div>
+</div>
+
+<!-- SITE FOOTER -->
+<section class="related-tools" aria-label="Related tools">
+  <div class="related-tools-eyebrow">Related</div>
+  <h2>Continue with one of these</h2>
+  <div class="related-grid">
+    <a class="related-card" href="hsip-intelligence-module.html">
+      <div class="related-card-eyebrow">Award intelligence</div>
+      <div class="related-card-title">HSIP Intelligence Module</div>
+      <div class="related-card-desc">Five HSIP cycles analyzed: countermeasure trends, agency leaderboards, and Cycle 13 application strategy.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+    <a class="related-card" href="ss4a-intelligence-module.html">
+      <div class="related-card-eyebrow">Award intelligence</div>
+      <div class="related-card-title">SS4A Intelligence Module</div>
+      <div class="related-card-desc">Four years of federal SS4A awards: national geography, California intelligence, and FY26 NOFO key facts.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+    <a class="related-card" href="traffic-calming-program-tool.html">
+      <div class="related-card-eyebrow">Tool</div>
+      <div class="related-card-title">Traffic Calming</div>
+      <div class="related-card-desc">Request workflow, scoring, measure library, emergency-vehicle compatibility, and grant alignment for neighborhood traffic management.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+  </div>
+</section>
+
+<!-- SITE FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-logo">TrafficGrants<span class="ai"> · ai</span></div>
+    <div class="site-footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#active-grants">Active Grants</a>
+      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
+</div>
+    <div>© <span id="year"></span> TrafficGrants.ai · Independent grant intelligence for California transportation agencies</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<script>
+
+// ══════════════════════════════════════════════════
+// DATA: PRIMARY COLLISION FACTORS (SWITRS)
+// ══════════════════════════════════════════════════
+const PCF_DATA = [
+  { id:'unsafe-speed', code:'VC 22350', icon:'', name:'Unsafe Speed', desc:'Driving faster than safe for conditions; exceeding posted limit or speed for weather/traffic' },
+  { id:'row-veh', code:'VC 21800-22', icon:'↔️', name:'Automobile Right-of-Way', desc:'Failure to yield at intersections: most common PCF at stop-controlled locations' },
+  { id:'improper-turn', code:'VC 22100-07', icon:'↩️', name:'Improper Turning', desc:'Improper U-turns, wide turns, turning from wrong lane, failure to signal' },
+  { id:'traffic-signal', code:'VC 21450-61', icon:'', name:'Traffic Signals & Signs', desc:'Running red lights, failure to obey traffic controls, signal violations' },
+  { id:'dui', code:'VC 23152', icon:'', name:'DUI: Alcohol or Drugs', desc:'Driving under the influence of alcohol, cannabis, or other impairing substances' },
+  { id:'ped-violation', code:'VC 21950-71', icon:'', name:'Pedestrian Violation', desc:'Pedestrian failure to yield, jaywalking, crossing outside crosswalk' },
+  { id:'following-close', code:'VC 21703', icon:'', name:'Following Too Closely', desc:'Tailgating; insufficient stopping distance; common cause of rear-end collisions on arterials' },
+  { id:'unsafe-lane', code:'VC 21658-60', icon:'〰️', name:'Unsafe Lane Change', desc:'Improper lane changes, weaving, failure to check mirrors, merging violations' },
+  { id:'wrong-side', code:'VC 21650', icon:'', name:'Wrong Side of Road', desc:'Head-on collisions from crossing centerline, unsafe passing, roadway departure' },
+  { id:'pedestrian-row', code:'VC 21950', icon:'', name:'Pedestrian Right-of-Way', desc:'Driver failure to yield to pedestrian in crosswalk: leading cause of ped KSI' },
+  { id:'bicycle-veh', code:'VC 21200', icon:'', name:'Bicycle / Vehicle Conflict', desc:'Bike-vehicle collisions including dooring, intersection conflicts, bike lane encroachment' },
+  { id:'distracted', code:'VC 23123', icon:'', name:'Distracted Driving', desc:'Phone use, inattention, failure to observe: contributing to multiple crash types' },
+  { id:'running-stop', code:'VC 22450', icon:'', name:'Stop Sign Violation', desc:'Failure to stop at required stop sign; rolling stops at controlled intersections' },
+  { id:'road-condition', code:'VC 22350(b)', icon:'', name:'Road Condition / Defect', desc:'Wet pavement, potholes, poor striping, inadequate lighting: infrastructure-related PCF' },
+  { id:'other-improper', code:'VC 21100+', icon:'', name:'Other Improper Driving', desc:'Catch-all: aggressive driving, racing, unsafe backing, miscellaneous violations' }
+];
+
+// ══════════════════════════════════════════════════
+// DATA: COUNTERMEASURES (FHWA + CALTRANS LRSM 2024)
+// ══════════════════════════════════════════════════
+const CM_DATA = [
+  // ── INTERSECTION / SIGNALIZED ──
+  {
+    id:'lpi', name:'Leading Pedestrian Interval (LPI)',
+    lrsmCode:'SI01', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Gives pedestrians 3–7 second head start before vehicles receive green, establishing pedestrian presence before turning vehicles.',
+    pcfs:['pedestrian-row','traffic-signal','ped-violation'],
+    locations:['signalized','ped-crossing'],
+    cmfRange:'13–46%', cmfNum:0.78, crashTypes:'Pedestrian KSI, turning conflicts',
+    cost:'low', costRange:'$5K–$25K per intersection', implementSpeed:'Fast (3–6 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP','SS4A','ATP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'LRSM §4',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'roundabout', name:'Roundabout Conversion',
+    lrsmCode:'NS05r / NS05mr', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Converts intersection to modern roundabout or mini-roundabout. Eliminates severe angle conflicts: reduces fatal/injury crashes by 70–90% at stop-controlled locations.',
+    pcfs:['row-veh','running-stop','traffic-signal','unsafe-speed'],
+    locations:['stop','signalized'],
+    cmfRange:'70–90% (fatal/injury)', cmfNum:0.25, crashTypes:'Angle, head-on, sideswipe',
+    cost:'high', costRange:'$500K–$3M+', implementSpeed:'Slow (12–36 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','SS4A'],
+    isSystemic:false,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'FHWA Guide',url:'https://www.fhwa.dot.gov/publications/research/safety/10006/'}]
+  },
+  {
+    id:'lt-phasing', name:'Left-Turn Phasing / Protected-Only LT',
+    lrsmCode:'SI02', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Converts permissive or permitted/protected left turn to protected-only phasing, eliminating oncoming-traffic conflicts at signalized intersections.',
+    pcfs:['improper-turn','row-veh','traffic-signal'],
+    locations:['signalized'],
+    cmfRange:'25–55%', cmfNum:0.60, crashTypes:'Left-turn angle, head-on',
+    cost:'low', costRange:'$5K–$30K (retiming)', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP','SS4A'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'rlt-overlap', name:'Right-Turn Overlap Phasing',
+    lrsmCode:'SI03', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Provides dedicated right-turn phase overlapping pedestrian crossing, reducing pedestrian-vehicle conflicts on right turns.',
+    pcfs:['pedestrian-row','improper-turn','ped-violation'],
+    locations:['signalized'],
+    cmfRange:'15–30%', cmfNum:0.80, crashTypes:'Right-turn/pedestrian',
+    cost:'low', costRange:'$3K–$15K', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'yellow-interval', name:'Yellow Change Interval Optimization',
+    lrsmCode:'SI05', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Recalculate yellow and all-red intervals per ITE standards for actual approach speeds. Properly-timed intervals reduce red-light running by addressing inadequate clearance time.',
+    pcfs:['traffic-signal','following-close','unsafe-speed'],
+    locations:['signalized'],
+    cmfRange:'12–35%', cmfNum:0.77, crashTypes:'Angle, rear-end at signals',
+    cost:'low', costRange:'$1K–$5K (engineering only)', implementSpeed:'Fast (<1 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'backplates', name:'Backplates with Retroreflective Borders',
+    lrsmCode:'SI06', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Adding backplates with retroreflective yellow borders to signal heads increases conspicuity for drivers approaching intersections, especially at night or in sun glare.',
+    pcfs:['traffic-signal','running-stop','dui'],
+    locations:['signalized'],
+    cmfRange:'15–25%', cmfNum:0.81, crashTypes:'Angle, right-angle',
+    cost:'low', costRange:'$2K–$10K per intersection', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'reduced-lt-conflict', name:'Reduced Left-Turn Conflict Intersection (RCUT/MUT)',
+    lrsmCode:'NS08', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Restricts left turns and through movements from minor approaches, replacing them with downstream U-turns. Dramatically reduces severe angle conflicts at rural and suburban intersections.',
+    pcfs:['row-veh','improper-turn','wrong-side'],
+    locations:['stop','multilane'],
+    cmfRange:'40–70%', cmfNum:0.45, crashTypes:'Angle, head-on, left-turn',
+    cost:'med', costRange:'$150K–$500K', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','SS4A'],
+    isSystemic:false,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'stop-systemic', name:'Systemic Low-Cost Countermeasures at Stop-Controlled Intersections',
+    lrsmCode:'NS01–NS04', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Package of low-cost improvements: oversized stop signs, double-post signs, retroreflective post sleeves, stop bar markings, sight distance clearing. Most effective as systemic network application.',
+    pcfs:['running-stop','row-veh','road-condition'],
+    locations:['stop'],
+    cmfRange:'20–40% (combined package)', cmfNum:0.72, crashTypes:'Angle, right-angle',
+    cost:'low', costRange:'$2K–$20K per intersection', implementSpeed:'Fast (1–6 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'ded-turn-lanes', name:'Dedicated Left/Right-Turn Lanes at Intersections',
+    lrsmCode:'SI09 / SI14', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Adding dedicated turn lanes removes turning vehicles from through lanes, reducing rear-end conflicts and enabling more efficient signal timing.',
+    pcfs:['following-close','improper-turn','row-veh','unsafe-lane'],
+    locations:['signalized','stop'],
+    cmfRange:'15–40%', cmfNum:0.73, crashTypes:'Rear-end, angle, sideswipe',
+    cost:'high', costRange:'$300K–$1.5M', implementSpeed:'Slow (12–30 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','SS4A','OBAG'],
+    isSystemic:false,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'pedestrian-scramble', name:'Pedestrian Scramble / Barnes Dance',
+    lrsmCode:'SI11', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'All-way pedestrian phase halts all vehicular traffic simultaneously, allowing pedestrians to cross in all directions including diagonally. Eliminates all vehicle-turning/pedestrian conflicts.',
+    pcfs:['pedestrian-row','ped-violation','improper-turn'],
+    locations:['signalized'],
+    cmfRange:'35–60%', cmfNum:0.55, crashTypes:'Pedestrian at intersections',
+    cost:'low', costRange:'$5K–$30K (signal retiming + markings)', implementSpeed:'Fast (2–6 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','SS4A','ATP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+
+  // ── PEDESTRIAN / BICYCLE ──
+  {
+    id:'phb', name:'Pedestrian Hybrid Beacon (HAWK)',
+    lrsmCode:'R06', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'FHWA-approved traffic control device for midblock crossings and uncontrolled locations on high-speed roadways. Stops traffic on driver demand. Reduces pedestrian crashes by 29–61%.',
+    pcfs:['pedestrian-row','ped-violation','road-condition'],
+    locations:['midblock','multilane','ped-crossing'],
+    cmfRange:'29–61%', cmfNum:0.55, crashTypes:'Pedestrian KSI at uncontrolled crossings',
+    cost:'med', costRange:'$80K–$250K', implementSpeed:'Medium (6–12 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP','SS4A','ATP'],
+    isSystemic:false,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'MUTCD',url:'https://mutcd.fhwa.dot.gov/'}]
+  },
+  {
+    id:'rrfb', name:'Rectangular Rapid-Flash Beacon (RRFB)',
+    lrsmCode:'R07', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Pedestrian-activated LED beacon with distinctive irregular flash pattern at crosswalks. High conspicuity increases driver yielding rates significantly (85%+ compliance vs 18% baseline).',
+    pcfs:['pedestrian-row','ped-violation'],
+    locations:['midblock','stop','ped-crossing'],
+    cmfRange:'52–63%', cmfNum:0.44, crashTypes:'Pedestrian at uncontrolled crosswalks',
+    cost:'med', costRange:'$30K–$100K', implementSpeed:'Fast (3–8 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP','SS4A','ATP'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'crosswalk-vis', name:'Crosswalk Visibility Enhancements',
+    lrsmCode:'R01–R03', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Package: high-visibility ladder/continental markings, pedestrian warning signs (W11-2), advance yield markings, in-road warning lights. Reduces pedestrian injury crashes up to 40%.',
+    pcfs:['pedestrian-row','ped-violation','road-condition'],
+    locations:['midblock','stop','ped-crossing'],
+    cmfRange:'30–40%', cmfNum:0.68, crashTypes:'Pedestrian at crosswalks',
+    cost:'low', costRange:'$5K–$30K per crossing', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP','ATP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'medians-islands', name:'Medians & Pedestrian Refuge Islands',
+    lrsmCode:'R09 / R10', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Raised median or refuge island in crossing area allows pedestrians to cross one direction of traffic at a time, reducing exposure. Reduces pedestrian crashes by up to 56% in urban areas.',
+    pcfs:['pedestrian-row','ped-violation','unsafe-speed'],
+    locations:['midblock','multilane','ped-crossing'],
+    cmfRange:'40–56%', cmfNum:0.54, crashTypes:'Pedestrian midblock and multilane',
+    cost:'med', costRange:'$100K–$600K', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','SS4A','ATP'],
+    isSystemic:false,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'separated-bike', name:'Install Separated Bike Lanes (Class IV)',
+    lrsmCode:'R14', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Protected bicycle lane separated from vehicle travel lanes by physical barrier (flexible delineators, raised pavement, parking lane). Reduces crashes up to 53% vs painted bike lanes.',
+    pcfs:['bicycle-veh','unsafe-lane','unsafe-speed'],
+    locations:['midblock','multilane','ped-crossing'],
+    cmfRange:'40–75%', cmfNum:0.45, crashTypes:'Bicycle crashes, dooring, sideswipe',
+    cost:'med', costRange:'$50K–$500K/mile', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','ATP','SS4A'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'},{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'walkways', name:'Sidewalks & Walkways',
+    lrsmCode:'R13', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Adding paved sidewalks or shoulders creates separation between pedestrians and vehicles. Adding paved shoulders can reduce pedestrian crashes by 71% on roads without sidewalks.',
+    pcfs:['pedestrian-row','road-condition','ped-violation'],
+    locations:['midblock','multilane','ped-crossing'],
+    cmfRange:'32–71%', cmfNum:0.49, crashTypes:'Pedestrian along roadway',
+    cost:'med', costRange:'$80K–$600K/mile', implementSpeed:'Medium (8–24 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','ATP','SS4A'],
+    isSystemic:false,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+
+  // ── SPEED MANAGEMENT ──
+  {
+    id:'speed-cameras', name:'Speed Safety Cameras',
+    lrsmCode:'R32', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Automated speed enforcement cameras (photo radar). Reduce fatalities and injuries by 47% in work zones and school zones. Added to FHWA PSC list and LRSM Cycle 12. Requires state enabling legislation (CA AB 645 2023: pilot program).',
+    pcfs:['unsafe-speed','dui','distracted'],
+    locations:['midblock','multilane','curve'],
+    cmfRange:'40–60%', cmfNum:0.52, crashTypes:'Speed-related KSI',
+    cost:'med', costRange:'$50K–$200K per camera', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Reduce Vehicle Speeds',
+    grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'speed-limits', name:'Appropriate Speed Limits for All Road Users',
+    lrsmCode:'S01', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Setting speed limits based on Safe System principles (context, surrounding land use, users present) rather than 85th percentile only. CA AB 43 (2021) now allows lower speed limits near schools, seniors facilities, and high-injury corridors.',
+    pcfs:['unsafe-speed','distracted','dui'],
+    locations:['midblock','multilane','curve'],
+    cmfRange:'10–30%', cmfNum:0.82, crashTypes:'Speed-related all types',
+    cost:'low', costRange:'$5K–$30K (engineering study + signs)', implementSpeed:'Fast (3–9 mo)',
+    safeSystem:'Reduce Vehicle Speeds',
+    grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'road-diet', name:'Road Diet / Lane Reduction',
+    lrsmCode:'R11', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Converting a 4-lane undivided road to 3-lane (2 through + 1 center turn) reduces vehicle conflicts, calms speeds, and creates space for bike lanes and wider sidewalks. Reduces total crashes 19–47%.',
+    pcfs:['unsafe-speed','unsafe-lane','pedestrian-row','bicycle-veh'],
+    locations:['midblock','multilane'],
+    cmfRange:'19–47%', cmfNum:0.68, crashTypes:'Total crashes, pedestrian, angle',
+    cost:'low', costRange:'$30K–$200K (restriping)', implementSpeed:'Fast (2–8 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','SS4A','ATP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'},{label:'FHWA Road Diet',url:'https://safety.fhwa.dot.gov/road_diets/'}]
+  },
+
+  // ── ROADWAY DEPARTURE / CURVES ──
+  {
+    id:'curve-delineation', name:'Enhanced Delineation for Horizontal Curves',
+    lrsmCode:'R19 / R20', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Chevron warning signs, delineators, and advisory speed signs on horizontal curves. Adding oversized or sequential chevrons can reduce nighttime crashes by 25%. Most cost-effective treatment for curve departure.',
+    pcfs:['unsafe-speed','road-condition','wrong-side','dui'],
+    locations:['curve','midblock'],
+    cmfRange:'18–36%', cmfNum:0.75, crashTypes:'Roadway departure, head-on on curves',
+    cost:'low', costRange:'$2K–$25K per curve', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Reduce Vehicle Speeds',
+    grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'rumble-strips', name:'Longitudinal Rumble Strips & Stripes',
+    lrsmCode:'R16 / R17', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Edge-line and centerline rumble strips on two-lane roads alert drifting drivers. Reduces single-vehicle roadway departure crashes by 35–50%. Centerline strips also reduce head-on crashes.',
+    pcfs:['wrong-side','dui','distracted','road-condition'],
+    locations:['midblock','curve'],
+    cmfRange:'35–50%', cmfNum:0.58, crashTypes:'Roadway departure, head-on',
+    cost:'low', costRange:'$5K–$40K/mile', implementSpeed:'Fast (1–6 mo)',
+    safeSystem:'Reduce Vehicle Speeds',
+    grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'wider-edge-lines', name:'Wider Edge Lines',
+    lrsmCode:'R18', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Increasing edge line width from 4" to 6–8" enhances visibility of travel lane boundaries, reduces roadway departure crashes by 10–18% on rural two-lane roads at minimal cost.',
+    pcfs:['road-condition','wrong-side','dui','unsafe-speed'],
+    locations:['midblock','curve'],
+    cmfRange:'10–18%', cmfNum:0.87, crashTypes:'Roadway departure',
+    cost:'low', costRange:'$1K–$8K/mile', implementSpeed:'Fast (<1 mo)',
+    safeSystem:'Reduce Vehicle Speeds',
+    grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'median-barrier', name:'Median Barriers',
+    lrsmCode:'R24', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Physical barriers in median (cable, concrete, guardrail) prevent crossover head-on crashes on divided highways. Most effective on high-speed, high-volume divided roads.',
+    pcfs:['wrong-side','unsafe-speed','dui'],
+    locations:['multilane','midblock'],
+    cmfRange:'55–90% (crossover crashes)', cmfNum:0.30, crashTypes:'Head-on, crossover fatal crashes',
+    cost:'high', costRange:'$300K–$2M/mile', implementSpeed:'Slow (12–30 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+
+  // ── REAR-END / FOLLOWING ──
+  {
+    id:'signal-coord', name:'Signal Coordination / Retiming',
+    lrsmCode:'S05', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Coordinating signal timing along a corridor reduces stops and start-stop cycles, lowering rear-end crash probability. Reduces total crashes 7–18% on coordinated arterials.',
+    pcfs:['following-close','traffic-signal','unsafe-speed'],
+    locations:['signalized','midblock'],
+    cmfRange:'7–20%', cmfNum:0.88, crashTypes:'Rear-end on arterials',
+    cost:'low', costRange:'$5K–$50K (engineering)', implementSpeed:'Fast (1–6 mo)',
+    safeSystem:'Manage Conflicts in Time',
+    grant:['HSIP','OBAG'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'dynamic-msg', name:'Dynamic Message Signs / Queue Warning',
+    lrsmCode:'S08', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Variable message signs warn drivers of upstream queuing or speed drops, reducing rear-end crashes in high-frequency stop-and-go corridors.',
+    pcfs:['following-close','unsafe-speed','distracted'],
+    locations:['multilane','midblock'],
+    cmfRange:'15–30%', cmfNum:0.79, crashTypes:'Rear-end on high-volume corridors',
+    cost:'med', costRange:'$80K–$300K', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Reduce Vehicle Speeds',
+    grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+
+  // ── INTERSECTION ACCESS MANAGEMENT ──
+  {
+    id:'access-mgmt', name:'Corridor Access Management',
+    lrsmCode:'NS07', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Consolidating driveways, adding raised medians, and restricting turning movements along a corridor to reduce conflict points. Reduces crashes 10–45% depending on treatments applied.',
+    pcfs:['row-veh','improper-turn','unsafe-lane','unsafe-speed'],
+    locations:['multilane','signalized'],
+    cmfRange:'10–45%', cmfNum:0.72, crashTypes:'Angle, driveway-related crashes',
+    cost:'med', costRange:'$50K–$500K', implementSpeed:'Slow (12–30 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','SS4A','OBAG'],
+    isSystemic:false,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'}]
+  },
+  {
+    id:'lighting', name:'Intersection / Roadway Lighting',
+    lrsmCode:'R28', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Adding or improving illumination at high-crash locations. Particularly effective for nighttime pedestrian crashes and DUI-involved collisions. Reduces nighttime crashes 20–50%.',
+    pcfs:['pedestrian-row','dui','road-condition','bicycle-veh'],
+    locations:['signalized','stop','midblock','ped-crossing'],
+    cmfRange:'20–50% (nighttime)', cmfNum:0.68, crashTypes:'Nighttime pedestrian, bicycle, DUI-related',
+    cost:'low', costRange:'$15K–$100K per location', implementSpeed:'Fast (3–9 mo)',
+    safeSystem:'Remove Severe Conflicts',
+    grant:['HSIP','ATP','SS4A'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  }
+,
+
+
+  // ─────────────────────────────────────────────────────────────────
+  // CALTRANS LRSM v1.7: SIGNALIZED INTERSECTION (SI codes)
+  // Source: Caltrans LRSM April 2024, Appendix B.1
+  // ─────────────────────────────────────────────────────────────────
+  {
+    id:'mast-arm', name:'Convert Signal to Mast Arm',
+    lrsmCode:'SI07', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Converts pedestal-mounted signals to mast arm mounting. Improves signal visibility and reduces sun-glare miss rate. Reduces right-angle crashes 15–20% at target intersections.',
+    pcfs:['traffic-signal','row-veh','running-stop'],
+    locations:['signalized'],
+    cmfRange:'15–20%', cmfNum:0.83, crashTypes:'Right-angle crashes at signals',
+    cost:'med', costRange:'$50K–$200K per location', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'rpm-striping', name:'Raised Pavement Markers & Striping (Through Intersection)',
+    lrsmCode:'SI08', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'RPMs and enhanced through-intersection striping improve lane tracking, reduce errant movements in nighttime and wet conditions. Applied systemically for highest BCR.',
+    pcfs:['road-condition','unsafe-lane','dui'],
+    locations:['signalized','stop'],
+    cmfRange:'10–20%', cmfNum:0.87, crashTypes:'Sideswipe, nighttime crashes at intersections',
+    cost:'low', costRange:'$5K–$30K per intersection', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'adv-warn-signal', name:'Flashing Beacons as Advance Warning (Signalized)',
+    lrsmCode:'SI09', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Flashing amber beacons on W3-3 advance warning signs approaching signalized intersections. Alerts drivers on high-speed approaches, reducing red-light-running crashes 15–25%.',
+    pcfs:['traffic-signal','unsafe-speed','running-stop'],
+    locations:['signalized'],
+    cmfRange:'15–25%', cmfNum:0.82, crashTypes:'Angle, red-light-running crashes',
+    cost:'low', costRange:'$10K–$50K', implementSpeed:'Fast (2–6 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'hfst', name:'High Friction Surface Treatment (HFST)',
+    lrsmCode:'SI10 / NS14 / R21', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Applied to braking zones on intersection approaches, curves, and crosswalks. Provides high-friction surface in wet conditions. Reduces wet-pavement crashes 30–60%. FHWA PSC Tier 1.',
+    pcfs:['road-condition','unsafe-speed','following-close'],
+    locations:['signalized','stop','curve','midblock'],
+    cmfRange:'30–60%', cmfNum:0.55, crashTypes:'Wet-pavement rear-end and angle crashes',
+    cost:'med', costRange:'$15K–$80K per application', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Reduce Vehicle Speeds', grant:['HSIP','SS4A'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'raised-median-int', name:'Raised Median on Approaches (Signalized)',
+    lrsmCode:'SI11', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Raised median on intersection approaches channels turning movements and eliminates mid-block left-turn conflicts. Reduces head-on and angle crashes 20–40% at complex signalized intersections.',
+    pcfs:['improper-turn','row-veh','unsafe-speed'],
+    locations:['signalized','multilane'],
+    cmfRange:'20–40%', cmfNum:0.73, crashTypes:'Head-on, angle, left-turn conflicts',
+    cost:'high', costRange:'$200K–$800K', implementSpeed:'Slow (12–24 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'ped-fence-int', name:'Pedestrian Median Fencing on Approaches',
+    lrsmCode:'SI12PB', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Fencing along median guides pedestrians to designated crossings and prevents mid-block crossing near high-speed intersections. Channels pedestrian exposure to controlled conflict points.',
+    pcfs:['pedestrian-row','ped-violation'],
+    locations:['signalized','multilane'],
+    cmfRange:'15–30%', cmfNum:0.82, crashTypes:'Pedestrian mid-block near intersections',
+    cost:'low', costRange:'$10K–$60K', implementSpeed:'Fast (2–6 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP','ATP','SS4A'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'directional-median', name:'Directional Median / Restrict Left Turns & U-Turns',
+    lrsmCode:'SI13 / NS17', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Median modifications restricting left turns and U-turns at driveways and minor streets. Eliminates the most dangerous conflict types. Reduces angle and head-on crashes 15–35%.',
+    pcfs:['improper-turn','row-veh','unsafe-lane'],
+    locations:['signalized','stop','multilane'],
+    cmfRange:'15–35%', cmfNum:0.79, crashTypes:'Angle, head-on, left-turn conflicts',
+    cost:'med', costRange:'$50K–$300K', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'rt-lane-sig', name:'Install Right-Turn Lane (Signalized)',
+    lrsmCode:'SI14', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Dedicated right-turn lane removes turning vehicles from through lanes, reducing rear-end risk and improving pedestrian sightlines for crossing vehicles. Added in LRSM Cycle 12.',
+    pcfs:['following-close','improper-turn','row-veh'],
+    locations:['signalized'],
+    cmfRange:'10–25%', cmfNum:0.86, crashTypes:'Rear-end, angle at signalized intersections',
+    cost:'high', costRange:'$200K–$1M', implementSpeed:'Slow (12–30 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'bike-box', name:'Bicycle Box (Advance Stop Bar)',
+    lrsmCode:'SI21PB', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Designated area ahead of stop bar for cyclists to queue. Improves cyclist visibility to drivers, positions cyclists ahead of right-turning vehicles. Reduces right-hook crashes 20–40%.',
+    pcfs:['bicycle-veh','improper-turn','unsafe-lane'],
+    locations:['signalized'],
+    cmfRange:'20–40%', cmfNum:0.74, crashTypes:'Bicycle right-hook crashes',
+    cost:'low', costRange:'$3K–$15K per intersection', implementSpeed:'Fast (<2 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['HSIP','ATP','SS4A'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+
+  // ─────────────────────────────────────────────────────────────────
+  // CALTRANS LRSM v1.7: NON-SIGNALIZED INTERSECTION (NS codes)
+  // ─────────────────────────────────────────────────────────────────
+  {
+    id:'flash-beacon-stop', name:'Flashing Beacons at Stop-Controlled Intersections',
+    lrsmCode:'NS10', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Overhead or sign-mounted flashing red beacons at stop-controlled intersections. Increases stop sign conspicuity in complex environments. Reduces angle crashes 20–35%.',
+    pcfs:['running-stop','row-veh','road-condition'],
+    locations:['stop'],
+    cmfRange:'20–35%', cmfNum:0.75, crashTypes:'Angle, right-angle at stop-controlled',
+    cost:'low', costRange:'$5K–$25K per intersection', implementSpeed:'Fast (2–6 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'adv-warn-stop', name:'Flashing Beacons as Advance Warning (Non-Signalized)',
+    lrsmCode:'NS11', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Flashing amber warning beacons on advance warning signs (W2-1, W3-1) approaching stop-controlled intersections. Most effective on rural high-speed approaches with limited sight distance.',
+    pcfs:['running-stop','unsafe-speed','road-condition'],
+    locations:['stop'],
+    cmfRange:'15–25%', cmfNum:0.83, crashTypes:'Angle at rural stop-controlled intersections',
+    cost:'low', costRange:'$8K–$35K', implementSpeed:'Fast (2–6 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'transverse-rumble', name:'Transverse Rumble Strips on Approaches',
+    lrsmCode:'NS12', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Rumble strips perpendicular to travel on intersection approaches alert drivers to upcoming stop control. Most effective on rural, high-speed approaches with inadequate sight distance.',
+    pcfs:['running-stop','unsafe-speed','road-condition'],
+    locations:['stop'],
+    cmfRange:'15–30%', cmfNum:0.81, crashTypes:'Angle at rural stop-controlled intersections',
+    cost:'low', costRange:'$3K–$15K per approach', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Reduce Vehicle Speeds', grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'sight-distance', name:'Improve Sight Distance to Intersection',
+    lrsmCode:'NS13', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Removing vegetation, relocating obstructions, adjusting parking to restore AASHTO sight triangles. Directly addresses driver inability to see conflicting traffic at stop-controlled intersections.',
+    pcfs:['running-stop','row-veh','road-condition'],
+    locations:['stop'],
+    cmfRange:'15–25%', cmfNum:0.84, crashTypes:'Angle, right-angle crashes at stop signs',
+    cost:'low', costRange:'$2K–$30K', implementSpeed:'Fast (<1 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'splitter-island', name:'Splitter Islands on Minor Road Approaches',
+    lrsmCode:'NS15', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Raised channelizing islands on minor-road approaches. Slows entering traffic, provides pedestrian refuge, and visually reinforces right-of-way. Reduces injury crashes 15–35%.',
+    pcfs:['row-veh','running-stop','unsafe-speed'],
+    locations:['stop'],
+    cmfRange:'15–35%', cmfNum:0.79, crashTypes:'Angle, head-on at stop-controlled intersections',
+    cost:'med', costRange:'$40K–$200K', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP','SS4A'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'ped-crossing-enhanced', name:'Enhanced Ped Crossing at Uncontrolled Locations',
+    lrsmCode:'NS23PB', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Upgraded crosswalks at non-signalized locations: in-road warning lights, overhead LED, high-visibility markings, and APS. For mid-block and non-signalized locations. Reduces ped crashes 30–55%.',
+    pcfs:['pedestrian-row','ped-violation','road-condition'],
+    locations:['stop','midblock','ped-crossing'],
+    cmfRange:'30–55%', cmfNum:0.61, crashTypes:'Pedestrian at uncontrolled crossings',
+    cost:'med', costRange:'$25K–$120K', implementSpeed:'Fast (3–9 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['HSIP','ATP','SS4A'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+
+  // ─────────────────────────────────────────────────────────────────
+  // CALTRANS LRSM v1.7: ROADWAY SEGMENT (R codes)
+  // ─────────────────────────────────────────────────────────────────
+  {
+    id:'seg-lighting', name:'Add Segment Lighting',
+    lrsmCode:'R01NT', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'New street lighting along dark arterial corridors. Most effective for pedestrian and bicycle crashes in dark conditions. Reduces nighttime pedestrian KSI 30–50% on unlit corridors.',
+    pcfs:['pedestrian-row','dui','road-condition','bicycle-veh'],
+    locations:['midblock','multilane'],
+    cmfRange:'30–50% (nighttime)', cmfNum:0.64, crashTypes:'Nighttime pedestrian, DUI-related crashes',
+    cost:'med', costRange:'$50K–$400K/mile', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP','ATP','SS4A'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'clear-recovery', name:'Remove / Relocate Fixed Objects (Clear Recovery Zone)',
+    lrsmCode:'R02', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Relocating utility poles, trees, sign supports outside the clear recovery zone. Most effective on high-speed rural roads. Reduces fixed-object and run-off-road crashes 20–40%.',
+    pcfs:['unsafe-speed','dui','wrong-side','road-condition'],
+    locations:['midblock','curve'],
+    cmfRange:'20–40%', cmfNum:0.72, crashTypes:'Fixed-object and run-off-road crashes',
+    cost:'high', costRange:'$50K–$500K per location', implementSpeed:'Slow (12–30 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'guardrail', name:'Install Guardrail',
+    lrsmCode:'R04', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Longitudinal barrier on roadside or median to contain errant vehicles. Prevents fatal run-off-road crashes near embankments and hazards. Reduces fatal run-off-road crashes 40–60%.',
+    pcfs:['unsafe-speed','dui','wrong-side','road-condition'],
+    locations:['curve','midblock'],
+    cmfRange:'40–60% (fatal run-off-road)', cmfNum:0.52, crashTypes:'Fatal run-off-road, fixed object',
+    cost:'med', costRange:'$40K–$200K per 1,000 ft', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'impact-attenuators', name:'Install Impact Attenuators',
+    lrsmCode:'R05', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Crash cushions and attenuators in front of rigid hazards (barrier ends, bridge piers). Reduces severity of impacts at highway termini and work zones significantly.',
+    pcfs:['unsafe-speed','dui','road-condition'],
+    locations:['multilane','midblock'],
+    cmfRange:'30–50% (severity reduction)', cmfNum:0.62, crashTypes:'Fixed-object impact severity',
+    cost:'med', costRange:'$30K–$200K per installation', implementSpeed:'Medium (4–12 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'flatten-slopes', name:'Flatten Side Slopes',
+    lrsmCode:'R06 / R07', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Grading roadside slopes to 4:1 or flatter so errant vehicles can recover. Removes guardrail where slopes can be flattened. Reduces rollover and run-off-road crashes significantly.',
+    pcfs:['unsafe-speed','dui','wrong-side'],
+    locations:['curve','midblock'],
+    cmfRange:'20–35%', cmfNum:0.76, crashTypes:'Rollover, run-off-road severe crashes',
+    cost:'high', costRange:'$100K–$1M/mile', implementSpeed:'Slow (12–30 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'raised-median-seg', name:'Install Raised Median (Segment)',
+    lrsmCode:'R08', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Continuous raised median on arterial corridor separates opposing traffic and eliminates mid-block left-turn and head-on conflicts. Paired with controlled access points and TWLTL intersections.',
+    pcfs:['wrong-side','improper-turn','unsafe-speed'],
+    locations:['multilane','midblock'],
+    cmfRange:'25–50%', cmfNum:0.65, crashTypes:'Head-on, angle, mid-block left-turn',
+    cost:'high', costRange:'$300K–$2M/mile', implementSpeed:'Slow (12–36 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP','SS4A','OBAG'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'ped-fence-seg', name:'Pedestrian Median Fencing (Segment)',
+    lrsmCode:'R10PB', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Fencing along raised medians on multi-lane arterials prevents mid-block crossings and channels pedestrians to controlled intersections. Systemic application on HIN corridors.',
+    pcfs:['pedestrian-row','ped-violation','unsafe-speed'],
+    locations:['multilane','midblock'],
+    cmfRange:'15–30%', cmfNum:0.83, crashTypes:'Mid-block pedestrian crashes on arterials',
+    cost:'low', costRange:'$15K–$80K per block', implementSpeed:'Fast (2–6 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP','ATP'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'accel-decel-lanes', name:'Install Acceleration / Deceleration Lanes',
+    lrsmCode:'R11', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Auxiliary lanes allowing vehicles to merge and diverge at appropriate speeds. Reduces speed-differential conflicts at driveways and intersections on high-speed arterials.',
+    pcfs:['unsafe-speed','following-close','unsafe-lane'],
+    locations:['multilane','midblock'],
+    cmfRange:'15–30%', cmfNum:0.81, crashTypes:'Rear-end, angle at driveways and interchanges',
+    cost:'high', costRange:'$300K–$1.5M', implementSpeed:'Slow (12–30 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'twltl', name:'Add Two-Way Left-Turn Lane (TWLTL)',
+    lrsmCode:'R13', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Center TWLTL removes left-turning vehicles from through lanes. Reduces rear-end and angle crashes 20–40%. Often combined with road diet restriping on 4-lane undivided roads.',
+    pcfs:['improper-turn','following-close','row-veh'],
+    locations:['multilane','midblock'],
+    cmfRange:'20–40%', cmfNum:0.74, crashTypes:'Angle, rear-end related to left turns',
+    cost:'low', costRange:'$20K–$150K (restriping)', implementSpeed:'Fast (2–8 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP','SS4A'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'shoulder-widen', name:'Widen Shoulder',
+    lrsmCode:'R15', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Widening roadway shoulder provides errant vehicle recovery area and bicycle accommodation. Reduces run-off-road crashes 15–30% on rural two-lane roads. Needed for AASHTO minimum clear zone.',
+    pcfs:['unsafe-speed','wrong-side','road-condition'],
+    locations:['midblock','curve'],
+    cmfRange:'15–30%', cmfNum:0.81, crashTypes:'Run-off-road, roadway departure',
+    cost:'high', costRange:'$300K–$2M/mile', implementSpeed:'Slow (12–30 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'curve-shoulder-widen', name:'Curve Shoulder Widening (Outside)',
+    lrsmCode:'R16', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Widening outside shoulder specifically on horizontal curves provides additional recovery width for errant vehicles. Lower-cost alternative to full curve realignment for high-departure-rate curves.',
+    pcfs:['unsafe-speed','wrong-side','dui','road-condition'],
+    locations:['curve'],
+    cmfRange:'15–25%', cmfNum:0.83, crashTypes:'Roadway departure on curves',
+    cost:'med', costRange:'$50K–$400K per curve', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Reduce Vehicle Speeds', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'flatten-curve', name:'Improve Horizontal Alignment (Flatten Curves)',
+    lrsmCode:'R17', fhwaPsc:false, caltransLrsm:true, ss4aEligible:false,
+    desc:'Geometric realignment to reduce curve degree, increase radius, and improve superelevation to AASHTO standards. Most effective permanent fix for high-departure-rate curves on rural roads.',
+    pcfs:['unsafe-speed','wrong-side','road-condition'],
+    locations:['curve'],
+    cmfRange:'30–60%', cmfNum:0.58, crashTypes:'Roadway departure on sharp curves',
+    cost:'high', costRange:'$1M–$10M+', implementSpeed:'Slow (24–60 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'centerline-rumble', name:'Install Centerline Rumble Strips / Stripes',
+    lrsmCode:'R30', fhwaPsc:true, caltransLrsm:true, ss4aEligible:false,
+    desc:'Raised RPMs or milled rumble strips on centerline of two-lane roads. Alerts drifting drivers before crossing into oncoming traffic. Reduces head-on and sideswipe crashes 35–50%.',
+    pcfs:['wrong-side','dui','distracted','road-condition'],
+    locations:['midblock','curve'],
+    cmfRange:'35–50%', cmfNum:0.60, crashTypes:'Head-on, centerline-crossing crashes',
+    cost:'low', costRange:'$3K–$25K/mile', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Reduce Vehicle Speeds', grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'fluoro-signs', name:'Fluorescent / Retroreflective Sign Upgrade',
+    lrsmCode:'R22', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Replacing standard warning and regulatory signs with fluorescent yellow-green retroreflective sheeting. Improves visibility in low-light and adverse weather. Systemic network application has very high BCR.',
+    pcfs:['road-condition','running-stop','unsafe-speed','pedestrian-row'],
+    locations:['midblock','curve','stop','ped-crossing'],
+    cmfRange:'15–35%', cmfNum:0.81, crashTypes:'Nighttime and sign-related crashes',
+    cost:'low', costRange:'$500–$3K per sign', implementSpeed:'Fast (<1 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['HSIP'],
+    isSystemic:true,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'bike-lanes', name:'Install Standard Bike Lanes (Class II)',
+    lrsmCode:'R33PB', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Dedicated painted bicycle lanes on arterials. Reduces bicycle crash risk 40–50% compared to no bike lanes by defining expected bike-vehicle interactions and increasing motorist awareness.',
+    pcfs:['bicycle-veh','unsafe-lane','improper-turn'],
+    locations:['midblock','multilane'],
+    cmfRange:'40–50%', cmfNum:0.58, crashTypes:'Bicycle crashes on arterial corridors',
+    cost:'low', costRange:'$10K–$80K/mile', implementSpeed:'Fast (2–8 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['HSIP','ATP','SS4A'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'raised-crosswalk', name:'Install Raised Pedestrian Crossing',
+    lrsmCode:'R37PB', fhwaPsc:false, caltransLrsm:true, ss4aEligible:true,
+    desc:'Elevated crosswalk at sidewalk level forces drivers to slow before crossing. Increases ped visibility and comfort. Reduces pedestrian injury crashes 35–55% at crosswalk locations.',
+    pcfs:['pedestrian-row','unsafe-speed','ped-violation'],
+    locations:['stop','midblock','ped-crossing'],
+    cmfRange:'35–55%', cmfNum:0.58, crashTypes:'Pedestrian crashes at crosswalks',
+    cost:'med', costRange:'$40K–$180K per crossing', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Reduce Vehicle Speeds', grant:['HSIP','ATP','SS4A'],
+    isSystemic:false,
+    refs:[{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+
+  // ─────────────────────────────────────────────────────────────────
+  // SS4A IMPLEMENTATION GRANT: PROGRAM-SPECIFIC TREATMENTS
+  // Source: SS4A NOFO DOT-SS4A-FY26-01 · FHWA Safe System Approach
+  // These are eligible under SS4A Implementation (D.5.i activities)
+  // Many are behavioral/operational: not LRSM-coded infrastructure
+  // ─────────────────────────────────────────────────────────────────
+  {
+    id:'speed-feedback', name:'Speed Feedback / Dynamic Speed Warning Signs',
+    lrsmCode:'R26', fhwaPsc:true, caltransLrsm:true, ss4aEligible:true,
+    desc:'Driver feedback signs displaying real-time speed. Reduce mean speeds 3–8 mph and crashes 20–45% at deployment locations. Fast, low-cost, and high BCR: ideal SS4A quick-win for HIN corridors.',
+    pcfs:['unsafe-speed','road-condition','pedestrian-row'],
+    locations:['midblock','curve','ped-crossing','multilane'],
+    cmfRange:'20–45%', cmfNum:0.70, crashTypes:'Speed-related crashes, ped near school zones',
+    cost:'low', costRange:'$5K–$20K per sign', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Reduce Vehicle Speeds', grant:['HSIP','SS4A'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'Caltrans LRSM v1.7',url:'https://dot.ca.gov/-/media/dot-media/programs/local-assistance/documents/hsip/2024/lrsm2024-v2.pdf'}]
+  },
+  {
+    id:'quick-build', name:'Quick-Build Safety Improvements',
+    lrsmCode:'N/A', fhwaPsc:false, caltransLrsm:false, ss4aEligible:true,
+    desc:'Temporary or semi-permanent safety treatments using paint, delineators, flexible posts, and signage. Enables rapid HIN deployment for immediate safety benefit. Eligible demonstration activity under SS4A Planning Grants.',
+    pcfs:['unsafe-speed','bicycle-veh','pedestrian-row','unsafe-lane'],
+    locations:['signalized','midblock','ped-crossing','stop'],
+    cmfRange:'15–40% (interim)', cmfNum:0.77, crashTypes:'Varies by treatment deployed',
+    cost:'low', costRange:'$5K–$80K per location', implementSpeed:'Fast (<1 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['SS4A'],
+    isSystemic:true,
+    refs:[{label:'SS4A NOFO FY2026',url:'https://www.transportation.gov/grants/ss4a'},{label:'NACTO Quick-Build',url:'https://nacto.org/publication/urban-street-design-guide/'}]
+  },
+  {
+    id:'dui-hve', name:'DUI High-Visibility Enforcement (HVE)',
+    lrsmCode:'N/A', fhwaPsc:true, caltransLrsm:false, ss4aEligible:true,
+    desc:'Concentrated, publicized DUI enforcement campaigns at high-risk locations and times. Reduces alcohol-involved crashes 12–25% in target areas. Eligible behavioral activity under SS4A: can be co-funded with OTS.',
+    pcfs:['dui','unsafe-speed','wrong-side'],
+    locations:['midblock','signalized','multilane'],
+    cmfRange:'12–25%', cmfNum:0.83, crashTypes:'Alcohol-involved KSI, nighttime crashes',
+    cost:'low', costRange:'$20K–$200K (program)', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['SS4A','OTS'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'SS4A NOFO FY2026',url:'https://www.transportation.gov/grants/ss4a'}]
+  },
+  {
+    id:'safe-routes-school', name:'Safe Routes to School Infrastructure',
+    lrsmCode:'N/A', fhwaPsc:true, caltransLrsm:false, ss4aEligible:true,
+    desc:'Infrastructure and behavioral programs improving safety for students: sidewalks, crosswalks, bike lanes, crossing guards, education campaigns. Strong SS4A equity narrative for DAC schools.',
+    pcfs:['pedestrian-row','bicycle-veh','unsafe-speed','ped-violation'],
+    locations:['midblock','stop','ped-crossing'],
+    cmfRange:'25–50%', cmfNum:0.64, crashTypes:'Child pedestrian and bicycle crashes near schools',
+    cost:'med', costRange:'$50K–$2M', implementSpeed:'Medium (6–24 mo)',
+    safeSystem:'Remove Severe Conflicts', grant:['SS4A','ATP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'SS4A NOFO FY2026',url:'https://www.transportation.gov/grants/ss4a'}]
+  },
+  {
+    id:'traffic-calming-network', name:'Neighborhood Traffic Calming Network',
+    lrsmCode:'N/A', fhwaPsc:true, caltransLrsm:false, ss4aEligible:true,
+    desc:'Systemic traffic calming on residential streets: speed tables, raised crossings, chicanes, bulb-outs, mini-roundabouts. Reduces vehicle speeds and VRU exposure. High equity value for SS4A DAC areas.',
+    pcfs:['unsafe-speed','pedestrian-row','bicycle-veh','ped-violation'],
+    locations:['midblock','stop','ped-crossing'],
+    cmfRange:'20–50%', cmfNum:0.68, crashTypes:'Pedestrian, bicycle, speed-related on local streets',
+    cost:'med', costRange:'$50K–$500K per corridor', implementSpeed:'Medium (6–24 mo)',
+    safeSystem:'Reduce Vehicle Speeds', grant:['SS4A','ATP'],
+    isSystemic:true,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'SS4A NOFO FY2026',url:'https://www.transportation.gov/grants/ss4a'}]
+  },
+  {
+    id:'road-safety-audits', name:'Road Safety Audits (RSA) at HIN Locations',
+    lrsmCode:'N/A', fhwaPsc:true, caltransLrsm:false, ss4aEligible:true,
+    desc:'Formal multidisciplinary safety review of existing roadway locations. Required component for SS4A Planning Grants. Identifies latent safety deficiencies and drives countermeasure prioritization.',
+    pcfs:['road-condition','unsafe-speed','pedestrian-row','bicycle-veh'],
+    locations:['signalized','stop','midblock','curve','ped-crossing'],
+    cmfRange:'N/A (planning)', cmfNum:0.95, crashTypes:'All: site-specific findings',
+    cost:'low', costRange:'$5K–$40K per location', implementSpeed:'Fast (1–3 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['SS4A'],
+    isSystemic:false,
+    refs:[{label:'FHWA RSA Guide',url:'https://safety.fhwa.dot.gov/rsa/'},{label:'SS4A NOFO FY2026',url:'https://www.transportation.gov/grants/ss4a'}]
+  },
+  {
+    id:'c-v2x', name:'Connected Vehicle Technology (C-V2X / V2I)',
+    lrsmCode:'N/A', fhwaPsc:true, caltransLrsm:false, ss4aEligible:true,
+    desc:'Roadside Units broadcasting SPaT/MAP/PSM data. Warns connected vehicles of signal phase, pedestrian presence, and high-risk locations. Most effective at fatal/high-KSI intersections.',
+    pcfs:['traffic-signal','pedestrian-row','distracted','unsafe-speed'],
+    locations:['signalized','midblock'],
+    cmfRange:'15–40%', cmfNum:0.75, crashTypes:'Signal-related crashes, pedestrian conflicts',
+    cost:'med', costRange:'$50K–$300K per RSU location', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['SS4A'],
+    isSystemic:false,
+    refs:[{label:'FHWA PSC',url:'https://highways.dot.gov/safety/proven-safety-countermeasures'},{label:'SS4A NOFO FY2026',url:'https://www.transportation.gov/grants/ss4a'}]
+  },
+  {
+    id:'post-crash-ems', name:'Post-Crash Care / EMS System Coordination',
+    lrsmCode:'N/A', fhwaPsc:false, caltransLrsm:false, ss4aEligible:true,
+    desc:'Improving emergency response time and trauma care along high-fatality corridors. Includes EMS coordination protocols and public safety infrastructure. SS4A FY2026 NOFO explicitly lists public safety activities as eligible.',
+    pcfs:['dui','unsafe-speed','wrong-side','other-improper'],
+    locations:['midblock','multilane','curve'],
+    cmfRange:'10–30% (fatality reduction)', cmfNum:0.83, crashTypes:'Fatal crash severity reduction',
+    cost:'med', costRange:'$50K–$500K (program)', implementSpeed:'Medium (6–18 mo)',
+    safeSystem:'Manage Conflicts in Time', grant:['SS4A'],
+    isSystemic:false,
+    refs:[{label:'SS4A NOFO FY2026',url:'https://www.transportation.gov/grants/ss4a'}]
+  }
+];
+
+// ══════════════════════════════════════════════════
+// DATA: COLLISION TYPES (SWITRS codes A–H)
+// ══════════════════════════════════════════════════
+const CT_DATA = [
+  {
+    id:'broadside', code:'SWITRS: D', icon:'', name:'Broadside (T-Bone)',
+    desc:'Front of one vehicle strikes the side of another. Highest KSI rate of all crash types: side structures offer least protection.',
+    ksi:true,
+    pcfs:['row-veh','running-stop','traffic-signal','improper-turn'],
+    cmIds:['roundabout','lt-phasing','backplates','yellow-interval','stop-systemic','reduced-lt-conflict','lpi']
+  },
+  {
+    id:'rear-end', code:'SWITRS: C', icon:'', name:'Rear-End',
+    desc:'Trailing vehicle strikes the rear of the vehicle ahead. Most common crash type on arterials; often linked to following too closely, distraction, or sudden stops.',
+    ksi:false,
+    pcfs:['following-close','traffic-signal','unsafe-speed','distracted'],
+    cmIds:['signal-coord','lt-phasing','dynamic-msg','ded-turn-lanes','yellow-interval','backplates']
+  },
+  {
+    id:'head-on', code:'SWITRS: A (opposing)', icon:'', name:'Head-On',
+    desc:'Two vehicles traveling in opposite directions collide. Deadliest crash type per event: accounts for ~10% of crashes but 59% of occupant fatalities nationally.',
+    ksi:true,
+    pcfs:['wrong-side','unsafe-speed','dui','road-condition'],
+    cmIds:['median-barrier','rumble-strips','wider-edge-lines','curve-delineation','reduced-lt-conflict','roundabout']
+  },
+  {
+    id:'sideswipe', code:'SWITRS: B', icon:'〰️', name:'Sideswipe',
+    desc:'Side of one vehicle contacts side of another. Same direction (lane change) or opposing direction (curve departure). Usually less severe, but can trigger secondary crashes.',
+    ksi:false,
+    pcfs:['unsafe-lane','wrong-side','distracted','unsafe-speed'],
+    cmIds:['wider-edge-lines','rumble-strips','road-diet','access-mgmt','curve-delineation']
+  },
+  {
+    id:'hit-object', code:'SWITRS: E', icon:'', name:'Hit Object (Fixed)',
+    desc:'Single vehicle strikes a fixed object (pole, tree, barrier, sign). Second most common crash type. Strongly linked to roadway departure events and DUI.',
+    ksi:true,
+    pcfs:['unsafe-speed','dui','wrong-side','road-condition'],
+    cmIds:['rumble-strips','curve-delineation','wider-edge-lines','speed-limits','speed-cameras','median-barrier']
+  },
+  {
+    id:'overturned', code:'SWITRS: F', icon:'', name:'Overturned / Rollover',
+    desc:'Vehicle rolls onto side or roof. Common on high-speed curves and for high-CG vehicles. Often secondary to another collision or roadway departure.',
+    ksi:true,
+    pcfs:['unsafe-speed','dui','wrong-side','road-condition'],
+    cmIds:['curve-delineation','rumble-strips','speed-limits','wider-edge-lines']
+  },
+  {
+    id:'pedestrian', code:'SWITRS: G (Ped)', icon:'', name:'Vehicle–Pedestrian',
+    desc:'Vehicle strikes a pedestrian. Highest severity when occurring at speed >25 mph. Disproportionately concentrated at midblock crossings and uncontrolled intersections.',
+    ksi:true,
+    pcfs:['pedestrian-row','ped-violation','unsafe-speed','dui','road-condition'],
+    cmIds:['lpi','phb','rrfb','crosswalk-vis','medians-islands','walkways','pedestrian-scramble','lighting','rlt-overlap','speed-limits']
+  },
+  {
+    id:'bicycle', code:'SWITRS: G (Bike)', icon:'', name:'Vehicle–Bicycle',
+    desc:'Vehicle collides with bicyclist. Common crash subtypes: right-hook, left-cross, dooring, intersection angle. KSI rates rising as cycling increases without infrastructure.',
+    ksi:true,
+    pcfs:['bicycle-veh','unsafe-lane','improper-turn','pedestrian-row','road-condition'],
+    cmIds:['separated-bike','lpi','crosswalk-vis','road-diet','lighting','access-mgmt']
+  },
+  {
+    id:'non-collision', code:'SWITRS: A (non-col)', icon:'', name:'Non-Collision / Run-Off-Road',
+    desc:'Vehicle leaves roadway without striking another vehicle or fixed object: often runs into ditch, embankment, or soft soil. Closely linked to roadway departure PCFs.',
+    ksi:false,
+    pcfs:['unsafe-speed','dui','distracted','road-condition','wrong-side'],
+    cmIds:['rumble-strips','wider-edge-lines','curve-delineation','speed-limits','speed-cameras']
+  }
+];
+
+// PCF → Collision Type relationship matrix
+// strength: 2=strong, 1=moderate, 0=none
+const PCF_CT_MATRIX = {
+  'unsafe-speed':      {broadside:1,  'rear-end':1,  'head-on':2, sideswipe:1, 'hit-object':2, overturned:2, pedestrian:2,  bicycle:1,  'non-collision':2},
+  'row-veh':           {broadside:2,  'rear-end':0,  'head-on':0, sideswipe:0, 'hit-object':0, overturned:0, pedestrian:0,  bicycle:1,  'non-collision':0},
+  'improper-turn':     {broadside:2,  'rear-end':1,  'head-on':0, sideswipe:1, 'hit-object':1, overturned:0, pedestrian:1,  bicycle:2,  'non-collision':0},
+  'traffic-signal':    {broadside:2,  'rear-end':2,  'head-on':0, sideswipe:0, 'hit-object':0, overturned:0, pedestrian:1,  bicycle:1,  'non-collision':0},
+  'dui':               {broadside:1,  'rear-end':1,  'head-on':2, sideswipe:1, 'hit-object':2, overturned:2, pedestrian:2,  bicycle:1,  'non-collision':2},
+  'ped-violation':     {broadside:0,  'rear-end':0,  'head-on':0, sideswipe:0, 'hit-object':0, overturned:0, pedestrian:2,  bicycle:0,  'non-collision':0},
+  'following-close':   {broadside:0,  'rear-end':2,  'head-on':0, sideswipe:1, 'hit-object':0, overturned:0, pedestrian:0,  bicycle:0,  'non-collision':0},
+  'unsafe-lane':       {broadside:1,  'rear-end':1,  'head-on':1, sideswipe:2, 'hit-object':1, overturned:1, pedestrian:0,  bicycle:2,  'non-collision':1},
+  'wrong-side':        {broadside:0,  'rear-end':0,  'head-on':2, sideswipe:2, 'hit-object':1, overturned:1, pedestrian:0,  bicycle:0,  'non-collision':2},
+  'pedestrian-row':    {broadside:0,  'rear-end':0,  'head-on':0, sideswipe:0, 'hit-object':0, overturned:0, pedestrian:2,  bicycle:1,  'non-collision':0},
+  'bicycle-veh':       {broadside:0,  'rear-end':0,  'head-on':0, sideswipe:1, 'hit-object':0, overturned:0, pedestrian:0,  bicycle:2,  'non-collision':0},
+  'distracted':        {broadside:1,  'rear-end':2,  'head-on':1, sideswipe:1, 'hit-object':1, overturned:0, pedestrian:1,  bicycle:1,  'non-collision':1},
+  'running-stop':      {broadside:2,  'rear-end':0,  'head-on':0, sideswipe:0, 'hit-object':0, overturned:0, pedestrian:1,  bicycle:1,  'non-collision':0},
+  'road-condition':    {broadside:0,  'rear-end':1,  'head-on':1, sideswipe:1, 'hit-object':2, overturned:2, pedestrian:1,  bicycle:1,  'non-collision':2},
+  'other-improper':    {broadside:1,  'rear-end':1,  'head-on':1, sideswipe:1, 'hit-object':1, overturned:1, pedestrian:1,  bicycle:1,  'non-collision':1},
+};
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+let selectedPCFs = new Set();
+let selectedCTs  = new Set();
+let selectedLocation = null;
+let currentStep = 1;
+let currentFilter = 'all';
+let currentSort = 'cmf';
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+function init() {
+  renderPCFList();
+  renderCTList();
+  renderMatrix();
+  updateNext1ButtonState();
+}
+
+function renderPCFList() {
+  document.getElementById('pcf-list').innerHTML = PCF_DATA.map(p => `
+    <div class="pcf-row" id="pcfrow-${p.id}" onclick="togglePCF('${p.id}')">
+      <span class="row-icon">${p.icon}</span>
+      <div class="row-body">
+        <div class="row-name">${p.name}</div>
+        <div class="row-code">${p.code}</div>
+      </div>
+      <div class="row-check" id="check-${p.id}"></div>
+    </div>`).join('');
+}
+
+function renderCTList() {
+  document.getElementById('ct-list').innerHTML = CT_DATA.map(c => `
+    <div class="ct-row" id="ctrow-${c.id}" onclick="toggleCT('${c.id}')">
+      <span class="row-icon">${c.icon}</span>
+      <div class="row-body">
+        <div class="row-name">${c.name}</div>
+        <div class="row-code">${c.code}</div>
+      </div>
+      ${c.ksi ? '<span class="ksi-badge">KSI</span>' : ''}
+      <div class="row-check" id="ctcheck-${c.id}"></div>
+    </div>`).join('');
+}
+
+function renderMatrix() {
+  const wrap = document.getElementById('relationship-matrix');
+  const pcfIds = PCF_DATA.map(p=>p.id);
+  const ctIds  = CT_DATA.map(c=>c.id);
+  // rows = PCFs, cols = collision types
+  wrap.innerHTML = pcfIds.map((pid,pi) => `
+    <div class="matrix-row" id="mrow-${pid}">
+      ${ctIds.map((cid,ci) => {
+        const strength = (PCF_CT_MATRIX[pid]||{})[cid]||0;
+        const cls = strength===2?'strong':strength===1?'moderate':'';
+        return `<div class="matrix-cell ${cls}" id="mc-${pid}-${cid}" title="${PCF_DATA[pi].name} → ${CT_DATA[ci].name}"></div>`;
+      }).join('')}
+    </div>`).join('');
+}
+
+function updateMatrix() {
+  const pcfIds = PCF_DATA.map(p=>p.id);
+  const ctIds  = CT_DATA.map(c=>c.id);
+  pcfIds.forEach(pid => {
+    ctIds.forEach(cid => {
+      const cell = document.getElementById(`mc-${pid}-${cid}`);
+      if (!cell) return;
+      const strength = (PCF_CT_MATRIX[pid]||{})[cid]||0;
+      const pSel = selectedPCFs.has(pid);
+      const cSel = selectedCTs.has(cid);
+      cell.className = 'matrix-cell';
+      if (strength===2) cell.classList.add('strong');
+      else if (strength===1) cell.classList.add('moderate');
+      // Highlight if both selected
+      if (pSel && cSel && strength>0) {
+        cell.style.boxShadow = '0 0 0 1.5px rgba(255,199,44,0.8)';
+        cell.style.transform = 'scale(1.3)';
+      } else {
+        cell.style.boxShadow=''; cell.style.transform='';
+      }
+    });
+  });
+}
+
+// ══════════════════════════════════════════════════
+// SELECTION TOGGLES
+// ══════════════════════════════════════════════════
+function togglePCF(id) {
+  hideStep1ValidationMsg();
+  if (selectedPCFs.has(id)) {
+    selectedPCFs.delete(id);
+    document.getElementById('pcfrow-'+id).classList.remove('selected');
+    document.getElementById('check-'+id).textContent = '';
+  } else {
+    selectedPCFs.add(id);
+    document.getElementById('pcfrow-'+id).classList.add('selected');
+    document.getElementById('check-'+id).textContent = '✓';
+  }
+  updateCounts(); updateSummary(); updateMatrix();
+  updateNext1ButtonState();
+}
+
+function toggleCT(id) {
+  hideStep1ValidationMsg();
+  if (selectedCTs.has(id)) {
+    selectedCTs.delete(id);
+    document.getElementById('ctrow-'+id).classList.remove('selected');
+    document.getElementById('ctcheck-'+id).textContent = '';
+  } else {
+    selectedCTs.add(id);
+    document.getElementById('ctrow-'+id).classList.add('selected');
+    document.getElementById('ctcheck-'+id).textContent = '✓';
+  }
+  updateCounts(); updateSummary(); updateMatrix();
+  updateNext1ButtonState();
+}
+
+function updateCounts() {
+  const pb = document.getElementById('pcf-count-badge');
+  const cb = document.getElementById('ct-count-badge');
+  pb.textContent = selectedPCFs.size > 0 ? `${selectedPCFs.size} selected` : '0 selected';
+  cb.textContent = selectedCTs.size  > 0 ? `${selectedCTs.size} selected`  : '0 selected';
+  pb.className = 'col-count' + (selectedPCFs.size > 0 ? ' has-sel' : '');
+  cb.className = 'col-count' + (selectedCTs.size  > 0 ? ' has-sel' : '');
+  updateSelectionBar();
+}
+
+/** Sticky bottom bar: PCF + collision-type chips and Clear (scroll container is .module-scroll, not window). */
+function updateSelectionBar() {
+  const bar = document.getElementById('selection-bar');
+  const disp = document.getElementById('sel-tags-display');
+  const total = selectedPCFs.size + selectedCTs.size;
+  if (total === 0) {
+    bar.classList.add('hidden');
+    disp.innerHTML = '';
+    return;
+  }
+  bar.classList.remove('hidden');
+  const pcfHtml = [...selectedPCFs].map((id) => {
+    const p = PCF_DATA.find((x) => x.id === id);
+    return '<span class="sel-tag" title="PCF">' + p.icon + ' ' + p.name + '</span>';
+  });
+  const ctHtml = [...selectedCTs].map((id) => {
+    const c = CT_DATA.find((x) => x.id === id);
+    return '<span class="sel-tag" title="Collision type">' + c.icon + ' ' + c.name + '</span>';
+  });
+  disp.innerHTML = pcfHtml.concat(ctHtml).join('');
+}
+
+function scrollToolToTop() {
+  const sc = document.querySelector('.tg-index-root .module-scroll');
+  if (sc && typeof sc.scrollTo === 'function') {
+    sc.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function updateSummary() {
+  const sumEl = document.getElementById('sel-summary');
+  const bodyEl = document.getElementById('sel-sum-body');
+  const total = selectedPCFs.size + selectedCTs.size;
+  if (total === 0) { sumEl.style.display='none'; return; }
+  sumEl.style.display='block';
+  const pcfChips = [...selectedPCFs].map(id => {
+    const p = PCF_DATA.find(x=>x.id===id);
+    return `<span class="sel-chip sel-chip-pcf">${p.icon} ${p.name}</span>`;
+  });
+  const ctChips = [...selectedCTs].map(id => {
+    const c = CT_DATA.find(x=>x.id===id);
+    return `<span class="sel-chip sel-chip-ct">${c.icon} ${c.name}</span>`;
+  });
+  bodyEl.innerHTML = pcfChips.join('') + ctChips.join('');
+}
+
+function clearSelection() {
+  selectedPCFs.forEach(id => {
+    document.getElementById('pcfrow-'+id).classList.remove('selected');
+    document.getElementById('check-'+id).textContent = '';
+  });
+  selectedPCFs.clear();
+  selectedCTs.forEach(id => {
+    document.getElementById('ctrow-'+id).classList.remove('selected');
+    document.getElementById('ctcheck-'+id).textContent = '';
+  });
+  selectedCTs.clear();
+  updateCounts(); updateSummary(); updateMatrix();
+  updateNext1ButtonState();
+  hideStep1ValidationMsg();
+}
+
+function updateNext1ButtonState() {
+  const btn = document.getElementById('next1-btn');
+  if (!btn) return;
+  const ok = selectedPCFs.size > 0 && selectedCTs.size > 0;
+  btn.dataset.step1Ready = ok ? 'true' : 'false';
+  btn.classList.toggle('btn-primary--inactive', !ok);
+  btn.title = ok
+    ? 'Go to location type'
+    : 'Select at least one PCF and one collision type, or click to see what is missing.';
+}
+
+function hideStep1ValidationMsg() {
+  const el = document.getElementById('step1-validation-msg');
+  if (!el) return;
+  el.classList.add('hidden');
+  el.textContent = '';
+}
+
+/** Step 2 requires at least one PCF and one collision type (workflow bar can bypass disabled Continue). */
+function requestStep2() {
+  if (selectedPCFs.size > 0 && selectedCTs.size > 0) {
+    hideStep1ValidationMsg();
+    goToStep(2);
+    return;
+  }
+  const el = document.getElementById('step1-validation-msg');
+  const needPcf = selectedPCFs.size === 0;
+  const needCt = selectedCTs.size === 0;
+  let msg = 'Select ';
+  if (needPcf && needCt) {
+    msg += 'at least one Primary Collision Factor (left column) and at least one Collision Type (right column) before continuing.';
+  } else if (needPcf) {
+    msg += 'at least one Primary Collision Factor in the left column before continuing.';
+  } else {
+    msg += 'at least one Collision Type in the right column before continuing.';
+  }
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  try {
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (e) { /* ignore */ }
+}
+
+// ══════════════════════════════════════════════════
+// LOCATION SELECTION
+// ══════════════════════════════════════════════════
+function selectLocation(loc) {
+  if (selectedLocation) document.getElementById('loc-'+selectedLocation).classList.remove('selected');
+  selectedLocation = loc;
+  document.getElementById('loc-'+loc).classList.add('selected');
+  document.getElementById('next2-btn').disabled = false;
+}
+
+// ══════════════════════════════════════════════════
+// STEP NAVIGATION
+// ══════════════════════════════════════════════════
+function goToStep(step) {
+  if (step === 2 && (selectedPCFs.size === 0 || selectedCTs.size === 0)) return;
+  hideStep1ValidationMsg();
+  if (step === 3) buildResults();
+  if (step === 4) buildSummary();
+
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel'+step).classList.add('active');
+
+  document.querySelectorAll('.step-item').forEach((el, i) => {
+    el.classList.remove('active','done');
+    const sn = document.getElementById('sn'+(i+1));
+    if (i+1 < step) { el.classList.add('done'); sn.textContent = '✓'; }
+    else if (i+1 === step) { el.classList.add('active'); sn.textContent = i+1; }
+    else { sn.textContent = i+1; }
+  });
+
+  currentStep = step;
+  scrollToolToTop();
+}
+
+// ══════════════════════════════════════════════════
+// BUILD RESULTS: now includes CT matching
+// ══════════════════════════════════════════════════
+function buildResults() {
+  const matching = CM_DATA.filter(cm => {
+    const pcfMatch = [...selectedPCFs].some(pcf => cm.pcfs.includes(pcf));
+    // CT match: any selected collision type lists this CM in its cmIds
+    const ctMatch  = [...selectedCTs].some(ctId => {
+      const ct = CT_DATA.find(x=>x.id===ctId);
+      return ct && ct.cmIds.includes(cm.id);
+    });
+    const locMatch = !selectedLocation || cm.locations.includes(selectedLocation);
+    const anyMatch = (selectedPCFs.size > 0 && selectedCTs.size > 0)
+      ? (pcfMatch || ctMatch)   // union when both dimensions used
+      : pcfMatch || ctMatch;    // union otherwise
+    return anyMatch && locMatch;
+  });
+
+  // Score each CM by how many selected inputs it matches (for relevance sort)
+  matching.forEach(cm => {
+    let score = 0;
+    selectedPCFs.forEach(p => { if(cm.pcfs.includes(p)) score+=2; });
+    selectedCTs.forEach(c => {
+      const ct = CT_DATA.find(x=>x.id===c);
+      if (ct && ct.cmIds.includes(cm.id)) score+=1;
+    });
+    cm._relevance = score;
+  });
+
+  window._allResults = matching;
+  sortAndRender();
+
+  const locNames = {signalized:'Signalized Intersection',stop:'Stop-Controlled',midblock:'Midblock/Segment',curve:'Horizontal Curve','ped-crossing':'Ped/Bike Facility',multilane:'Multilane Arterial'};
+  const ctNames  = [...selectedCTs].map(id=>CT_DATA.find(x=>x.id===id).name).join(', ');
+  const pcfNames = [...selectedPCFs].map(id=>PCF_DATA.find(x=>x.id===id).name).join(', ');
+  document.getElementById('results-title').textContent = `${matching.length} Countermeasures Found`;
+  let subtitle = [];
+  if (pcfNames) subtitle.push(`PCFs: ${pcfNames}`);
+  if (ctNames)  subtitle.push(`Types: ${ctNames}`);
+  subtitle.push(`Location: ${locNames[selectedLocation]||'All'}`);
+  document.getElementById('results-count').textContent = subtitle.join(' · ');
+}
+
+function sortAndRender(filter) {
+  const f = filter || currentFilter;
+  let results = [...window._allResults];
+
+  if (f === 'fhwa') results = results.filter(c=>c.fhwaPsc);
+  else if (f === 'lrsm') results = results.filter(c=>c.caltransLrsm);
+  else if (f === 'caltrans') results = results.filter(c=>c.caltransLrsm);
+  else if (f === 'ss4a') results = results.filter(c=>c.ss4aEligible);
+  else if (f === 'low-cost') results = results.filter(c=>c.cost==='low');
+  else if (f === 'high-cmf') results = results.filter(c=>c.cmfNum <= 0.70);
+  else if (f === 'systemic') results = results.filter(c=>c.isSystemic);
+
+  if (currentSort === 'cmf') results.sort((a,b)=>a.cmfNum-b.cmfNum);
+  else if (currentSort === 'relevance') results.sort((a,b)=>(b._relevance||0)-(a._relevance||0));
+  else if (currentSort === 'cost') {
+    const order = {low:0,med:1,high:2};
+    results.sort((a,b)=>order[a.cost]-order[b.cost]);
+  }
+  else if (currentSort === 'speed') {
+    const order = {Fast:0,Medium:1,Slow:2};
+    results.sort((a,b)=>order[a.implementSpeed.split(' ')[0]]-order[b.implementSpeed.split(' ')[0]]);
+  }
+
+  const grid = document.getElementById('cm-grid');
+  const noRes = document.getElementById('no-results');
+  if (results.length === 0) {
+    grid.innerHTML=''; noRes.classList.remove('hidden');
+  } else {
+    noRes.classList.add('hidden');
+    grid.innerHTML = results.map((cm,idx) => renderCM(cm,idx)).join('');
+  }
+}
+
+function getCMFColor(num) {
+  if (num <= 0.5) return 'cmf-great';
+  if (num <= 0.75) return 'cmf-good';
+  return 'cmf-strong';
+}
+function getTier(num) {
+  if (num <= 0.5) return {cls:'tier1',label:'T1'};
+  if (num <= 0.75) return {cls:'tier2',label:'T2'};
+  return {cls:'tier3',label:'T3'};
+}
+
+function renderCM(cm, idx) {
+  const tier = getTier(cm.cmfNum);
+  const reduction = Math.round((1-cm.cmfNum)*100);
+  const barWidth = Math.min(reduction,90);
+  const colorClass = getCMFColor(cm.cmfNum);
+
+  // Build tags: PCFs that matched AND collision types that matched
+  const relPCFs = [...selectedPCFs].filter(p=>cm.pcfs.includes(p));
+  const relCTs  = [...selectedCTs].filter(cid => {
+    const ct = CT_DATA.find(x=>x.id===cid);
+    return ct && ct.cmIds.includes(cm.id);
+  });
+
+  const pcfTagsHtml = relPCFs.map(p=>{
+    const pObj=PCF_DATA.find(x=>x.id===p);
+    return `<span class="pcf-mini-tag" style="background:rgba(255,199,44,0.08);color:var(--gold);border:1px solid rgba(255,199,44,0.2);">${pObj.icon} ${pObj.name}</span>`;
+  }).join('');
+  const ctTagsHtml  = relCTs.map(c=>{
+    const cObj=CT_DATA.find(x=>x.id===c);
+    return `<span class="pcf-mini-tag" style="background:rgba(79,209,197,0.08);color:#4FD1C5;border:1px solid rgba(79,209,197,0.2);">${cObj.icon} ${cObj.name}</span>`;
+  }).join('');
+
+  // Determine source class for left-border stripe
+  const srcCount = [cm.fhwaPsc, cm.caltransLrsm, cm.ss4aEligible].filter(Boolean).length;
+  const srcClass = srcCount > 1 ? 'src-multi' :
+                   cm.fhwaPsc ? 'src-fhwa' :
+                   cm.caltransLrsm ? 'src-lrsm' :
+                   cm.ss4aEligible ? 'src-ss4a' : '';
+
+  return `
+  <div class="cm-card ${srcClass}" style="animation:fadeIn 0.3s ease ${idx*0.05}s both;">
+    <div class="cm-card-top">
+      <div class="cm-priority ${tier.cls}" title="Priority tier by CMF effectiveness">${tier.label}</div>
+      <div class="cm-main">
+        <div class="cm-name">${cm.name}</div>
+        <div class="cm-code-row">
+          ${cm.fhwaPsc ? '<span class="badge badge-fhwa">🇺🇸 FHWA Proven</span>' : ''}
+          ${cm.caltransLrsm ? `<span class="badge badge-lrsm"> LRSM: ${cm.lrsmCode}</span>` : ''}
+          ${cm.ss4aEligible ? '<span class="badge badge-ss4a"> SS4A</span>' : ''}
+          <span class="badge badge-cost-${cm.cost}"> ${cm.cost==='low'?'Low Cost':cm.cost==='med'?'Medium Cost':'High Cost'}</span>
+        </div>
+        <div class="cm-desc">${cm.desc}</div>
+      </div>
+    </div>
+    <div class="cm-card-metrics">
+      <div class="cm-metric">
+        <div class="m-val ${colorClass}">${reduction}%</div>
+        <div class="cmf-bar-wrap"><div class="cmf-bar-fill" style="width:${barWidth}%;background:${reduction>=50?'#38A169':reduction>=30?'#FFC72C':'#3182CE'};"></div></div>
+        <div class="m-lbl">Crash Reduction (CRF)</div>
+      </div>
+      <div class="cm-metric">
+        <div class="m-val" style="color:var(--ink-soft);font-size:14px;">${cm.costRange}</div>
+        <div class="m-lbl">Typical Cost Range</div>
+      </div>
+      <div class="cm-metric">
+        <div class="m-val" style="color:${cm.implementSpeed.startsWith('Fast')?'#38A169':cm.implementSpeed.startsWith('Medium')?'#FFC72C':'#E53E3E'};font-size:15px;">${cm.implementSpeed}</div>
+        <div class="m-lbl">Implementation</div>
+      </div>
+    </div>
+    <div class="cm-card-footer">
+      <div class="cm-pcf-tags">${pcfTagsHtml}${ctTagsHtml}</div>
+      <div class="cm-links">
+        ${cm.refs.map((r) => '<a class="ref-link" href="' + r.url + '" target="_blank">' + r.label + ' ↗</a>').join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function filterResults(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  sortAndRender(f);
+}
+
+function sortResults(s, btn) {
+  currentSort = s;
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  sortAndRender();
+}
+
+// ══════════════════════════════════════════════════
+// BUILD SUMMARY (Step 4)
+// ══════════════════════════════════════════════════
+function buildSummary() {
+  const pcfArr = [...selectedPCFs].map(id=>PCF_DATA.find(x=>x.id===id));
+  const ctArr  = [...selectedCTs].map(id=>CT_DATA.find(x=>x.id===id));
+  const pcfContent = document.getElementById('pcf-summary-content');
+
+  pcfContent.innerHTML = `
+    ${pcfArr.length ? `
+    <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Primary Collision Factors</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      ${pcfArr.map(p=>`<div style="display:flex;align-items:center;gap:6px;background:rgba(255,199,44,0.07);border:1px solid rgba(255,199,44,0.2);border-radius:8px;padding:7px 12px;">
+        <span style="font-size:16px;">${p.icon}</span>
+        <div><div style="font-size:12px;font-weight:700;color:var(--paper);">${p.name}</div><div style="font-size:9px;color:var(--muted);">${p.code}</div></div>
+      </div>`).join('')}
+    </div>` : ''}
+    ${ctArr.length ? `
+    <div style="font-size:10px;font-weight:700;color:#4FD1C5;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Collision Types</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      ${ctArr.map(c=>`<div style="display:flex;align-items:center;gap:6px;background:rgba(79,209,197,0.07);border:1px solid rgba(79,209,197,0.2);border-radius:8px;padding:7px 12px;">
+        <span style="font-size:16px;">${c.icon}</span>
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:12px;font-weight:700;color:var(--paper);">${c.name}</span>${c.ksi?'<span style="font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:rgba(229,62,62,0.15);color:#fc8181;border:1px solid rgba(229,62,62,0.25);">KSI</span>':''}</div>
+          <div style="font-size:9px;color:var(--muted);">${c.code}</div>
+        </div>
+      </div>`).join('')}
+    </div>` : ''}
+    <div class="divider"></div>
+    <div style="margin-top:12px;">
+      <div style="font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Safe System Approach: Strategies Addressed</div>
+      <div class="ss-pills">
+        ${[...new Set((window._allResults||[]).map(c=>c.safeSystem))].map(s=>{
+          const colors = {'Remove Severe Conflicts':'rgba(229,62,62,0.15)!color!#fc8181','Manage Conflicts in Time':'rgba(255,199,44,0.15)!color!#FFC72C','Reduce Vehicle Speeds':'rgba(56,161,105,0.15)!color!#68d391'};
+          const parts = (colors[s]||'rgba(128,90,213,0.15)!color!#b794f4').split('!color!');
+          return `<span class="ss-pill" style="background:${parts[0]};color:${parts[1]};border:1px solid ${parts[1]}40;"> ${s}</span>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+  const top = ((window._allResults||[]).slice()).sort((a,b)=>a.cmfNum-b.cmfNum).slice(0,8);
+  const hsipTable = document.getElementById('hsip-code-table');
+  if (top.length === 0) { hsipTable.innerHTML='<p style="color:var(--muted);font-size:13px;">Complete Steps 1–3 first.</p>'; return; }
+  hsipTable.innerHTML = `
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead><tr style="background:var(--rule);">
+        <th style="text-align:left;padding:9px 12px;color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;border:1px solid var(--rule);">Countermeasure</th>
+        <th style="padding:9px 12px;color:var(--gold);font-size:10px;text-transform:uppercase;border:1px solid var(--rule);">LRSM Code</th>
+        <th style="padding:9px 12px;color:var(--gold);font-size:10px;text-transform:uppercase;border:1px solid var(--rule);">Program</th>
+        <th style="padding:9px 12px;color:var(--gold);font-size:10px;text-transform:uppercase;border:1px solid var(--rule);">CRF</th>
+        <th style="padding:9px 12px;color:var(--gold);font-size:10px;text-transform:uppercase;border:1px solid var(--rule);">CMF</th>
+        <th style="padding:9px 12px;color:var(--gold);font-size:10px;text-transform:uppercase;border:1px solid var(--rule);">Cost</th>
+        <th style="padding:9px 12px;color:var(--gold);font-size:10px;text-transform:uppercase;border:1px solid var(--rule);">Addresses</th>
+      </tr></thead>
+      <tbody>${top.map(cm=>`
+        <tr style="border:1px solid var(--rule);">
+          <td style="padding:9px 12px;border:1px solid var(--rule);font-weight:600;color:var(--ink);">${cm.name}</td>
+          <td style="padding:9px 12px;border:1px solid var(--rule);text-align:center;"><code style="background:var(--rule);color:var(--accent-green);padding:2px 7px;border-radius:4px;font-size:11px;">${cm.lrsmCode}</code></td>
+          <td style="padding:9px 12px;border:1px solid var(--rule);text-align:center;font-size:10px;">
+            ${cm.fhwaPsc?'<span style="color:#63b3ed;font-weight:700;">🇺🇸</span> ':''}
+            ${cm.caltransLrsm?'<span style="color:#68d391;font-weight:700;"></span> ':''}
+            ${cm.ss4aEligible?'<span style="color:#c4b5fd;font-weight:700;"></span>':''}
+          </td>
+          <td style="padding:9px 12px;border:1px solid var(--rule);text-align:center;font-weight:700;color:${cm.cmfNum<=0.5?'#38A169':cm.cmfNum<=0.75?'#FFC72C':'#63b3ed'};">${Math.round((1-cm.cmfNum)*100)}%</td>
+          <td style="padding:9px 12px;border:1px solid var(--rule);text-align:center;color:var(--ink-soft);">${cm.cmfNum.toFixed(2)}</td>
+          <td style="padding:9px 12px;border:1px solid var(--rule);text-align:center;">${cm.cost==='low'?'<span style="color:#68d391;"> Low</span>':cm.cost==='med'?'<span style="color:#fbbf24;"> Med</span>':'<span style="color:#fc8181;"> High</span>'}</td>
+          <td style="padding:9px 12px;border:1px solid var(--rule);font-size:11px;color:var(--ink-soft);">${cm.crashTypes}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    <div style="margin-top:10px;font-size:11px;color:var(--muted);">CRF = Crash Reduction Factor · CMF = Crash Modification Factor · Lower CMF = more effective · Enter into HSIP Analyzer for B/C ratio</div>`;
+}
+
+function resetTool() {
+  clearSelection();
+  if (selectedLocation) {
+    document.getElementById('loc-'+selectedLocation).classList.remove('selected');
+    selectedLocation = null;
+  }
+  document.getElementById('next2-btn').disabled = true;
+  goToStep(1);
+}
+
+init();
+
+</script>
+
+<script src="site-blanket-disclosure.js" defer></script>
+</body>
+</html>

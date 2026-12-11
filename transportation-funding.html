@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How California Transportation Funding Works · TrafficGrants.ai</title>
+<meta name="description" content="A mechanistic guide to California transportation funding for local agency staff: federal, state, regional, and county programs and how a project moves from grant award to E-76 obligation.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://trafficgrants.ai/transportation-funding.html">
+<meta property="og:title" content="How California Transportation Funding Works · TrafficGrants.ai">
+<meta property="og:description" content="Federal, state, regional, and county transportation funding for California local agency staff. STIP, FTIP, OBAG, SS4A, E-76, and the rest.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   Transportation Funding Guide. Light Theme
+   Aligned with TrafficGrants.ai brand (about.html / ATP_Application_Pathway.html)
+   ===================================================================== */
+
+:root {
+  --navy:       #003F7F;
+  --gold:       #FFC72C;
+  --bg:         #faf8f3;
+  --paper:      #ffffff;
+  --ink:        #142037;
+  --ink-soft:   #3b4a66;
+  --muted:      #7a8497;
+  --rule:       #e8e2d1;
+  --rule-soft:  #f0ead9;
+
+  --surface:        #ffffff;
+  --surface-warm:   #fdfaf2;
+  --surface-tint:   #f4ecda;
+
+  --accent-blue:    #1d5fa6;
+  --accent-blue-bg: #e6effa;
+  --accent-teal:    #1d6e6e;
+  --accent-teal-bg: #e3f0ee;
+  --accent-purple:  #5e3a9a;
+  --accent-purple-bg: #ece5f5;
+  --accent-orange:  #b85d1e;
+  --accent-orange-bg: #f7e9dc;
+  --accent-green:   #2f7d4f;
+  --accent-green-bg: #e8f1eb;
+  --accent-red:     #a32a2a;
+  --accent-red-bg:  #f7e1e1;
+  --accent-yellow:  #8a6510;
+  --accent-yellow-bg: #faf2dc;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+body {
+  font-family:'DM Sans', system-ui, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:16px;
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 80% -10%, rgba(0,63,127,0.04), transparent 60%),
+    radial-gradient(ellipse 800px 400px at 0% 100%, rgba(255,199,44,0.05), transparent 60%);
+}
+::selection { background:var(--gold); color:var(--navy); }
+a { color:var(--navy); text-decoration:none; transition:color 0.18s; }
+a:hover { color:var(--ink); }
+
+/* SITE HEADER */
+.site-header {
+  position:sticky; top:0; z-index:50;
+  background:rgba(250,248,243,0.85);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.site-header-inner {
+  max-width:1400px; margin:0 auto; padding:18px 32px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.site-logo {
+  display:flex; align-items:baseline; gap:2px;
+  font-family:'DM Serif Display', serif;
+  color:var(--navy);
+  letter-spacing:-0.01em;
+  font-size:22px; line-height:1;
+}
+.site-logo .dot {
+  display:inline-block; width:7px; height:7px; border-radius:50%;
+  background:var(--gold); margin:0 1px 0 4px; transform:translateY(-1px);
+}
+.site-logo .ai { font-size:22px; color:var(--ink); font-style:italic; }
+.site-nav { display:flex; align-items:center; gap:28px; }
+.site-nav a {
+  font-size:13px; font-weight:500; color:var(--ink-soft);
+  letter-spacing:0.01em; padding:4px 0;
+  position:relative; transition:color 0.2s;
+}
+.site-nav a:hover { color:var(--navy); }
+.site-nav a.active { color:var(--navy); }
+.site-nav a.active::after {
+  content:''; position:absolute; left:0; right:0; bottom:-2px;
+  height:2px; background:var(--gold);
+}
+
+/* PAGE HERO */
+.page-hero {
+  max-width:1400px; margin:0 auto;
+  padding:56px 32px 32px;
+  border-bottom:1px solid var(--rule);
+}
+.page-hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--navy); font-weight:600;
+  margin-bottom:18px;
+}
+.page-hero-eyebrow::before {
+  content:''; display:inline-block; width:24px; height:2px; background:var(--gold);
+}
+.page-hero-title {
+  font-family:'DM Serif Display', serif;
+  font-size:clamp(2rem, 4vw, 2.8rem);
+  line-height:1.1;
+  color:var(--ink);
+  letter-spacing:-0.01em;
+  margin-bottom:14px;
+  max-width:900px;
+}
+.page-hero-sub {
+  font-size:16px; color:var(--ink-soft);
+  max-width:880px;
+  margin-bottom:28px;
+  line-height:1.65;
+}
+.page-hero-stats {
+  display:flex; flex-wrap:wrap; gap:0;
+  border-top:1px solid var(--rule);
+  margin-top:16px;
+}
+.page-hero-stat {
+  flex:1 1 180px; padding:18px 24px 18px 0;
+  border-right:1px solid var(--rule-soft);
+  min-width:0;
+}
+.page-hero-stat:last-child { border-right:none; }
+.page-hero-stat .val {
+  font-family:'DM Serif Display', serif;
+  font-size:26px; line-height:1.05;
+  color:var(--navy);
+  letter-spacing:-0.005em;
+}
+.page-hero-stat .lbl {
+  font-size:10.5px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:0.18em;
+  margin-top:6px; font-weight:600;
+}
+
+/* TAB BAR */
+.tab-bar {
+  background:rgba(250,248,243,0.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--rule);
+  padding:0 32px;
+  display:flex; gap:0;
+  overflow-x:auto;
+  position:sticky; top:60px; z-index:40;
+  max-width:1400px; margin:0 auto;
+}
+.tab-bar::-webkit-scrollbar { height:3px; }
+.tab-bar::-webkit-scrollbar-thumb { background:var(--rule); }
+.tab-btn {
+  padding:14px 18px;
+  font-size:13px; font-weight:600;
+  color:var(--muted);
+  cursor:pointer; border:none; background:none;
+  border-bottom:2px solid transparent;
+  transition:all 0.18s;
+  white-space:nowrap;
+  font-family:'DM Sans', sans-serif;
+  letter-spacing:0.01em;
+}
+.tab-btn:hover { color:var(--ink); background:var(--surface-warm); }
+.tab-btn.active { color:var(--navy); border-bottom-color:var(--gold); }
+
+/* CONTENT WRAP */
+.tf-sheet {
+  max-width:1400px; margin:0 auto;
+  padding:32px;
+}
+.tab-content { display:none; animation:fadeIn 0.25s ease-out; }
+.tab-content.active { display:block; }
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(4px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* SECTIONS */
+.sec { max-width:1100px; margin:0 auto 36px; }
+.sec:last-child { margin-bottom:0; }
+.sec .eyebrow {
+  display:inline-block;
+  font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--navy); font-weight:600;
+  margin-bottom:12px;
+  padding-bottom:6px;
+  border-bottom:2px solid var(--gold);
+}
+.sec-h {
+  font-family:'DM Serif Display', serif;
+  font-size:clamp(1.7rem, 3vw, 2.1rem);
+  line-height:1.2;
+  letter-spacing:-0.01em;
+  color:var(--ink);
+  margin-bottom:18px;
+  max-width:880px;
+}
+.sec-lead {
+  font-size:16px; line-height:1.7;
+  color:var(--ink-soft);
+  max-width:820px;
+  margin-bottom:24px;
+}
+.sec-lead strong, .sec p strong { color:var(--ink); font-weight:600; }
+.sec p { font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin-bottom:14px; max-width:820px; }
+.sec p:last-child { margin-bottom:0; }
+.sec ul, .sec ol { font-size:14.5px; line-height:1.75; color:var(--ink-soft); padding-left:22px; margin:8px 0 16px; max-width:820px; }
+.sec li { margin-bottom:5px; }
+.sub-hd {
+  font-family:'DM Serif Display', serif;
+  font-size:1.35rem; line-height:1.25;
+  color:var(--ink);
+  margin:32px 0 14px;
+  letter-spacing:-0.005em;
+  max-width:880px;
+}
+.sub-hd:first-child { margin-top:0; }
+
+/* BIG NUMBERS */
+.bignums {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:14px;
+  margin:24px 0 28px;
+}
+.bignum {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--navy);
+  border-radius:2px;
+  padding:18px 18px 16px;
+}
+.bn-n {
+  font-family:'DM Serif Display', serif;
+  font-size:30px; line-height:1.1;
+  color:var(--navy);
+  letter-spacing:-0.01em;
+}
+.bn-l {
+  font-size:13px; color:var(--ink);
+  margin-top:8px;
+  line-height:1.45;
+  font-weight:500;
+}
+.bn-s {
+  font-size:11px; color:var(--muted);
+  margin-top:6px;
+  letter-spacing:0.04em;
+  line-height:1.5;
+}
+
+/* TABLES */
+.tbl {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  margin:14px 0;
+}
+.tbl thead th {
+  background:var(--surface-warm);
+  color:var(--ink);
+  font-weight:600;
+  text-align:left;
+  padding:11px 14px;
+  border-bottom:1.5px solid var(--rule);
+  font-size:12px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+.tbl td {
+  padding:12px 14px;
+  border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;
+  color:var(--ink-soft);
+  line-height:1.55;
+}
+.tbl tbody tr:last-child td { border-bottom:none; }
+.tbl tbody tr:hover { background:var(--surface-warm); }
+.tbl td a { color:var(--navy); border-bottom:1px solid rgba(0,63,127,0.2); }
+.tbl td a:hover { border-bottom-color:var(--gold); }
+.table-wrap { overflow-x:auto; max-width:100%; }
+
+/* CALLOUTS */
+.callout {
+  display:flex; gap:0;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--navy);
+  border-radius:2px;
+  padding:18px 22px;
+  margin:18px 0;
+}
+.callout .ci { display:none; }  /* hide icon column entirely */
+.callout > div:last-child { flex:1; }
+.callout h4 {
+  font-size:13px; font-weight:700;
+  color:var(--ink);
+  margin-bottom:6px;
+  letter-spacing:0.02em;
+  text-transform:uppercase;
+}
+.callout p {
+  font-size:14px; line-height:1.7;
+  color:var(--ink-soft);
+  margin:0;
+}
+.callout p strong, .callout p em { color:var(--ink); font-style:normal; font-weight:600; }
+.callout.rule {
+  background:var(--accent-red-bg);
+  border-color:rgba(163,42,42,0.2);
+  border-left-color:var(--accent-red);
+}
+.callout.rule h4 { color:var(--accent-red); }
+.callout.warn {
+  background:var(--accent-orange-bg);
+  border-color:rgba(184,93,30,0.2);
+  border-left-color:var(--accent-orange);
+}
+.callout.warn h4 { color:var(--accent-orange); }
+.callout.info {
+  background:var(--accent-blue-bg);
+  border-color:rgba(29,95,166,0.2);
+  border-left-color:var(--accent-blue);
+}
+.callout.info h4 { color:var(--accent-blue); }
+
+/* PLAN CHAIN */
+.plan-chain {
+  display:flex; flex-direction:column; gap:0;
+  margin:18px 0 28px;
+  border-left:2px solid var(--rule);
+  padding-left:24px;
+  position:relative;
+}
+.pc-node {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  padding:16px 20px;
+  margin-bottom:14px;
+  position:relative;
+}
+.pc-node::before {
+  content:'';
+  position:absolute;
+  left:-31px; top:24px;
+  width:14px; height:14px;
+  background:var(--surface);
+  border:2px solid var(--navy);
+  border-radius:50%;
+}
+.pc-node.pc-active { border-left:3px solid var(--gold); }
+.pc-node.pc-active::before { background:var(--gold); border-color:var(--gold); }
+.pc-node.pc-gate { border-left:3px solid var(--accent-orange); }
+.pc-node.pc-gate::before { border-color:var(--accent-orange); }
+.pc-node.pc-end { border-left:3px solid var(--accent-green); }
+.pc-node.pc-end::before { background:var(--accent-green); border-color:var(--accent-green); }
+.pc-level {
+  font-size:11px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:0.14em;
+  font-weight:600; margin-bottom:6px;
+}
+.pc-name {
+  font-family:'DM Serif Display', serif;
+  font-size:18px; line-height:1.25;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+.pc-name a { color:var(--ink); border-bottom:1px solid rgba(20,32,55,0.18); }
+.pc-name a:hover { border-bottom-color:var(--gold); }
+.pc-detail {
+  font-size:13.5px; line-height:1.65;
+  color:var(--ink-soft);
+}
+
+/* RTIP BOX */
+.rtip-box {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  padding:24px 28px;
+  margin:18px 0 28px;
+}
+.rtip-box h3 {
+  font-family:'DM Serif Display', serif;
+  font-size:1.3rem; line-height:1.25;
+  color:var(--ink);
+  margin-bottom:12px;
+  letter-spacing:-0.005em;
+}
+.rtip-box > p {
+  font-size:14px; line-height:1.7;
+  color:var(--ink-soft);
+  margin-bottom:18px;
+}
+.rtip-steps { display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+.rs {
+  display:grid;
+  grid-template-columns:36px 1fr;
+  gap:14px;
+  align-items:start;
+  padding:12px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.rs:last-child { border-bottom:none; }
+.rs-n {
+  width:30px; height:30px;
+  background:var(--surface-tint);
+  color:var(--navy);
+  border:1px solid var(--rule);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Serif Display', serif;
+  font-weight:700;
+  font-size:14px;
+  flex-shrink:0;
+  margin-top:1px;
+}
+.rs-t {
+  font-size:13.5px; line-height:1.65;
+  color:var(--ink-soft);
+}
+.rs-t strong { color:var(--ink); font-weight:600; }
+
+/* CW (Countywide programs) GRID */
+.cw-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:14px;
+  margin:18px 0 28px;
+}
+.cw-card {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  padding:18px 22px;
+}
+.cw-card h4 {
+  font-family:'DM Serif Display', serif;
+  font-size:16px; line-height:1.3;
+  color:var(--ink);
+  margin-bottom:10px;
+  letter-spacing:-0.005em;
+}
+.cw-card p {
+  font-size:13.5px; line-height:1.65;
+  color:var(--ink-soft);
+  margin:0;
+}
+.cw-card.cw-must { border-left:3px solid var(--accent-red); }
+.cw-card.cw-strong { border-left:3px solid var(--accent-orange); }
+.cw-card.cw-helpful { border-left:3px solid var(--accent-yellow); }
+
+/* FLOW (federal money flow) */
+.flow {
+  display:flex; flex-direction:column; gap:0;
+  margin:18px 0 28px;
+}
+.fn {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--navy);
+  border-radius:2px;
+  padding:18px 22px;
+  margin-bottom:8px;
+}
+.fn1 { border-left-color:var(--accent-blue); }
+.fn2 { border-left-color:var(--accent-purple); }
+.fn3 { border-left-color:var(--accent-teal); }
+.fn4 { border-left-color:var(--accent-orange); }
+.fn5 { border-left-color:var(--accent-yellow); }
+.fn6 { border-left-color:var(--accent-green); }
+.fnl {
+  font-size:11px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:0.14em;
+  font-weight:600; margin-bottom:5px;
+}
+.fn h3 {
+  font-family:'DM Serif Display', serif;
+  font-size:18px; line-height:1.3;
+  color:var(--ink);
+  margin-bottom:8px;
+  letter-spacing:-0.005em;
+}
+.fn h3 a { color:var(--ink); border-bottom:1px solid rgba(20,32,55,0.18); }
+.fn h3 a:hover { border-bottom-color:var(--gold); }
+.fn p {
+  font-size:13.5px; line-height:1.65;
+  color:var(--ink-soft);
+  margin:0 0 10px;
+}
+.fp-wrap { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.fp {
+  display:inline-block;
+  padding:4px 10px;
+  background:var(--surface-warm);
+  border:1px solid var(--rule);
+  color:var(--ink-soft);
+  font-size:11.5px; font-weight:500;
+  letter-spacing:0.02em;
+  border-radius:2px;
+}
+.fa {
+  display:flex; align-items:center; gap:14px;
+  padding:8px 22px;
+  margin:0 0 4px;
+}
+.fa .fal {
+  width:2px; height:18px; background:var(--rule); flex-shrink:0;
+  margin-left:14px;
+}
+.fa .fat {
+  font-size:11.5px; color:var(--muted);
+  font-style:italic;
+  letter-spacing:0.01em;
+}
+
+/* GRID layouts */
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin:14px 0 22px; }
+
+/* CARDS (used for federal/state program listings) */
+.card {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  padding:18px 22px;
+}
+.card h4, .card .ct {
+  font-family:'DM Serif Display', serif;
+  font-size:16px; line-height:1.3;
+  color:var(--ink);
+  margin-bottom:8px;
+  letter-spacing:-0.005em;
+  display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+.card .ct a { color:var(--ink); border-bottom:1px solid rgba(20,32,55,0.18); }
+.card .ct a:hover { border-bottom-color:var(--gold); }
+.card p, .card .cd {
+  font-size:13.5px; line-height:1.65;
+  color:var(--ink-soft);
+  margin:0 0 8px;
+}
+.card .cd:last-child, .card p:last-child { margin-bottom:0; }
+.card .cs, .card .cr, .card .cb, .card .cf {
+  font-size:12.5px; color:var(--muted);
+  margin-top:6px;
+  line-height:1.55;
+}
+.card .cs strong, .card .cr strong, .card .cb strong, .card .cf strong {
+  color:var(--ink-soft); font-weight:600;
+}
+.card .cft, .card .csrc, .card .cs2 {
+  font-size:11.5px; color:var(--muted);
+  margin-top:6px;
+  letter-spacing:0.02em;
+}
+
+/* TAGS / BADGES */
+.tag {
+  display:inline-block;
+  padding:2px 9px;
+  border-radius:2px;
+  font-size:10px; font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  border:1px solid;
+  vertical-align:middle;
+}
+.tag.gold       { background:var(--surface-tint);     color:var(--navy);          border-color:var(--rule); }
+.tag.green, .stag.green   { background:var(--accent-green-bg);  color:var(--accent-green);  border-color:rgba(47,125,79,0.25); }
+.tag.blue, .stag.blue    { background:var(--accent-blue-bg);   color:var(--accent-blue);   border-color:rgba(29,95,166,0.25); }
+.tag.red, .stag.red     { background:var(--accent-red-bg);    color:var(--accent-red);    border-color:rgba(163,42,42,0.25); }
+.tag.orange, .stag.orange  { background:var(--accent-orange-bg); color:var(--accent-orange); border-color:rgba(184,93,30,0.25); }
+.tag.yellow, .stag.yellow  { background:var(--accent-yellow-bg); color:var(--accent-yellow); border-color:rgba(138,101,16,0.25); }
+.tag.purple, .stag.purple  { background:var(--accent-purple-bg); color:var(--accent-purple); border-color:rgba(94,58,154,0.25); }
+.tag.teal, .stag.teal    { background:var(--accent-teal-bg);   color:var(--accent-teal);   border-color:rgba(29,110,110,0.25); }
+.stag {
+  display:inline-block;
+  padding:2px 9px;
+  border-radius:2px;
+  font-size:10px; font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  border:1px solid;
+  vertical-align:middle;
+}
+
+/* TIMELINE (tl-*) */
+.tl, .tform {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:14px;
+  margin:18px 0 28px;
+}
+.tl-box, .tform > div, .tn, .to {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  padding:16px 18px;
+  border-top:3px solid var(--navy);
+}
+.tl-phase, .tn .tl-phase {
+  font-size:10.5px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:0.16em;
+  font-weight:600; margin-bottom:6px;
+}
+.tl-title, .tn .tl-title {
+  font-family:'DM Serif Display', serif;
+  font-size:15px; line-height:1.3;
+  color:var(--ink);
+  margin-bottom:8px;
+  letter-spacing:-0.005em;
+}
+.tl-desc, .tn .tl-desc {
+  font-size:12.5px; line-height:1.6;
+  color:var(--ink-soft);
+}
+
+/* SCALE / ACCORDION (acc-*) */
+.acc {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  margin:10px 0;
+}
+.acc-h {
+  padding:14px 18px;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:'DM Serif Display', serif;
+  font-size:16px;
+  color:var(--ink);
+  letter-spacing:-0.005em;
+  border-bottom:1px solid transparent;
+  transition:background 0.15s;
+}
+.acc-h:hover { background:var(--surface-warm); }
+.acc-h .ai {
+  width:14px; height:14px; flex-shrink:0;
+  position:relative;
+}
+.acc-h .ai::before, .acc-h .ai::after {
+  content:''; position:absolute; left:50%; top:50%;
+  background:var(--navy); transform:translate(-50%,-50%);
+  transition:transform 0.18s;
+}
+.acc-h .ai::before { width:10px; height:1.5px; }
+.acc-h .ai::after { width:1.5px; height:10px; }
+.acc-h .ai.open::after { transform:translate(-50%,-50%) scaleY(0); }
+.acc-b {
+  display:none;
+  padding:0 18px 18px;
+  font-size:13.5px;
+  color:var(--ink-soft);
+  line-height:1.7;
+}
+.acc-b.open { display:block; }
+.acc-b p { margin-bottom:10px; }
+.acc-b p:last-child { margin-bottom:0; }
+.acc-b a { color:var(--navy); border-bottom:1px solid rgba(0,63,127,0.2); }
+.acc-b a:hover { border-bottom-color:var(--gold); }
+
+/* ACCORDION LEFT/RIGHT layout (used inside .acc-h) */
+.acc-h .al {
+  flex:1 1 auto; min-width:0;
+  display:flex; flex-direction:column; gap:2px;
+}
+.acc-h .al h4 {
+  font-family:'DM Serif Display', serif;
+  font-size:16px; line-height:1.3;
+  color:var(--ink);
+  font-weight:normal;
+  letter-spacing:-0.005em;
+}
+.acc-h .al h4 a { color:var(--ink); border-bottom:1px solid rgba(20,32,55,0.18); }
+.acc-h .al h4 a:hover { border-bottom-color:var(--gold); }
+.acc-h .al .sub {
+  font-size:11.5px; color:var(--muted);
+  font-weight:500; letter-spacing:0.02em;
+}
+.acc-h .ar {
+  display:flex; align-items:center; gap:6px;
+  flex-wrap:wrap; justify-content:flex-end;
+}
+
+/* CC: county / source variant on .csrc */
+.csrc.cc {
+  font-style:italic;
+  color:var(--accent-blue);
+}
+
+/* IL: inline link variant (subtle) */
+a.il {
+  color:var(--ink-soft);
+  border-bottom:1px dotted var(--rule);
+}
+a.il:hover { color:var(--navy); border-bottom-color:var(--navy); }
+
+/* ON: active / highlighted state (used on .tl-box) */
+.tl-box.on {
+  background:var(--surface-tint);
+  border-color:var(--rule);
+  border-top-color:var(--gold);
+  box-shadow:0 1px 0 rgba(20,32,55,0.04);
+}
+.tl-box.on .tl-phase { color:var(--navy); }
+
+/* TAG COLOR VARIANTS (single-letter taxonomy from source) */
+/* Map: tc=county/local, tf=federal/formula, ts=state, tn=numeric/neutral, to=other,
+       tr=regional, tw=window/cycle date, tform=formula category */
+.tag.tc { background:var(--accent-purple-bg); color:var(--accent-purple); border-color:rgba(94,58,154,0.25); }
+.tag.tf { background:var(--accent-blue-bg);   color:var(--accent-blue);   border-color:rgba(29,95,166,0.25); }
+.tag.ts { background:var(--accent-green-bg);  color:var(--accent-green);  border-color:rgba(47,125,79,0.25); }
+.tag.tn { background:var(--surface-warm);     color:var(--ink-soft);      border-color:var(--rule); }
+.tag.to { background:var(--accent-orange-bg); color:var(--accent-orange); border-color:rgba(184,93,30,0.25); }
+.tag.tr { background:var(--accent-teal-bg);   color:var(--accent-teal);   border-color:rgba(29,110,110,0.25); }
+.tag.tw { background:var(--accent-yellow-bg); color:var(--accent-yellow); border-color:rgba(138,101,16,0.25); }
+.tag.tform { background:var(--surface-tint);  color:var(--navy);          border-color:var(--rule); }
+
+/* MISC inline */
+.highlight { background:var(--surface-tint); padding:1px 5px; border-radius:2px; }
+.warn { color:var(--accent-orange); font-weight:600; }
+.info { background:var(--accent-blue-bg); padding:1px 5px; border-radius:2px; color:var(--accent-blue); }
+.money { font-family:'DM Serif Display', serif; color:var(--navy); font-weight:normal; }
+.deadline { font-family:'DM Serif Display', serif; color:var(--accent-red); }
+
+/* STEP indicators (steps + step) */
+.steps { display:flex; flex-direction:column; gap:0; margin:14px 0 22px; }
+.step {
+  display:grid; grid-template-columns:36px 1fr;
+  gap:14px; align-items:start;
+  padding:12px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.step:last-child { border-bottom:none; }
+.step .sn {
+  width:30px; height:30px;
+  background:var(--surface-tint);
+  color:var(--navy);
+  border:1px solid var(--rule);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Serif Display', serif;
+  font-weight:700;
+  font-size:13px;
+  flex-shrink:0;
+}
+.step .sc { font-size:13.5px; line-height:1.65; color:var(--ink-soft); }
+.step .sc strong { color:var(--ink); font-weight:600; }
+.step .ss {
+  display:block;
+  font-size:11.5px; color:var(--muted);
+  margin-top:3px;
+  font-style:italic;
+}
+
+/* SR (sr*) supplementary rows */
+.sr { display:flex; flex-direction:column; gap:8px; margin:8px 0; }
+.sf, .sb { font-size:13px; color:var(--ink-soft); line-height:1.6; }
+
+/* SITE FOOTER */
+.site-footer {
+  border-top:1px solid var(--rule);
+  background:var(--bg);
+  padding:32px;
+  margin-top:48px;
+}
+.site-footer-inner {
+  max-width:1400px; margin:0 auto;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:16px;
+  font-size:12px; color:var(--muted);
+  letter-spacing:0.01em;
+}
+.site-footer-logo {
+  font-family:'DM Serif Display', serif;
+  font-size:14px; color:var(--navy);
+}
+.site-footer-logo .ai { font-style:italic; color:var(--ink-soft); }
+.site-footer-links { display:flex; gap:20px; }
+.site-footer-links a { color:var(--muted); }
+.site-footer-links a:hover { color:var(--navy); }
+
+/* RESPONSIVE */
+@media (max-width: 880px) {
+  .site-header-inner { padding:14px 20px; }
+  .site-nav { gap:18px; }
+  .page-hero { padding:36px 20px 24px; }
+  .page-hero-stat { padding:14px 16px 14px 0; }
+  .tab-bar { padding:0 16px; }
+  .tab-btn { padding:12px 14px; font-size:12px; }
+  .tf-sheet { padding:24px 20px; }
+  .site-footer { padding:24px 20px; }
+  .site-footer-inner { flex-direction:column; align-items:flex-start; }
+}
+@media (max-width: 480px) {
+  .site-nav a:not(.active) { display:none; }
+  .page-hero-title { font-size:1.8rem; }
+  .page-hero-stats { display:grid; grid-template-columns:1fr 1fr; }
+  .page-hero-stat { border-right:none; border-bottom:1px solid var(--rule-soft); }
+}
+
+/* PRINT */
+@media print {
+  .site-header, .tab-bar, .site-footer { display:none; }
+  .tab-content { display:block !important; page-break-after:always; }
+  body { background:#fff; }
+}
+/* === Dropdown nav (added by site assembly) === */
+.site-nav .has-dropdown { position:relative; }
+.dropdown-toggle {
+  background:none; border:0; cursor:pointer;
+  font-family:'DM Sans', sans-serif;
+  font-size:13px; font-weight:500;
+  color:var(--ink-soft);
+  letter-spacing:0.01em; padding:4px 0;
+  display:inline-flex; align-items:center; gap:4px;
+  transition:color 0.2s; position:relative;
+}
+.dropdown-toggle::after {
+  content:''; display:inline-block;
+  width:5px; height:5px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translateY(-2px);
+  margin-left:4px;
+}
+.dropdown-toggle:hover { color:var(--navy); }
+.dropdown-toggle.active { color:var(--navy); }
+.dropdown-toggle.active::before {
+  content:''; position:absolute;
+  left:0; right:14px; bottom:-2px;
+  height:2px; background:var(--gold);
+}
+.dropdown-menu {
+  position:absolute; top:100%; right:0;
+  min-width:240px; margin-top:8px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:2px; padding:6px;
+  box-shadow:0 8px 24px rgba(20,32,55,0.08);
+  opacity:0; visibility:hidden;
+  transform:translateY(-4px);
+  transition:opacity 0.15s, transform 0.15s, visibility 0.15s;
+  z-index:60; list-style:none;
+}
+.has-dropdown:hover .dropdown-menu,
+.has-dropdown:focus-within .dropdown-menu,
+.dropdown-menu:hover {
+  opacity:1; visibility:visible; transform:translateY(0);
+}
+.dropdown-menu a {
+  display:block; padding:8px 12px;
+  font-size:13px; color:var(--ink-soft);
+  border-radius:2px; letter-spacing:0.01em;
+  transition:all 0.12s;
+}
+.dropdown-menu a:hover { background:var(--surface-warm); color:var(--navy); }
+.dropdown-menu a.active { background:var(--surface-tint); color:var(--navy); font-weight:600; }
+.dropdown-menu a::after { content:none; }
+@media (max-width: 880px) { .has-dropdown { display:none; } }
+
+/* === Breadcrumb === */
+.breadcrumb {
+  max-width:1600px; margin:0 auto;
+  padding:14px 32px 0;
+  font-size:12px; color:var(--muted);
+  letter-spacing:0.02em;
+}
+.breadcrumb a {
+  color:var(--ink-soft);
+  border-bottom:1px dotted var(--rule);
+  padding-bottom:1px;
+}
+.breadcrumb a:hover { color:var(--navy); border-bottom-style:solid; }
+.breadcrumb .sep { color:var(--rule); margin:0 8px; user-select:none; }
+.breadcrumb .current { color:var(--ink); font-weight:500; }
+@media (max-width: 880px) { .breadcrumb { padding:10px 20px 0; } }
+
+/* === Related tools block === */
+.related-tools {
+  max-width:1600px; margin:48px auto 0;
+  padding:32px;
+  border-top:1px solid var(--rule);
+}
+.related-tools-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--navy); font-weight:600; margin-bottom:18px;
+}
+.related-tools-eyebrow::before {
+  content:''; display:inline-block;
+  width:18px; height:2px; background:var(--gold);
+}
+.related-tools h2 {
+  font-family:'DM Serif Display', serif;
+  font-size:1.4rem; line-height:1.2;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:18px;
+}
+.related-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:14px;
+}
+.related-card {
+  display:block;
+  padding:18px 22px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  transition:all 0.18s;
+  text-decoration:none;
+}
+.related-card:hover {
+  border-color:var(--navy);
+  box-shadow:0 2px 8px rgba(20,32,55,0.06);
+  transform:translateY(-1px);
+}
+.related-card-eyebrow {
+  font-size:10.5px; font-weight:700;
+  letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:6px;
+}
+.related-card-title {
+  font-family:'DM Serif Display', serif;
+  font-size:16px; line-height:1.25;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:6px;
+}
+.related-card-desc {
+  font-size:13px; color:var(--ink-soft);
+  line-height:1.55;
+}
+.related-card-arrow {
+  display:inline-block; margin-top:10px;
+  font-size:12px; color:var(--navy);
+  font-weight:600; letter-spacing:0.02em;
+}
+.related-card:hover .related-card-arrow { color:var(--ink); }
+@media (max-width: 880px) {
+  .related-tools { padding:24px 20px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ─── UNIFIED SITE HEADER (TrafficGrants.ai) ─── -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
+      TrafficGrants<span class="dot"></span><span class="ai">ai</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="about.html">About</a>
+      <a href="index.html#active-grants">Active Grants</a>
+      <a href="transportation-funding.html" class="active">Transportation Funding</a>
+      <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">Tools</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="countermeasure-selectorv2.html" role="menuitem">Countermeasure Selector</a></li>
+          <li><a href="traffic-calming-program-tool.html" role="menuitem">Traffic Calming</a></li>
+        </ul>
+      </div>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">Grant Intelligence</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="ATP_Application_Pathway.html" role="menuitem">ATP Application Pathway</a></li>
+          <li><a href="atp-intelligence-module.html" role="menuitem">ATP Intelligence Module</a></li>
+          <li><a href="ss4a-intelligence-module.html" role="menuitem">SS4A Intelligence Module</a></li>
+          <li><a href="hsip-intelligence-module.html" role="menuitem">HSIP Intelligence Module</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-eyebrow">A Reference Guide</div>
+  <h1 class="page-hero-title">How California transportation funding actually works.</h1>
+  <p class="page-hero-sub">A mechanistic walkthrough of the five layers of government, the planning documents, the programs, and the path a project travels from grant award to E-76 obligation. Written for local agency staff who need to know which strings come attached to which dollar.</p>
+  <div class="page-hero-stats">
+    <div class="page-hero-stat">
+      <div class="val">5</div>
+      <div class="lbl">Funding layers</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">STIP</div>
+      <div class="lbl">State program cycle</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">FTIP</div>
+      <div class="lbl">Regional listing gate</div>
+    </div>
+    <div class="page-hero-stat">
+      <div class="val">E-76</div>
+      <div class="lbl">Federal obligation</div>
+    </div>
+  </div>
+</section>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html">Home</a><span class="sep">/</span><span class="current">Transportation Funding</span>
+</nav>
+
+<!-- TAB BAR -->
+<nav class="tab-bar" id="tabs" aria-label="Guide sections">
+  <button type="button" class="tab-btn active" onclick="show('overview',this)">Overview</button>
+  <button type="button" class="tab-btn" onclick="show('federal',this)">Federal Programs</button>
+  <button type="button" class="tab-btn" onclick="show('state',this)">State Programs</button>
+  <button type="button" class="tab-btn" onclick="show('regional',this)">Regional / MTC</button>
+  <button type="button" class="tab-btn" onclick="show('cma',this)">County CMAs &amp; Plans</button>
+  <button type="button" class="tab-btn" onclick="show('flow',this)">How Money Flows</button>
+  <button type="button" class="tab-btn" onclick="show('stip',this)">STIP &amp; TIP</button>
+  <button type="button" class="tab-btn" onclick="show('delivery',this)">E-76 &amp; Delivery</button>
+</nav>
+
+<div class="tf-sheet">
+
+<!-- ══════════ OVERVIEW ══════════ -->
+<div class="tab-content active" id="tab-overview">
+<div class="sec">
+  <div class="eyebrow">The Big Picture</div>
+  <h2 class="sec-h">Five Layers of Government, One Project</h2>
+  <p class="sec-lead">Transportation funding flows through five distinct layers before reaching a local agency project. Each layer adds rules, timelines, and compliance requirements. The layer a dollar came from determines what strings are attached: federal strings (DBE, Davis-Bacon, NEPA, E-76), state strings (CTC allocation, CEQA, Caltrans oversight), or none at all (local sales tax).</p>
+
+  <div class="bignums">
+    <div class="bignum"><div class="bn-n">$55.7B</div><div class="bn-l">FY2025 federal highway apportionment nationally</div><div class="bn-s">IIJA/BIL · ~$4.4B to California</div></div>
+    <div class="bignum" ><div class="bn-n">~$5B</div><div class="bn-l">Annual SB 1 new state transportation revenue</div><div class="bn-s">Gas tax + vehicle reg fee · Since 2017</div></div>
+    <div class="bignum" ><div class="bn-n">$820M</div><div class="bn-l">Bay Area OBAG 4 total, FFY27–30</div><div class="bn-s">MTC · Adopted Jan 2026</div></div>
+    <div class="bignum" ><div class="bn-n">~$95M</div><div class="bn-l">New Bay Area STIP capacity, 2026 cycle</div><div class="bn-s">MTC RTIP · Dec 2025</div></div>
+    <div class="bignum" ><div class="bn-n">$300M</div><div class="bn-l">HSIP Cycle 12 statewide (288 projects)</div><div class="bn-s">Caltrans DLA · Feb 2025</div></div>
+    <div class="bignum" ><div class="bn-n">$1B</div><div class="bn-l">SS4A annual funding, FY22–26</div><div class="bn-s">USDOT direct to city</div></div>
+  </div>
+
+  <div style="overflow-x:auto;">
+  <table class="tbl">
+    <thead><tr><th>Layer</th><th>Institution</th><th>What It Does</th><th>Key Programs</th><th>How City Accesses</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Federal</td><td><a href="https://www.fhwa.dot.gov" target="_blank">FHWA</a> / <a href="https://www.transit.dot.gov" target="_blank">FTA</a> / <a href="https://www.nhtsa.gov" target="_blank">NHTSA</a></td><td>Authorizes, apportions, and awards competitive grants. Sets all compliance rules (DBE, Buy America, Davis-Bacon, NEPA).</td><td>NHPP, STBG, HSIP, CMAQ, SS4A, BUILD, INFRA, PROTECT, CRP, ATTAIN</td><td>Formula: via Caltrans/MTC/CMA. Competitive: direct Grants.gov application</td></tr>
+      <tr><td>2 · State</td><td><a href="https://catc.ca.gov" target="_blank">CTC</a> / <a href="https://dot.ca.gov" target="_blank">Caltrans</a> / <a href="https://www.ots.ca.gov" target="_blank">OTS</a></td><td>Administers federal passthrough and state programs. CTC allocates capital funds by formal vote. Caltrans processes E-76 and manages delivery oversight.</td><td>STIP, SHOPP, ATP, HSIP (admin), SB 1 programs, OTS grants, STPG</td><td>Competitive grants via Caltrans NOFA + CTC adoption. LSRP: direct monthly State Controller deposit.</td></tr>
+      <tr><td>3 · Regional MPO</td><td><a href="https://mtc.ca.gov" target="_blank">MTC</a></td><td>Suballocates federal formula funds, maintains the FTIP, adopts the RTP (Plan Bay Area), manages regional competitive programs.</td><td>OBAG 4, ATP MPO, TDA Art. 3, TPI, CARE, STIP RTIP</td><td>Via CMA (formula suballocation) or direct MTC application</td></tr>
+      <tr><td>4 · County CMA</td><td><a href="https://ccta.net" target="_blank">CCTA</a>, <a href="https://www.alamedactc.org" target="_blank">ACTC</a>, <a href="https://www.vta.org" target="_blank">VTA</a>, others</td><td>Sub-programs OBAG/RSTP/CMAQ; administers local sales tax; compiles STIP nominations; maintains Countywide Transportation Plan and Comprehensive Transportation Project List; serves as FTIP gateway for city projects.</td><td>RSTP, CMAQ, OBAG county share, Measure J/BB, TFCA, TDA Art. 3, STIP nominations</td><td>CMA call for projects (periodic). RSTP: annual coordination. Sales tax: separate cycle.</td></tr>
+      <tr><td>5 · Local Agency</td><td>City / County</td><td>Project sponsor, grant applicant, and delivery agency. Projects must appear in both the CMA/county plans and the FTIP before federal funds can be obligated.</td><td>All above as recipient</td><td>Apply → Award → FTIP listing → E-76 → Procure → Build → Invoice → Reimburse</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout rule">
+    <div><h4>The One Rule That Cannot Be Broken</h4>
+    <p>Never incur a cost you expect to be reimbursed with federal funds before the E-76 authorization date. Pre-authorization costs are permanently ineligible: no exceptions, no retroactive authorization. See the <strong>E-76 & Delivery</strong> tab for the complete sequence.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ FEDERAL ══════════ -->
+<div class="tab-content" id="tab-federal">
+<div class="sec">
+  <div class="eyebrow">Layer 1 · Federal Programs</div>
+  <h2 class="sec-h">Federal Programs: FHWA / FTA / NHTSA</h2>
+  <p class="sec-lead">Federal transportation money arrives in two forms: <strong>formula apportionments</strong> distributed to states annually by statutory formula (predictable, lower overhead, but require FTIP listing and E-76), and <strong>discretionary grants</strong> awarded through competitive NOFOs, often direct to local agencies, with larger award sizes and higher compliance overhead. Both require FTIP listing before any costs can be incurred.</p>
+
+  <h3 class="sub-hd">Formula Programs: Apportioned to California Every Fiscal Year</h3>
+  <div class="grid">
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">FHWA · Formula · 23 U.S.C. §119</div>
+      <div class="ct"><a href="https://www.fhwa.dot.gov/specialfunding/nhpp/" target="_blank">National Highway Performance Program (NHPP)</a></div>
+      <div class="cd">Largest federal highway program (~$29.6B/yr nationally, ~$1.9B to CA). Funds the National Highway System: interstates, US routes, and major state routes. Primarily Caltrans-delivered. Local agencies access when their project is on an NHS-designated route. Administered via <a href="https://dot.ca.gov/programs/local-assistance" target="_blank">Caltrans Local Assistance</a>.</div>
+    </div><div class="cft"><span class="tag tf">Formula</span><span class="tag tn">~$1.9B CA/yr</span><span class="tag tn">80/20</span><span class="tag tn">NHS routes</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">FHWA · Formula · Suballocated to MPO/CMA</div>
+      <div class="ct"><a href="https://www.fhwa.dot.gov/specialfunding/stp/" target="_blank">Surface Transportation Block Grant (STBG → RSTP)</a></div>
+      <div class="cd">Most flexible federal program. Suballocated by <a href="https://mtc.ca.gov" target="_blank">MTC</a> to CMAs as the Regional Surface Transportation Program (RSTP). Cities receive an annual formula allocation: no competitive application. Eligible for nearly anything: local streets, transit, bike/ped, ITS, planning. Coordinate with your CMA to program projects into the <a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP</a>.</div>
+    </div><div class="cft"><span class="tag tf">Formula</span><span class="tag tn">~$1.1B CA/yr</span><span class="tag tn">88.53/11.47</span><span class="tag tform">Via CMA: no competition</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">FHWA → Caltrans · Biennial Call for Projects</div>
+      <div class="ct"><a href="https://dot.ca.gov/programs/local-assistance/fed-and-state-programs/highway-safety-improvement-program" target="_blank">Highway Safety Improvement Program (HSIP)</a></div>
+      <div class="cd">Formula safety funds for infrastructure on all public roads, administered by <a href="https://dot.ca.gov/programs/local-assistance/fed-and-state-programs/highway-safety-improvement-program/calls-for-projects-hsip-ssarp" target="_blank">Caltrans Division of Local Assistance</a>. Scored primarily on BCR, crash data, and alignment with the <a href="https://dot.ca.gov/programs/safety-programs/shsp" target="_blank">SHSP</a>. Cycle 12: 288 projects, $299.6M awarded statewide. Cycle 13 closed Nov 2, 2026 (441 applications requesting $670M; awards expected March–April 2027). An adopted CSAP qualifies as the required Local Road Safety Plan equivalent.</div>
+    </div><div class="cft"><span class="tag tf">Formula + Competitive</span><span class="tag tn">~$300M/cycle</span><span class="tag tn">90/10</span><span class="tag tw">Cy13 Closed · Awards Spr 2027</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">FHWA · Formula · Nonattainment Areas</div>
+      <div class="ct"><a href="https://www.fhwa.dot.gov/environment/air_quality/cmaq/" target="_blank">Congestion Mitigation &amp; Air Quality (CMAQ)</a></div>
+      <div class="cd">Formula funds for projects that reduce transportation emissions in EPA nonattainment and maintenance areas: the Bay Area qualifies on both ozone and PM2.5. FHWA apportions to Caltrans → <a href="https://mtc.ca.gov" target="_blank">MTC</a> → CMA call for projects. Applications must demonstrate quantified air quality benefit (tons/day NOx, ROG, PM2.5). Eligible: adaptive signals, transit, bike/ped, TDM, EV charging.</div>
+    </div><div class="cft"><span class="tag tf">Formula</span><span class="tag tn">~$320M CA/yr</span><span class="tag tn">80/20</span><span class="tag tform">Via MTC → CMA</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">FHWA · Formula · New under IIJA</div>
+      <div class="ct"><a href="https://www.fhwa.dot.gov/environment/carbon_reduction_program/" target="_blank">Carbon Reduction Program (CRP)</a></div>
+      <div class="cd">New IIJA formula program for projects reducing carbon emissions from the transportation sector. California must maintain an adopted <a href="https://dot.ca.gov/programs/transportation-planning/office-of-smart-mobility-climate-change/carbon-reduction-strategy" target="_blank">statewide Carbon Reduction Strategy</a>. Suballocated to MPOs and CMAs. Eligible: signal optimization, active transportation, transit, car-sharing, TDM, EV infrastructure.</div>
+    </div><div class="cft"><span class="tag tf">Formula</span><span class="tag tn">~$180M CA/yr</span><span class="tag tn">80/20</span><span class="tag tform">Via MTC → CMA</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">FHWA · Formula · New under IIJA</div>
+      <div class="ct"><a href="https://www.fhwa.dot.gov/environment/protect/" target="_blank">PROTECT Formula Program</a></div>
+      <div class="cd">Formula resilience funds for climate adaptation of surface transportation: raising bridges, improving drainage, culvert replacement, flood mitigation, wildfire risk reduction. Suballocated through Caltrans and MPOs. Separate from the competitive PROTECT Discretionary grant, though both are funded under IIJA.</div>
+    </div><div class="cft"><span class="tag tf">Formula</span><span class="tag tn">~$80M CA/yr</span><span class="tag tn">80/20</span><span class="tag tform">Via Caltrans/MPO</span></div></div>
+
+  </div>
+
+  <h3 class="sub-hd">Discretionary Grants: National Competition, Often Direct to City</h3>
+  <div class="grid">
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">USDOT · Direct to City · IIJA 5-Yr Program</div>
+      <div class="ct"><a href="https://www.transportation.gov/grants/SS4A" target="_blank">Safe Streets &amp; Roads for All (SS4A)</a></div>
+      <div class="cd">Planning ($100K–$5M) and Implementation ($2M–$25M) grants tied to a Comprehensive Safety Action Plan (CSAP). USDOT awards directly: no state intermediary. Must list project in the <a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP</a> post-award. On Oct 30, 2026, USDOT announced $1.013B across 297 FY2026 awards (100 Implementation [$683.7M] + 197 Planning/Demo [$329.3M]; 12 in CA for $31.7M), completing $4.93B across 2,661 awards (FY22–26). Future rounds await Congressional reauthorization.</div>
+    </div><div class="cft"><span class="tag tf">Competitive · Direct</span><span class="tag tn">$4.93B (FY22–26)</span><span class="tag tn">80/20</span><span class="tag tw">FY26 Awarded Oct 30 · Reauth Pending</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">USDOT · Direct · Annual NOFO (formerly RAISE)</div>
+      <div class="ct"><a href="https://www.transportation.gov/BUILDgrants" target="_blank">BUILD Grants (formerly RAISE)</a></div>
+      <div class="cd">Capital and planning grants for multimodal projects with significant local or regional impact. Urban capital: $5M–$25M; rural: $1M–$25M. FY2026 awarded $1.73B across 127 projects on July 7, 2026. <strong>FY2027 NOFO released Nov 30, 2026 ($145M initial CR, up to ~$1.5B under full FY27 appropriations) — applications due February 28, 2027.</strong></div>
+    </div><div class="cft"><span class="tag tf">Competitive · Direct</span><span class="tag tn">$145M–$1.5B FY27</span><span class="tag tn">80/20 (100% rural/HDC)</span><span class="tag to">Open · Due Feb 28, 2027</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">USDOT/FHWA · MPDG Discretionary</div>
+      <div class="ct"><a href="https://www.transportation.gov/grants/infra-grant-program" target="_blank">INFRA / Mega / Rural (MPDG)</a></div>
+      <div class="cd">Nationally significant freight/highway (INFRA), large complex ($500M+ Mega), and Rural surface transportation grants. Benefit-cost analysis required; Caltrans acts as pass-through via <a href="https://dot.ca.gov/programs/local-assistance/fed-and-state-programs/mpdg" target="_blank">Sub-recipient Agreement</a>. FY2026 INFRA closed July 2026 and awarded $626.7M across 26 projects in Oct 2026 ($426.7M Track 1 highway/freight incl. $25M LA Metro SR-71 + $200M Track 2 truck parking). Watch for 2027 NOFO.</div>
+    </div><div class="cft"><span class="tag tf">Competitive · Direct</span><span class="tag tn">$626.7M FY26 INFRA</span><span class="tag tn">60–80% federal</span><span class="tag tw">FY26 Awarded Oct 2026</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">FHWA · Competitive · Periodic NOFO</div>
+      <div class="ct"><a href="https://www.fhwa.dot.gov/environment/protect/" target="_blank">PROTECT Discretionary Grant</a></div>
+      <div class="cd">Competitive resilience grants separate from the formula PROTECT allocation for projects addressing extreme weather, flooding, and natural disaster risk. FHWA re-released the FY2024–2026 NOFO on August 27, 2026 for up to $787M; applications closed October 9, 2026 and award announcements are pending.</div>
+    </div><div class="cft"><span class="tag tf">Competitive · Direct</span><span class="tag tn">Up to $787M</span><span class="tag tn">80/20</span><span class="tag tw">Closed Oct 9 · Awards 2027</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">FHWA · Competitive · Periodic NOFO (Renamed ATTAIN under IIJA)</div>
+      <div class="ct"><a href="https://highways.dot.gov/iija/fact-sheets/advanced-transportation-technologies-and-innovation" target="_blank">ATTAIN: Advanced Transportation Technologies &amp; Innovation</a></div>
+      <div class="cd">Formerly called ATCMTD: renamed ATTAIN under IIJA. Competitive grants for large-scale deployment of advanced transportation technologies: adaptive signal control, connected/automated vehicle infrastructure (C-V2X), TMC upgrades, AI traffic management, ATSPM data systems. Requires <strong>50% local match</strong>. FY25–26 $120M round closed Sept 2026; check <a href="https://ops.fhwa.dot.gov/" target="_blank">FHWA Office of Operations</a> for next NOFO.</div>
+    </div><div class="cft"><span class="tag tf">Competitive · Direct</span><span class="tag tn">~$60M/yr</span><span class="tag tn">50/50 match</span><span class="tag tw">FY25–26 Closed · Watch 2027</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">FHWA · Competitive · Periodic NOFO</div>
+      <div class="ct"><a href="https://www.fhwa.dot.gov/bridge/bip.cfm" target="_blank">Bridge Investment Program (BIP)</a></div>
+      <div class="cd">Competitive grants to reduce the number of bridges in poor or at-risk condition. Local agencies are eligible as direct recipients: a notable change from prior bridge programs. Focused on repair, rehabilitation, or replacement of existing bridges on public roads. Separate from the Bridge Formula Program (which flows through Caltrans). FY26 round closed summer 2026.</div>
+    </div><div class="cft"><span class="tag tf">Competitive</span><span class="tag tn">~$300M+/yr</span><span class="tag tn">80/20</span><span class="tag tw">Check FHWA</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">USDOT · Competitive · New under IIJA</div>
+      <div class="ct"><a href="https://www.transportation.gov/grants/reconnecting-communities" target="_blank">Reconnecting Communities &amp; Neighborhoods (RCN)</a></div>
+      <div class="cd">Grants to reconnect communities physically divided by past highway or transportation infrastructure. Planning grants (up to $2M) and capital grants ($5M–$30M). Projects may involve removing, retrofitting, or capping barrier infrastructure, improving cross-barrier access, and prioritizing historically underserved communities. Watch <a href="https://www.grants.gov" target="_blank">Grants.gov</a> and reauthorization bills.</div>
+    </div><div class="cft"><span class="tag tf">Competitive · Direct</span><span class="tag tn">~$200M/yr</span><span class="tag tn">80/20</span><span class="tag tw">Periodic NOFO</span></div></div>
+
+    <div class="card"><div class="cs sf"></div><div class="cb">
+      <div class="csrc cf">NHTSA → California OTS · Annual NOFA</div>
+      <div class="ct"><a href="https://www.ots.ca.gov/grants/" target="_blank">OTS Grants: Section 402 / Section 405</a></div>
+      <div class="cd">NHTSA behavioral safety programs administered by California's <a href="https://www.ots.ca.gov" target="_blank">Office of Traffic Safety</a>. §402: DUI, speed, distracted driving enforcement and education. §405 covers impaired driving (405d), occupant protection (405b), traffic records (405c), motorcycles (405f), and pedestrian/cyclist safety (405h). 100% federal, no match. <strong>FFY2028 call opened Dec 1, 2026 in GEMS — applications due January 31, 2027.</strong></div>
+    </div><div class="cft"><span class="tag tf">NHTSA → OTS</span><span class="tag tn">~$120M CA/yr</span><span class="tag tn">100% federal</span><span class="tag to">Open · Due Jan 31, 2027</span></div></div>
+
+  </div>
+</div>
+</div>
+
+<!-- ══════════ STATE ══════════ -->
+<div class="tab-content" id="tab-state">
+<div class="sec">
+  <div class="eyebrow">Layer 2 · State Programs</div>
+  <h2 class="sec-h">State Programs: CTC / Caltrans / OTS / CalSTA</h2>
+  <p class="sec-lead">Two institutions control state transportation capital funding with distinct but complementary roles. <a class="il" href="https://catc.ca.gov" target="_blank">CTC</a> programs and formally allocates funds through bimonthly votes: without a CTC allocation, no state funds can be spent. <a class="il" href="https://dot.ca.gov" target="_blank">Caltrans</a> administers programs day-to-day, processes E-76 authorizations, and provides delivery oversight. Both are required for most capital projects; missing either step stops the money.</p>
+
+  <h3 class="sub-hd">CTC Capital Programs</h3>
+
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">
+      <div class="al"><h4><a href="https://catc.ca.gov/programs/state-transportation-improvement-program" target="_blank" onclick="event.stopPropagation()">State Transportation Improvement Program (STIP)</a></h4><div class="sub">CTC · Biennial 5-year capital program · State + Federal funds blended</div></div>
+      <div class="ar"><span class="tag ts">State + Federal</span><span class="tag tn">~$3B/5yr cycle</span><span class="tag tw">2026 STIP Adopted · 2028 Next</span><span class="ai"></span></div>
+    </div>
+    <div class="acc-b">
+      <p>The STIP is CTC's biennial 5-year capital program, blending state gas tax (Transportation Investment Fund), SB 1 revenue (RMRA), and federal STBG funds. The 75% regional share is distributed to counties by formula through CMAs and RTIPs; the 25% interregional share (ITIP) is controlled by Caltrans for state highway or intercity projects.</p>
+      <p><strong>Path to entry:</strong> Complete a <a href="https://dot.ca.gov/programs/local-assistance/guidelines-and-procedures/project-study-report" target="_blank">Project Study Report (PSR)</a> → CMA nomination (Sept–Oct of odd years) → CMA submits to MTC → <a href="https://mtc.ca.gov/funding/state-funding/state-transportation-improvement-program-stip" target="_blank">MTC adopts Bay Area RTIP</a> (December) → <a href="https://catc.ca.gov" target="_blank">CTC</a> holds hearings and adopts STIP (March of even years) → submit Allocation Request per phase → CTC votes → E-76 if federal funds are included.</p>
+      <p><strong>2026 STIP:</strong> MTC adopted the 2026 RTIP in December 2025 (~$95M new Bay Area capacity) and CTC adopted the 2026 STIP in March 2026. County nominations for the 2028 STIP begin Fall 2027. See the <strong>STIP &amp; TIP</strong> tab for the complete cycle timeline.</p>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">
+      <div class="al"><h4><a href="https://catc.ca.gov/programs/shopp" target="_blank" onclick="event.stopPropagation()">SHOPP: State Highway Operation &amp; Protection Program</a></h4><div class="sub">CTC · Biennial · Caltrans-delivered · State Hwy System only</div></div>
+      <div class="ar"><span class="tag ts">Caltrans-Delivered</span><span class="tag tn">$21.2B+ 4-Yr</span><span class="ai"></span></div>
+    </div>
+    <div class="acc-b">
+      <p>SHOPP funds maintenance and protection of the state-owned highway system. Local agencies do not apply: Caltrans selects projects based on asset condition data and submits to CTC for adoption. <strong>Local agency relevance:</strong> (1) Advocate to your <a href="https://dot.ca.gov/caltrans-near-me" target="_blank">Caltrans District</a> for SHOPP attention on state routes through your city. (2) Contribute local funds via a Financial Contribution Only (FCO) mechanism to have Caltrans-delivered SHOPP work incorporate local needs. (3) Understand SHOPP project schedules when your projects involve state highway intersections or connections: SHOPP construction windows can create or eliminate opportunities for coordination.</p>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">
+      <div class="al"><h4><a href="https://dot.ca.gov/programs/local-assistance/fed-and-state-programs/active-transportation-program" target="_blank" onclick="event.stopPropagation()">Active Transportation Program (ATP)</a></h4><div class="sub">Caltrans / CTC · Biennial Competitive · Federal TAP + SB 1 RMRA + SHA</div></div>
+      <div class="ar"><span class="tag ts">State + Fed TAP</span><span class="tag tn">$619.3M (Cycle 8)</span><span class="tag tn">No match required</span><span class="tag tw">Cy8 SW/SUR Adopted Dec 2026</span><span class="ai"></span></div>
+    </div>
+    <div class="acc-b">
+      <p>ATP is California's consolidated program for biking, walking, Safe Routes to School, and multimodal infrastructure. Funded by federal TAP, SB 1 RMRA, and State Highway Account revenues. Administered by <a href="https://dot.ca.gov/programs/local-assistance/fed-and-state-programs/active-transportation-program" target="_blank">Caltrans</a> and programmed/allocated by <a href="https://catc.ca.gov/programs/active-transportation-program" target="_blank">CTC</a>.</p>
+      <p><strong>Three statutory competition tiers (Cycle 8 = $619.32M across FY27-28 to FY30-31):</strong></p>
+      <ul>
+        <li><strong>Statewide (50% — $309.66M):</strong> Adopted Dec 3, 2026 (Res. G-26-75): 22 projects funded out of 317 apps ($2.9B requested) with a <strong>94-point cutoff</strong> (100% benefiting <a href="https://oehha.ca.gov/calenviroscreen" target="_blank">Disadvantaged Communities</a>, incl. $77.1M across SFCTA, OakDOT, and Alameda CTC).</li>
+        <li><strong>Large MPO (40% — $247.73M; MTC = $53.04M):</strong> Unprogrammed Cycle 8 applications in the 10 largest MPOs compete regionally (<a href="https://mtc.ca.gov/funding/state-funding/active-transportation-program-atp" target="_blank">MTC scores Bay Area projects</a>); CTC MPO adoption scheduled for <strong>June 2027</strong>.</li>
+        <li><strong>Small Urban &amp; Rural (10% — $61.93M):</strong> Adopted Dec 3, 2026: 4 projects funded with a <strong>93-point cutoff</strong> (100% DAC).</li>
+      </ul>
+      <p>Showing local match improves score on Large/Medium applications (up to 5 pts) but is not required statewide. Cycle 9 call expected Spring 2028.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-hd">SB 1 Programs: Road Repair &amp; Accountability Act (2017)</h3>
+  <p style="font-size:.86rem;color:var(--muted);margin-bottom:16px;max-width:760px;">SB 1 generates ~$5B/year in new state transportation revenue from the gas excise tax, vehicle registration fees, and diesel taxes. It created or expanded six programs through <a class="il" href="https://catc.ca.gov/programs/sb1" target="_blank">CTC</a>. LSRP is the only one that bypasses CTC entirely: deposited directly by the State Controller into city accounts monthly with no programming step required.</p>
+
+  <div class="grid">
+    <div class="card"><div class="cs ss"></div><div class="cb">
+      <div class="csrc cs2">State Controller · Direct Formula · No Application</div>
+      <div class="ct"><a href="https://catc.ca.gov/programs/sb1/local-streets-roads-program" target="_blank">SB 1 Local Streets &amp; Roads Program (LSRP)</a></div>
+      <div class="cd">~$1.5B/yr distributed monthly by the State Controller directly to cities and counties by population/road-mile formula. No application, no CTC programming, no federal strings. Annual requirements: adopt project list at a public Council meeting, post the list online, submit expenditure report to <a href="https://catc.ca.gov" target="_blank">CTC</a> by December 1, and certify Maintenance of Effort (MOE). Can be used as local match for federal grants: LSRP is often the most efficient match source available.</div>
+    </div><div class="cft"><span class="tag ts">Direct Monthly</span><span class="tag tn">~$1.5B/yr statewide</span><span class="tag tn">No match · No federal strings</span></div></div>
+
+    <div class="card"><div class="cs ss"></div><div class="cb">
+      <div class="csrc cs2">CTC · Formula ($100M) + Competitive ($100M)</div>
+      <div class="ct"><a href="https://catc.ca.gov/programs/sb1/local-partnership-program" target="_blank">SB 1 Local Partnership Program (LPP)</a></div>
+      <div class="cd">Rewards agencies with voter-approved sales tax or transportation fees (Measure J, BB, etc.). <strong>Formulaic LPP</strong> (~$100M/yr): automatically distributed by CTC based on local revenue generated. <strong>Competitive LPP</strong> (~$100M/yr): Cycle 5 applications closed November 18, 2026; CTC adoption slated June 2027. <a href="https://catc.ca.gov/programs/sb1/local-partnership-program" target="_blank">CTC distributes the formulaic share annually</a>.</div>
+    </div><div class="cft"><span class="tag ts">Formula + Competitive</span><span class="tag tn">$200M/yr</span><span class="tag tw">Cy5 Closed Nov 18 · Adopt Jun 2027</span></div></div>
+
+    <div class="card"><div class="cs ss"></div><div class="cb">
+      <div class="csrc cs2">CTC · Biennial Competitive · $250M/yr</div>
+      <div class="ct"><a href="https://catc.ca.gov/programs/sb1/solutions-for-congested-corridors-program" target="_blank">Solutions for Congested Corridors Program (SCCP)</a></div>
+      <div class="cd">Competitive grants for multimodal corridor-level projects that achieve a balanced set of transportation, environmental, and community access improvements within heavily congested corridors. Projects must be part of a <strong>comprehensive corridor plan</strong>. Cycle 5 (programming FY27-28 &amp; FY28-29) closed November 19, 2026; CTC staff recommendations and adoption slated for June 2027.</div>
+    </div><div class="cft"><span class="tag ts">Competitive</span><span class="tag tn">$250M/yr</span><span class="tag tn">No match required</span><span class="tag tw">Cy5 Closed Nov 19 · Adopt Jun 2027</span></div></div>
+
+    <div class="card"><div class="cs ss"></div><div class="cb">
+      <div class="csrc cs2">CTC · Biennial · State TCEA + Federal NHFP</div>
+      <div class="ct"><a href="https://catc.ca.gov/programs/sb1/trade-corridor-enhancement-program" target="_blank">Trade Corridor Enhancement Program (TCEP)</a></div>
+      <div class="cd">State TCEA funds plus federal National Highway Freight Program (NHFP) for freight infrastructure on high-volume trade corridors. Bay Area agencies submit through <a href="https://mtc.ca.gov" target="_blank">MTC</a>. Eligible: grade separations, freight ITS, port access, zero-emission truck infrastructure. Cycle 5 applications closed November 20, 2026; CTC adoption slated for June 2027.</div>
+    </div><div class="cft"><span class="tag ts">State + Fed NHFP</span><span class="tag tn">~$300M+/yr</span><span class="tag tn">30% match encouraged</span><span class="tag tw">Cy5 Closed Nov 20 · Adopt Jun 2027</span></div></div>
+
+    <div class="card"><div class="cs ss"></div><div class="cb">
+      <div class="csrc cs2">CalSTA · Competitive · Cap-and-Trade + SB 1</div>
+      <div class="ct"><a href="https://calsta.ca.gov/subject-areas/grants/transit-and-intercity-rail-capital-program" target="_blank">Transit &amp; Intercity Rail Capital Program (TIRCP)</a></div>
+      <div class="cd">~$700M+/yr for capital projects modernizing California rail, bus, and ferry transit to reduce GHG and VMT, administered by <a href="https://calsta.ca.gov" target="_blank">CalSTA</a>. Cycle 8 awards were announced November 10, 2026 (including ~$870M in Bay Area transit investments). City path: partner with <a href="https://www.bart.gov" target="_blank">BART</a>, <a href="https://countyconnection.com" target="_blank">County Connection</a>, or regional rail/bus operators on station access, BRT, and last-mile improvements.</div>
+    </div><div class="cft"><span class="tag ts">State + Cap+Trade</span><span class="tag tn">~$700M+/yr</span><span class="tag tw">Cy8 Awarded Nov 10, 2026</span></div></div>
+
+    <div class="card"><div class="cs ss"></div><div class="cb">
+      <div class="csrc cs2">Caltrans DTP · Annual NOFA · Planning only</div>
+      <div class="ct"><a href="https://dot.ca.gov/programs/transportation-planning/division-of-transportation-planning/regional-and-community-planning/sustainable-transportation-planning-grants" target="_blank">Sustainable Transportation Planning Grants (STPG)</a></div>
+      <div class="cd">$34.9M/yr for transportation planning projects: Sustainable Communities ($30.4M) and Strategic Partnerships ($4.5M). Eligible: CSAPs, ATPs, General Plan Mobility Elements, VMT reduction, corridor feasibility. FY26-27 awarded $23.6M to 58 projects (May 29, 2026). FY27-28 call closed Oct 9, 2026 (awards Spring 2027); FY28-29 call expected Aug 2027. Match: 11.47–20%.</div>
+    </div><div class="cft"><span class="tag ts">State + Fed PL</span><span class="tag tn">$34.9M/yr</span><span class="tag tn">11.47–20% match</span><span class="tag tw">FY27-28 Closed · Awards Spr 2027</span></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ REGIONAL ══════════ -->
+<div class="tab-content" id="tab-regional">
+<div class="sec">
+  <div class="eyebrow">Layer 3 · Regional</div>
+  <h2 class="sec-h">Regional Programs: <a class="il" href="https://mtc.ca.gov" target="_blank">MTC</a> as Bay Area MPO</h2>
+  <p class="sec-lead">MTC is the federally designated MPO for the 9-county Bay Area, the Regional Transportation Planning Agency (RTPA) under California law, and the designated recipient for several federal formula suballocations. Its three core planning functions: the RTP (Plan Bay Area), the TIP/FTIP, and the RTIP: each directly control a city's access to transportation funding. Understanding how these three documents interact is essential for any engineer working on capital project delivery.</p>
+
+  <div class="callout warn">
+    <div><h4>OBAG Housing &amp; TOC Requirements: Enforced, Not Advisory</h4>
+    <p>Cities must demonstrate good-faith RHNA compliance to participate in OBAG 4, and jurisdictions meeting MTC's Transit-Oriented Communities (TOC) Policy can qualify for the <strong>$45M TOC Incentive set-aside through July 1, 2027</strong>. Details: <a href="https://mtc.ca.gov/funding/federal-funding/federal-highway-administration-grants/one-bay-area-grant-4-obag-4" target="_blank">MTC OBAG 4 requirements</a>.</p></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="cs sr"></div><div class="cb">
+      <div class="csrc cr">MTC → CMA · 4-Year Cycle · MTC Adoption Jan 2027</div>
+      <div class="ct"><a href="https://mtc.ca.gov/funding/federal-funding/federal-highway-administration-grants/one-bay-area-grant-4-obag-4" target="_blank">One Bay Area Grant 4 (OBAG 4)</a></div>
+      <div class="cd">$820M in federal STBG + CMAQ funds for FFY27–30. Bay Area CMA county calls closed July–October 2026 and county nominations were submitted Oct 31, 2026; MTC Commission adoption is scheduled for January 2027. Separately, MTC's <strong>$45M Regional TOC Incentive Program remains open for qualification through July 1, 2027</strong>. Must be in <a href="https://planbayarea.org" target="_blank">Plan Bay Area</a>; 11.47% local match.</div>
+    </div><div class="cft"><span class="tag tr">MTC → CMA → City</span><span class="tag tn">$820M FFY27–30</span><span class="tag tn">11.47% match</span><span class="tag to">MTC Jan 2027 · TOC Open</span></div></div>
+
+    <div class="card"><div class="cs sr"></div><div class="cb">
+      <div class="csrc cr">MTC via CMAs · Annual · No Match</div>
+      <div class="ct"><a href="https://mtc.ca.gov/funding/funding-opportunities" target="_blank">TDA Article 3: Bicycle &amp; Pedestrian</a></div>
+      <div class="cd">Transportation Development Act Article 3 funds dedicated to bike/ped infrastructure. Distributed by MTC through each county CMA annually (FY2027-28 county calls open Winter/Spring 2027). Bay Area share ~$12M/year. No local match required. Eligible: Class I–IV bikeways, sidewalk gap closures, crosswalk improvements, ADA ramps, trail connections.</div>
+    </div><div class="cft"><span class="tag tr">MTC → CMA → City</span><span class="tag tn">~$12M Bay Area/yr</span><span class="tag tn">No match</span><span class="tag tn">Winter/Spring 2027</span></div></div>
+
+    <div class="card"><div class="cs sr"></div><div class="cb">
+      <div class="csrc cr">Bay Area Air District → CMA → City</div>
+      <div class="ct"><a href="https://www.baaqmd.gov/funding-and-incentives/transportation-funds-for-clean-air" target="_blank">TFCA: Transportation Fund for Clean Air</a></div>
+      <div class="cd">Funded by a $4/vehicle registration surcharge collected by the <a href="https://www.baaqmd.gov" target="_blank">Bay Area Air Quality Management District</a>. Split: 40% County Program (administered by each CMA as County Program Manager), 60% Regional Program (competitive via BAAQMD). Eligible: trip reduction, alternative fuels, EV charging, bicycle infrastructure, clean transit, car-sharing. <a href="https://ccta.net/about-us/funding/" target="_blank">CCTA is County Program Manager for Contra Costa</a>; <a href="https://www.alamedactc.org/funding/funding-opportunities" target="_blank">ACTC for Alameda</a>. No match typically required.</div>
+    </div><div class="cft"><span class="tag tr">BAAQMD → CMA → City</span><span class="tag tn">$20M+ Bay Area/yr</span><span class="tag tn">No match typically</span></div></div>
+
+    <div class="card"><div class="cs sr"></div><div class="cb">
+      <div class="csrc cr">MTC · LCTOP/Cap-and-Trade · Periodic</div>
+      <div class="ct"><a href="https://mtc.ca.gov/funding/funding-opportunities" target="_blank">Transit Performance Initiative (TPI)</a></div>
+      <div class="cd">MTC competitive grants for transit corridor speed and reliability improvements using LCTOP (Low Carbon Transit Operations Program) cap-and-trade proceeds. Transit operators are primary applicants. City path: partner with your transit agency for transit signal priority (TSP) or bus stop improvements requiring city right-of-way coordination. Check <a href="https://mtc.ca.gov/funding/funding-opportunities" target="_blank">MTC Funding Opportunities</a> for active calls.</div>
+    </div><div class="cft"><span class="tag tr">MTC · LCTOP</span><span class="tag tn">Varies by cycle</span><span class="tag tn">Transit operators lead</span></div></div>
+
+    <div class="card"><div class="cs sr"></div><div class="cb">
+      <div class="csrc cr">MTC · Community-Based · Periodic</div>
+      <div class="ct"><a href="https://mtc.ca.gov/funding/funding-opportunities" target="_blank">CARE Program: Community Power-Building</a></div>
+      <div class="cd">MTC grants for community-based organizations supporting housing and transportation equity: participatory budgeting, technical assistance, community engagement for transportation plans. ~$1.3M per cycle. Primary applicants are CBOs and nonprofits. City path: partner with CBOs to support community engagement components of larger transportation plans, with CBO as lead applicant. Check <a href="https://mtc.ca.gov/funding/funding-opportunities" target="_blank">MTC funding page</a> for active cycles.</div>
+    </div><div class="cft"><span class="tag tr">MTC · CBO Lead</span><span class="tag tn">~$1.3M/cycle</span><span class="tag tn">CBO as lead</span></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ CMA ══════════ -->
+<div class="tab-content" id="tab-cma">
+<div class="sec">
+  <div class="eyebrow">Layer 4 · County CMAs & Planning Programs</div>
+  <h2 class="sec-h">The CMA Layer: Plans, Programming,<br>and the Path to Funding</h2>
+  <p class="sec-lead">CMAs are where regional planning meets local project delivery. They maintain the countywide transportation planning documents that determine which projects are eligible for state and federal funds, operate the programming documents that get projects into the funding pipeline, and serve as the administrative gateway for FTIP amendments. For most local agency engineers, the CMA is the most consequential relationship in transportation funding.</p>
+
+  <!-- PLANNING HIERARCHY -->
+  <h3 class="sub-hd">The Planning Document Hierarchy: From Vision to FTIP</h3>
+  <p style="font-size:.88rem;color:var(--muted);max-width:780px;margin-bottom:18px;">Every project that uses state or federal transportation funds must trace a lineage through a stack of adopted planning documents: from the 25-year regional vision down to a specific project entry in the FTIP. A project that doesn't appear in these documents is ineligible for most funding programs, regardless of how well it scores on any other criterion. Here's how the documents nest together in the Bay Area:</p>
+
+  <div class="plan-chain">
+    <div class="pc-node">
+      <div class="pc-level">25-Year Vision · MTC + ABAG</div>
+      <div class="pc-name"><a href="https://planbayarea.org" target="_blank">Plan Bay Area 2050+ (RTP/SCS)</a></div>
+      <div class="pc-detail">Bay Area Regional Transportation Plan and Sustainable Communities Strategy. Adopted jointly by MTC and ABAG. Projects needing STIP, OBAG, or ATP funds must be consistent with this plan. Updated every 4–5 years.</div>
+    </div>
+    <div class="pc-node">
+      <div class="pc-level">Long-Range County Plan · CMA</div>
+      <div class="pc-name"><a href="https://ccta.net/planning/ctp/" target="_blank">Countywide Transportation Plan (CTP)</a></div>
+      <div class="pc-detail">Each CMA maintains a CTP (20–25 year horizon) that identifies countywide transportation priorities. Projects in the CTP are consistent with the RTP and serve as the basis for STIP nominations and CMA funding calls. CCTA's CTP update is underway; draft expected 2026.</div>
+    </div>
+    <div class="pc-node pc-active">
+      <div class="pc-level">Near-Term Capital List · CMA</div>
+      <div class="pc-name"><a href="https://ccta.net/planning/ctpl/" target="_blank">Comprehensive Transportation Project List (CTPL)</a></div>
+      <div class="pc-detail">The CTPL (CCTA maintains one with 1,200+ projects) is the operational database of projects eligible for CMA programming. A project must be in the CTPL to be nominated for STIP or included in CMA calls for projects. Cities submit projects for inclusion: this is the first actionable step.</div>
+    </div>
+    <div class="pc-node pc-gate">
+      <div class="pc-level">State Capital Program · CTC</div>
+      <div class="pc-name"><a href="https://catc.ca.gov/programs/state-transportation-improvement-program" target="_blank">STIP / RTIP</a></div>
+      <div class="pc-detail">CMA assembles RTIP nominations from cities and submits to MTC → CTC adopts the STIP. Projects in the STIP are formally programmed with state and/or federal funds. CTC allocation by phase is still required before spending.</div>
+    </div>
+    <div class="pc-node pc-gate">
+      <div class="pc-level">4-Year Federal Program · MTC</div>
+      <div class="pc-name"><a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">TIP (Transportation Improvement Program)</a></div>
+      <div class="pc-detail">MTC's 4-year program of all projects expecting federal action or funding in the Bay Area. The TIP is adopted by MTC and forwarded to Caltrans for inclusion in the Statewide FTIP. MTC forwards to Caltrans within 30 days of adoption.</div>
+    </div>
+    <div class="pc-node pc-end">
+      <div class="pc-level">Federal Gate · FHWA/FTA Approved</div>
+      <div class="pc-name"><a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP (Federal TIP)</a></div>
+      <div class="pc-detail">The FTIP is MTC's TIP after FHWA and FTA approval: the legally operative document. A project must be in the FTIP before E-76 can be filed. No FTIP listing = no federal obligation = no federal reimbursement.</div>
+    </div>
+  </div>
+
+  <!-- RTIP → TIP → FTIP EXPLAINED -->
+  <div class="rtip-box">
+    <h3>How a Project Moves from RTIP → TIP → FTIP</h3>
+    <p>In the Bay Area, MTC uses one document: the TIP: to serve as both the state RTIP (required by California Government Code) and the federal TIP (required by 23 CFR Part 450). When MTC adopts the TIP, it simultaneously constitutes the Bay Area's RTIP submission to CTC and the draft FTIP submission to FHWA and FTA. Here's the sequence from city project to obligated federal funds:</p>
+    <div class="rtip-steps">
+      <div class="rs"><div class="rs-n">1</div><div class="rs-t"><strong>City submits project to CMA</strong> with scope, cost, schedule, fund source, and phase. For STIP projects, a completed <a href="https://dot.ca.gov/programs/local-assistance/guidelines-and-procedures/project-study-report" target="_blank">PSR</a> is required. For OBAG/RSTP/CMAQ, a project description is sufficient.</div></div>
+      <div class="rs"><div class="rs-n">2</div><div class="rs-t"><strong>CMA programs the project</strong> into its internal programming system (CCTA uses CTIPS, Caltrans' California Transportation Improvement Program System). CMA Board votes to include it in their programming cycle. The project now has a committed fund source, phase, programmed year, and cost estimate.</div></div>
+      <div class="rs"><div class="rs-n">3</div><div class="rs-t"><strong>MTC enters the project in the TIP</strong> via an amendment. MTC's TIP/FTIP database is the <a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">Fund Management System (FMS)</a>. All project data: fund code, federal amount, phase, fiscal year, project description: is entered here. MTC adopts TIP amendments at scheduled Commission meetings.</div></div>
+      <div class="rs"><div class="rs-n">4</div><div class="rs-t"><strong>MTC forwards the adopted TIP to Caltrans</strong> for inclusion in the Federal Statewide Transportation Improvement Program (FSTIP) by reference. MTC forwarded the 2025 TIP to Caltrans, which incorporated it into the statewide FSTIP. The State approves the FSTIP, then forwards to FHWA and FTA for federal approval.</div></div>
+      <div class="rs"><div class="rs-n">5</div><div class="rs-t"><strong>FHWA and FTA approve the FSTIP</strong>: at this point, MTC's TIP becomes the legally operative FTIP. The 2025 FSTIP was approved by FHWA/FTA on December 16, 2024. Projects now listed in the FTIP are eligible for E-76 authorization.</div></div>
+      <div class="rs"><div class="rs-n">6</div><div class="rs-t"><strong>City files for E-76</strong> through Caltrans District Local Assistance. E-76 is the federal authorization to incur costs against the obligated funds. This is the last gate before construction can begin.</div></div>
+    </div>
+    <p style="margin-top:14px;font-size:.8rem;opacity:.7;">Note: The MTC TIP is updated continually through amendments. New projects, cost changes, phase changes, and fund code swaps all require TIP amendments: see amendment types and timelines in the <strong>STIP & TIP tab</strong>.</p>
+  </div>
+
+  <!-- COUNTYWIDE PROGRAMS A CITY SHOULD BE IN -->
+  <h3 class="sub-hd">Countywide Programs Your City Should Be Actively Participating In</h3>
+  <p style="font-size:.88rem;color:var(--muted);max-width:780px;margin-bottom:18px;">Beyond submitting individual grant applications, cities should be enrolled in standing CMA programs that flow funds automatically or require minimal applications. Many cities leave money on the table by not maintaining active participation in these programs. Below are the programs organized by urgency:</p>
+
+  <div class="cw-grid">
+    <div class="cw-card cw-must">
+      <h4> Comprehensive Transportation Project List (CTPL)</h4>
+      <p>Your projects must be in the <a href="https://ccta.net/planning/ctpl/" target="_blank">CCTA CTPL</a> (or equivalent for your county) to be nominated for STIP or included in CMA calls. Contact your CMA to register projects. Entry is free and non-competitive: there's no reason not to be in it. Update project data annually as costs and schedules evolve.</p>
+    </div>
+    <div class="cw-card cw-must">
+      <h4> Plan Bay Area Consistency</h4>
+      <p>Major capital projects must be consistent with <a href="https://planbayarea.org" target="_blank">Plan Bay Area</a> (RTP/SCS) to access STIP, OBAG, and ATP funds. Regionally significant projects (typically $250M+) must be explicitly listed. Coordinate with your CMA during RTP update cycles to ensure your priority projects are included.</p>
+    </div>
+    <div class="cw-card cw-must">
+      <h4> RSTP Annual Coordination</h4>
+      <p>Your city has an annual RSTP formula allocation: you must coordinate with your CMA to program specific projects into the FTIP to access it. Don't let your RSTP accumulate without obligation. Unobligated funds lapse after 3 years. Work with your CMA to maintain a rolling 3-year RSTP project queue.</p>
+    </div>
+    <div class="cw-card cw-must">
+      <h4> SB 1 LSRP Annual Reporting</h4>
+      <p>Adopt your project list at a public City Council meeting, post it online, and submit the expenditure report to <a href="https://catc.ca.gov/programs/sb1/local-streets-roads-program" target="_blank">CTC</a> by December 1 every year. Failure to submit forfeits the following year's allocation. Certify your Maintenance of Effort simultaneously.</p>
+    </div>
+    <div class="cw-card cw-strong">
+      <h4> CMA OBAG Call for Projects</h4>
+      <p>Participate in every <a href="https://mtc.ca.gov/funding/federal-funding/federal-highway-administration-grants/one-bay-area-grant-4-obag-4" target="_blank">OBAG</a> call your CMA runs. Verify RHNA housing compliance annually. OBAG is one of the largest local agency funding pools in the Bay Area and cities that don't actively apply leave significant federal funds to neighboring jurisdictions.</p>
+    </div>
+    <div class="cw-card cw-strong">
+      <h4> LPP Formulaic Share</h4>
+      <p>If your county has a voter-approved sales tax measure (Measure J, BB, etc.), your city likely qualifies for the <a href="https://catc.ca.gov/programs/sb1/local-partnership-program" target="_blank">SB 1 LPP formulaic share</a>. Check with your CMA annually that your city's share is being claimed and programmed. This is formula money: it doesn't require competing, just claiming.</p>
+    </div>
+    <div class="cw-card cw-strong">
+      <h4> CMAQ Call for Projects</h4>
+      <p>Your CMA holds periodic <a href="https://www.fhwa.dot.gov/environment/air_quality/cmaq/" target="_blank">CMAQ</a> calls. Prepare quantified emissions benefit documentation for eligible projects (adaptive signals, TDM, bike/ped) and apply every cycle. CMAQ funds do not carry the same competitive intensity as HSIP or ATP: a well-prepared application usually succeeds.</p>
+    </div>
+    <div class="cw-card cw-strong">
+      <h4> TDA Article 3 (Annual Bike/Ped)</h4>
+      <p>Contact your CMA about your annual <a href="https://mtc.ca.gov/funding/funding-opportunities" target="_blank">TDA Article 3</a> allocation. This is ~$12M distributed across the Bay Area annually for bike/ped projects with no match required. Many cities don't track this separately from OBAG and miss the annual cycle entirely.</p>
+    </div>
+    <div class="cw-card cw-strong">
+      <h4> Measure J / BB Return-to-Source</h4>
+      <p>18% of <a href="https://ccta.net/programs-projects/measure-j/" target="_blank">Measure J</a> (Contra Costa) is returned automatically to jurisdictions by population formula: no application needed. Track this as a budget line item in your CIP. Compliance with the <a href="https://ccta.net/programs-projects/growth-management-program/" target="_blank">Growth Management Program</a> is required to receive it.</p>
+    </div>
+    <div class="cw-card cw-helpful">
+      <h4> TFCA County Program</h4>
+      <p>Your CMA runs the <a href="https://www.baaqmd.gov/funding-and-incentives/transportation-funds-for-clean-air" target="_blank">TFCA</a> county program cycle annually. Apply with clean transportation, EV, bike, or trip reduction projects. No federal strings, generally no match. An underutilized fund especially relevant for cities with EV infrastructure or active transportation needs.</p>
+    </div>
+    <div class="cw-card cw-helpful">
+      <h4> Growth Management Program (GMP) Compliance</h4>
+      <p>Contra Costa cities must maintain <a href="https://ccta.net/programs-projects/growth-management-program/" target="_blank">GMP</a> compliance to receive Measure J return-to-source and competitive capital funds. GMP requires: adopted General Plan, Capital Improvement Program, Urban Limit Line, transportation demand management ordinance, and housing program. Verify compliance status annually with CCTA.</p>
+    </div>
+    <div class="cw-card cw-helpful">
+      <h4> Countywide Plans: Advocacy Phase</h4>
+      <p>Participate in CMA plan update processes (<a href="https://ccta.net/planning/ctp/" target="_blank">CTP update</a>, <a href="https://mtc.ca.gov/planning/long-range-planning/plan-bay-area-2050" target="_blank">Plan Bay Area</a> update, <a href="https://ccta.net/planning/ctpl/" target="_blank">CTPL</a> submissions). This is when you shape the universe of projects that are eligible for future funding cycles. Projects that miss these windows often wait years before they can access competitive funding.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-hd">Bay Area County CMAs: Programs & Contacts</h3>
+  <div class="grid">
+
+    <div class="card"><div class="cs sc"></div><div class="cb">
+      <div class="csrc cc">Contra Costa County · ccta.net</div>
+      <div class="ct"><a href="https://ccta.net" target="_blank">CCTA: Contra Costa Transportation Authority</a></div>
+      <div class="cd">CMA for Contra Costa County. Administers <a href="https://ccta.net/programs-projects/measure-j/" target="_blank">Measure J</a> (half-cent sales tax through 2034), programs OBAG 4 county share, distributes RSTP formula, manages <a href="https://www.baaqmd.gov/funding-and-incentives/transportation-funds-for-clean-air" target="_blank">TFCA County Program</a>, and compiles STIP nominations via MTC. Maintains the <a href="https://ccta.net/planning/ctpl/" target="_blank">Comprehensive Transportation Project List (CTPL)</a>: 1,200+ projects. The <a href="https://ccta.net/programs-projects/growth-management-program/" target="_blank">Growth Management Program</a> compliance is required for Measure J funds. <a href="https://ccta.net/about-us/funding/" target="_blank">See CCTA funding page.</a></div>
+    </div><div class="cft"><span class="tag tc">Measure J</span><span class="tag tc">OBAG 4</span><span class="tag tc">RSTP/CMAQ</span><span class="tag tc">TFCA</span><span class="tag tc">CTPL</span></div></div>
+
+    <div class="card"><div class="cs sc"></div><div class="cb">
+      <div class="csrc cc">Alameda County · alamedactc.org</div>
+      <div class="ct"><a href="https://www.alamedactc.org" target="_blank">ACTC: Alameda County Transportation Commission</a></div>
+      <div class="cd">Dual role: CMA and sales tax agency. Administers <a href="https://www.alamedactc.org/programs-projects/measure-bb/" target="_blank">Measure BB</a> and older <a href="https://www.alamedactc.org/programs-projects/measure-b/" target="_blank">Measure B</a>. Programs OBAG 4, RSTP, CMAQ. Runs <a href="https://www.alamedactc.org/funding/funding-opportunities" target="_blank">SRTS mini-grants</a>, <a href="https://www.alamedactc.org/programs-projects/access-for-all/" target="_blank">Access for All WAV grants</a>, and the <a href="https://www.alamedactc.org/programs-projects/comprehensive-investment-plan/" target="_blank">Comprehensive Investment Plan</a>. TFCA County Program Manager for Alameda.</div>
+    </div><div class="cft"><span class="tag tc">Measure BB</span><span class="tag tc">Measure B</span><span class="tag tc">SRTS mini-grants</span><span class="tag tc">OBAG 4</span></div></div>
+
+    <div class="card"><div class="cs sc"></div><div class="cb">
+      <div class="csrc cc">Santa Clara County · vta.org</div>
+      <div class="ct"><a href="https://www.vta.org/programs/congestion-management-program" target="_blank">VTA: Santa Clara Valley Transportation Authority</a></div>
+      <div class="cd">CMA for Santa Clara County. Administers <a href="https://www.vta.org/go/measure-b" target="_blank">2016 Measure B</a> bike/ped competitive grants, OBAG 4 county share (~$81M), TDA Article 3, and CARE program coordination. Also a major transit operator. See <a href="https://www.vta.org/programs/congestion-management-program/grants" target="_blank">VTA Grants page</a>.</div>
+    </div><div class="cft"><span class="tag tc">Measure B</span><span class="tag tc">OBAG 4 ~$81M</span><span class="tag tc">TDA Art. 3</span></div></div>
+
+    <div class="card"><div class="cs sc"></div><div class="cb">
+      <div class="csrc cc">Marin County · tam.ca.gov</div>
+      <div class="ct"><a href="https://www.tam.ca.gov" target="_blank">TAM: Transportation Authority of Marin</a></div>
+      <div class="cd">CMA for Marin County. Administers <a href="https://www.tam.ca.gov/programs-and-projects/measure-aa/" target="_blank">Measure AA</a> and older <a href="https://www.tam.ca.gov/programs-and-projects/measure-a/" target="_blank">Measure A</a>. Runs OBAG, Safe Pathways grants, and countywide bike/ped and crosswalk safety programs. TFCA County Program Manager for Marin.</div>
+    </div><div class="cft"><span class="tag tc">Measure AA</span><span class="tag tc">Measure A</span><span class="tag tc">Safe Pathways</span></div></div>
+
+    <div class="card"><div class="cs sc"></div><div class="cb">
+      <div class="csrc cc">Solano County · sta.ca.gov</div>
+      <div class="ct"><a href="https://www.sta.ca.gov" target="_blank">STA: Solano Transportation Authority</a></div>
+      <div class="cd">CMA for Solano County. Administers Measure T and OBAG. Programs local road maintenance, safety, and active transportation. TFCA County Program Manager for Solano. See <a href="https://www.sta.ca.gov/funding/" target="_blank">STA funding page</a>.</div>
+    </div><div class="cft"><span class="tag tc">Measure T</span><span class="tag tc">OBAG</span><span class="tag tc">TFCA</span></div></div>
+
+    <div class="card"><div class="cs sc"></div><div class="cb">
+      <div class="csrc cc">Napa County · nvta.ca.gov</div>
+      <div class="ct"><a href="https://www.nvta.ca.gov" target="_blank">NVTA: Napa Valley Transportation Authority</a></div>
+      <div class="cd">CMA for Napa County. Administers <a href="https://www.nvta.ca.gov/measure-t/" target="_blank">Measure T</a>, OBAG, and TFCA programs. Programs local road safety and active transportation. See <a href="https://www.nvta.ca.gov/programs-projects/" target="_blank">NVTA programs page</a>.</div>
+    </div><div class="cft"><span class="tag tc">Measure T</span><span class="tag tc">TFCA</span><span class="tag tc">OBAG</span></div></div>
+
+    <div class="card"><div class="cs sc"></div><div class="cb">
+      <div class="csrc cc">San Francisco · sfcta.org</div>
+      <div class="ct"><a href="https://www.sfcta.org" target="_blank">SFCTA: San Francisco County Transportation Authority</a></div>
+      <div class="cd">CMA for San Francisco. Administers <a href="https://www.sfcta.org/programs/propk" target="_blank">Prop K</a>, <a href="https://www.sfcta.org" target="_blank">Prop L</a> sales taxes, OBAG, and the <a href="https://www.sfcta.org/programs/neighborhood-transportation-improvement-program" target="_blank">Neighborhood Transportation Improvement Program (NTIP)</a>. Manages Vision Zero capital program funding in partnership with SFMTA. TFCA County Program Manager for SF.</div>
+    </div><div class="cft"><span class="tag tc">Prop K</span><span class="tag tc">Prop L</span><span class="tag tc">NTIP</span><span class="tag tc">Vision Zero</span></div></div>
+
+    <div class="card"><div class="cs sc"></div><div class="cb">
+      <div class="csrc cc">San Mateo County · smcta.com · ccag.net</div>
+      <div class="ct"><a href="https://www.smcta.com" target="_blank">SMCTA / C/CAG: San Mateo County</a></div>
+      <div class="cd">Dual structure: <a href="https://www.smcta.com" target="_blank">SMCTA</a> (sales tax authority) and <a href="https://www.ccag.net" target="_blank">C/CAG</a> (CMA). Administers <a href="https://www.smcta.com/measure-a" target="_blank">Measure A</a> and Measure W, OBAG, bike/ped grants, and shuttle programs. TFCA County Program Manager for San Mateo. See <a href="https://www.smcta.com" target="_blank">SMCTA grants page</a>.</div>
+    </div><div class="cft"><span class="tag tc">Measure A</span><span class="tag tc">Measure W</span><span class="tag tc">Bike/Ped grants</span></div></div>
+
+  </div>
+</div>
+</div>
+
+<!-- ══════════ FLOW ══════════ -->
+<div class="tab-content" id="tab-flow">
+<div class="sec">
+  <div class="eyebrow">The Funding Machine</div>
+  <h2 class="sec-h">How Transportation Dollars Flow: Origin to Project</h2>
+  <p class="sec-lead">Every dollar traces back to one of three origins: the federal Highway Trust Fund, California's SB 1 state revenues, or a voter-approved local sales tax. The path from origin to your project account determines compliance requirements, cash flow implications, and delivery timeline. Here are the three tracks in detail.</p>
+
+  <h3 class="sub-hd">Track 1: Federal Highway Trust Fund → Formula Programs</h3>
+  <div class="flow">
+    <div class="fn fn1">
+      <div class="fnl">Origin · U.S. Federal Government</div>
+      <h3>Highway Trust Fund: Gas & Diesel Taxes</h3>
+      <p>18.4¢/gal federal gas tax + 24.4¢/gal diesel → <a href="https://www.fhwa.dot.gov/infrastructure-investment-and-jobs-act/funding.cfm" target="_blank">Highway Trust Fund</a>. IIJA authorizes $55.7B for FY25. HTF is structurally underfunded: IIJA included a $118B General Fund backstop through FY26. This is why IIJA reauthorization in 2026 is consequential for California's ~$4.4B annual apportionment.</p>
+      <div class="fp-wrap"><span class="fp">18.4¢ gas tax</span><span class="fp">24.4¢ diesel</span><span class="fp">$55.7B national FY25</span><span class="fp">~$4.4B to California</span></div>
+    </div>
+    <div class="fa"><div class="fal"></div><div class="fat">Oct 1 each FY: FHWA publishes Certificate of Apportionment: the legal authorization to obligate</div></div>
+    <div class="fn fn2">
+      <div class="fnl">Step 1 · FHWA Apportionment</div>
+      <h3><a href="https://highways.dot.gov/iija/fact-sheets/apportionment" target="_blank">FHWA Calculates California's Share by Statutory Formula</a></h3>
+      <p>California's initial share is proportional to its FY2021 share of national apportionments. Two minimums then apply: (1) each state receives at least 95¢ for every dollar its drivers paid in federal fuel taxes, and (2) each state's apportionment grows at least 1% per year from prior year. California's total is then divided among 8 core programs by their own sub-formulas.</p>
+      <div class="fp-wrap"><span class="fp">NHPP: ~$1.9B</span><span class="fp">STBG: ~$1.1B</span><span class="fp">HSIP: ~$400M</span><span class="fp">CMAQ: ~$320M</span><span class="fp">CRP: ~$180M</span></div>
+    </div>
+    <div class="fa"><div class="fal"></div><div class="fat">STBG and CMAQ must be suballocated to MPOs for urbanized areas over 200K</div></div>
+    <div class="fn fn3">
+      <div class="fnl">Step 2 · Caltrans as State DOT</div>
+      <h3><a href="https://dot.ca.gov/programs/local-assistance" target="_blank">Caltrans Receives All Apportionments</a></h3>
+      <p>FHWA apportions to Caltrans as California's State DOT. Caltrans retains NHPP (state hwy system). STBG and CMAQ are suballocated to MTC for the Bay Area urbanized area. Caltrans tracks the 3-year obligation window: funds lapse if unobligated by the end of the third fiscal year after apportionment.</p>
+    </div>
+    <div class="fa"><div class="fal"></div><div class="fat">STBG + CMAQ → MTC for Bay Area urbanized area suballocation</div></div>
+    <div class="fn fn4">
+      <div class="fnl">Step 3 · MTC Programs Regionally</div>
+      <h3><a href="https://mtc.ca.gov/funding/federal-funding/federal-highway-administration-grants/one-bay-area-grant-4-obag-4" target="_blank">MTC Blends into OBAG and Programs County Shares</a></h3>
+      <p>MTC blends STBG + CMAQ into OBAG 4 and distributes county shares to CMAs. All projects using these funds must be listed in the <a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP</a>: MTC's Fund Management System is the official record. MTC adopts TIP amendments at scheduled Commission meetings.</p>
+    </div>
+    <div class="fa"><div class="fal"></div><div class="fat">CMAs receive county OBAG share; distribute RSTP by formula; run CMAQ calls</div></div>
+    <div class="fn fn5">
+      <div class="fnl">Step 4 · CMA to City</div>
+      <h3>CMA Distributes RSTP Formula + Runs CMAQ/OBAG Calls</h3>
+      <p><a href="https://ccta.net" target="_blank">CCTA</a> / <a href="https://www.alamedactc.org" target="_blank">ACTC</a> receive county allocations. RSTP is distributed by lane-mile/VMT formula: no competition. CMAQ requires a city application with quantified air quality benefit. CMA Board votes to approve project lists. CMA then processes FTIP amendment requests to list approved projects before E-76 can be filed.</p>
+    </div>
+    <div class="fa"><div class="fal"></div><div class="fat">FTIP listing confirmed → Caltrans processes E-76 → City can incur reimbursable costs</div></div>
+    <div class="fn fn6">
+      <div class="fnl">Step 5 · Local Agency</div>
+      <h3>City Pays First, Then Invoices <a href="https://dot.ca.gov/programs/local-assistance" target="_blank">Caltrans Local Assistance</a></h3>
+      <p>City pays contractors from its own accounts. Submits invoices to Caltrans Local Assistance with certified payrolls, DBE documentation, and paid invoices. Net reimbursement timeline: 60–120 days from city payment. Obligated funds must be expended within 3 years from the FY of apportionment or they lapse.</p>
+      <div class="fp-wrap"><span class="fp">E-76 before any costs</span><span class="fp">DBE · Buy America · Davis-Bacon</span><span class="fp">Invoice → Caltrans LA</span><span class="fp">60–120 day reimbursement lag</span></div>
+    </div>
+  </div>
+
+  <h3 class="sub-hd" style="margin-top:40px;">Track 2: SB 1 State Revenue: Direct vs. CTC Paths</h3>
+  <div class="callout info">
+    <div><h4>LSRP Is Direct: Everything Else Requires CTC Allocation</h4>
+    <p>The <a href="https://catc.ca.gov/programs/sb1/local-streets-roads-program" target="_blank">Local Streets & Roads Program</a> bypasses CTC entirely: the State Controller deposits funds monthly into city accounts. All other SB 1 programs (LPP, SCCP, TCEP, STIP augmentation) require a CTC programming action and a formal allocation vote before a single dollar can be spent. CTC meets 6 times per year; plan your phase milestones around the <a href="https://catc.ca.gov/about/commission-meetings" target="_blank">CTC meeting calendar</a>.</p></div>
+  </div>
+
+  <h3 class="sub-hd" style="margin-top:32px;">Track 3: Discretionary Federal Grants: "Direct" Means the Award, Not the Compliance</h3>
+  <div class="callout warn">
+    <div><h4>SS4A, BUILD, INFRA: Award Is Direct; Everything Else Is Identical</h4>
+    <p>When USDOT awards a grant directly to a city, it skips the Caltrans/CMA programming step for the award itself. But post-award, the city must still: (1) list the project in the <a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP</a> via its CMA and MTC, (2) execute a Grant Agreement with USDOT, (3) obtain <a href="https://dot.ca.gov/programs/local-assistance/reports/e-76-authorization-status-report" target="_blank">E-76</a> through Caltrans Local Assistance, and (4) follow all federal procurement rules (DBE, Buy America, Davis-Bacon, 2 CFR 200). The FTIP amendment alone can take 60–90 days: build this into the project schedule from day one of the award.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ STIP & TIP ══════════ -->
+<div class="tab-content" id="tab-stip">
+<div class="sec">
+  <div class="eyebrow">Programming Mechanics</div>
+  <h2 class="sec-h">STIP & FTIP: The Two Documents Every Capital Project Must Navigate</h2>
+  <p class="sec-lead">The <a class="il" href="https://catc.ca.gov/programs/state-transportation-improvement-program" target="_blank">STIP</a> is CTC's biennial 5-year capital program. The <a class="il" href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP</a> is the federally-approved list of every project using any federal funds in the Bay Area: maintained by MTC, approved by FHWA and FTA. In the Bay Area, MTC's TIP serves as both documents simultaneously. Neither has shortcuts: miss a step and the project waits for the next cycle.</p>
+
+  <h3 class="sub-hd">The STIP Biennial Cycle</h3>
+  <div class="tl">
+    <div class="tl-box on"><div class="tl-phase">June · Odd Year</div><div class="tl-title">Draft Fund Estimate</div><div class="tl-desc">CTC/Caltrans calculate new programming capacity. Sets the budget ceiling for the cycle.</div></div>
+    <div class="tl-box on"><div class="tl-phase">August · Odd Year</div><div class="tl-title">CTC Adopts Fund Estimate + Guidelines</div><div class="tl-desc">CTC sets the cap and adopts <a href="https://catc.ca.gov/programs/state-transportation-improvement-program" target="_blank">STIP guidelines</a>. Agencies know available capacity.</div></div>
+    <div class="tl-box on"><div class="tl-phase">Sept–Oct · Odd Year</div><div class="tl-title">CMA Nominations Due</div><div class="tl-desc">Cities submit nominations with completed PSR to CMA. CMA Board votes and submits to MTC.</div></div>
+    <div class="tl-box on"><div class="tl-phase">Dec 1 · Odd Year</div><div class="tl-title">RTIPs Due to CTC</div><div class="tl-desc"><a href="https://mtc.ca.gov/funding/state-funding/state-transportation-improvement-program-stip" target="_blank">MTC adopts Bay Area RTIP</a> and submits to CTC. Caltrans submits ITIP (25% interregional share).</div></div>
+    <div class="tl-box on"><div class="tl-phase">Jan–Feb · Even Year</div><div class="tl-title">CTC Hearings</div><div class="tl-desc">Two public hearings: N. CA and S. CA. Agencies can testify in support of their projects.</div></div>
+    <div class="tl-box on"><div class="tl-phase">March · Even Year</div><div class="tl-title">STIP Adopted</div><div class="tl-desc"><a href="https://catc.ca.gov" target="_blank">CTC formal vote.</a> Projects are programmed. 2026 STIP: March 19, 2026.</div></div>
+    <div class="tl-box"><div class="tl-phase">Ongoing</div><div class="tl-title">Allocation Requests</div><div class="tl-desc">Projects request CTC allocation per phase (PA&ED, PS&E, CON). 6 CTC meetings/year.</div></div>
+  </div>
+
+  <h3 class="sub-hd">Getting a Project into the STIP</h3>
+  <div class="steps">
+    <div class="step"><div class="sn">1</div><div class="sb"><h4>Complete a Project Study Report (PSR)</h4><p>Required before any CMA will nominate your project for STIP. Defines scope, cost range, and schedule. <a href="https://dot.ca.gov/programs/local-assistance/guidelines-and-procedures/project-study-report" target="_blank">Caltrans PSR guidelines and templates</a>. Typically $50–150K consultant effort. Must be complete before MTC's December endorsement deadline in odd years.<div class="stag">Complete 6–12 months before CMA nomination deadline</div></p></div></div>
+    <div class="step"><div class="sn">2</div><div class="sb"><h4>Submit to Your CMA</h4><p>Contact <a href="https://ccta.net" target="_blank">CCTA</a> (Contra Costa) or <a href="https://www.alamedactc.org" target="_blank">ACTC</a> (Alameda) during their nomination window: typically September/October of odd years. Submit with PSR, cost estimate, scope, and schedule. CMA Board votes to approve and prioritize against the county share capacity.</p></div></div>
+    <div class="step"><div class="sn">3</div><div class="sb"><h4>MTC Assembles Bay Area RTIP</h4><p><a href="https://mtc.ca.gov/funding/state-funding/state-transportation-improvement-program-stip" target="_blank">MTC</a> compiles all county nominations, reviews for Plan Bay Area consistency and financial constraint, and adopts the Bay Area RTIP at its December Commission meeting. MTC then forwards to CTC by December 1. If all county proposals pass review, the Bay Area RTIP is submitted as submitted; CTC must accept it in its entirety or return it for revision.</p></div></div>
+    <div class="step"><div class="sn">4</div><div class="sb"><h4>CTC Adopts the STIP</h4><p><a href="https://catc.ca.gov" target="_blank">CTC</a> holds two public hearings and formally adopts the STIP in March of even years. Your project now has a programmatic funding commitment, but no money has moved. The STIP is a programming document, not a payment.</p></div></div>
+    <div class="step"><div class="sn">5</div><div class="sb"><h4>Request CTC Allocation by Phase</h4><p>Submit an Allocation Request to <a href="https://catc.ca.gov/about/commission-meetings" target="_blank">CTC</a> for each phase (PA&ED, PS&E, Construction). CTC votes at bimonthly meetings. Submit 30–60 days before your target meeting. Each of the three phases requires a separate CTC vote and a separate E-76 authorization.<div class="stag">6 CTC meetings/year: align phase milestones to the <a href="https://catc.ca.gov/about/commission-meetings" target="_blank" style="color:#005EB8;">CTC calendar</a></div></p></div></div>
+    <div class="step"><div class="sn">6</div><div class="sb"><h4>File for E-76 (if federal funds involved)</h4><p>After CTC allocation, submit your E-76 package to <a href="https://dot.ca.gov/caltrans-near-me" target="_blank">Caltrans District Local Assistance</a>. E-76 must be issued before incurring any federally-reimbursable costs. Processing: 2–4 weeks for delegated projects, 6–12 weeks for full FHWA review. See the <strong>E-76 & Delivery tab</strong> for the complete sequence.</p></div></div>
+  </div>
+
+  <h3 class="sub-hd" style="margin-top:32px;">FTIP Amendment Types and Timelines</h3>
+  <div class="callout rule">
+    <div><h4>No FTIP Listing = No E-76 = No Federal Funds</h4>
+    <p>Every project using any federal funds must be in the <a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP</a> with the correct fund code, phase, fiscal year, and dollar amount before E-76 can be filed. This includes discretionary grants received directly from USDOT: even SS4A and BUILD awards require a FTIP amendment before your project can proceed. FTIP amendments take 60–90 days. Start this process within days of receiving a grant award, not months.</p></div>
+  </div>
+  <div style="overflow-x:auto;">
+  <table class="tbl">
+    <thead><tr><th>Amendment Type</th><th>What Triggers It</th><th>Approval Chain</th><th>Timeline</th></tr></thead>
+    <tbody>
+      <tr><td>Administrative Modification</td><td>Minor cost adjustments (≤20%), schedule shifts, minor scope clarifications within the same project</td><td>MTC staff only: no Board action required</td><td>2–4 weeks</td></tr>
+      <tr><td>Administrative Amendment</td><td>Moderate changes: fund code swaps, adding a phase, moderate cost increases, new group listings</td><td>MTC Commission vote + Caltrans review + FHWA/FTA acceptance</td><td>4–8 weeks</td></tr>
+      <tr><td>Full Amendment</td><td>New project listings, major scope changes, large cost increases: requires public notice and comment period</td><td>MTC Commission vote + Caltrans approval + FHWA/FTA approval + 30-day public comment</td><td>10–16 weeks</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ DELIVERY ══════════ -->
+<div class="tab-content" id="tab-delivery">
+<div class="sec">
+  <div class="eyebrow">Post-Award Delivery</div>
+  <h2 class="sec-h">E-76 Authorization & the Reimbursement Cycle</h2>
+  <p class="sec-lead">Grant award and project delivery are two completely different processes. Between receiving an award letter and drawing down the first dollar of federal reimbursement is a compliance sequence that, executed out of order, permanently eliminates reimbursement eligibility for entire project phases. Here is the sequence, in full.</p>
+
+  <div class="callout rule">
+    <div><h4>The One Rule That Cannot Be Broken</h4>
+    <p>Never incur a cost you expect to be reimbursed with federal funds before the <a href="https://dot.ca.gov/programs/local-assistance/reports/e-76-authorization-status-report" target="_blank">E-76 authorization date</a>. Pre-authorization costs are permanently ineligible: no exceptions, no retroactive authorization, no appeals. A consultant invoice dated the day before E-76 is ineligible. This includes staff time billed to the project. This rule catches experienced engineers every cycle.</p></div>
+  </div>
+
+  <h3 class="sub-hd">The E-76 Sequence</h3>
+  <div class="steps">
+    <div class="step"><div class="sn">1</div><div class="sb"><h4>Five Prerequisites Before Filing</h4><p>All five must be in place before <a href="https://dot.ca.gov/caltrans-near-me" target="_blank">Caltrans District Local Assistance</a> will process your E-76: (1) active <a href="https://dot.ca.gov/programs/local-assistance/guidelines-and-procedures/local-agency-state-master-agreements" target="_blank">Local Agency-State Master Agreement</a>, (2) project in <a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP</a> with correct fund code and phase, (3) CTC allocation received (for state-administered programs), (4) environmental clearance (CEQA + NEPA for federal projects) appropriate to the phase, (5) right-of-way certification (construction phase only).<div class="stag">Missing any one = E-76 cannot be processed</div></p></div></div>
+    <div class="step"><div class="sn">2</div><div class="sb"><h4>Submit E-76 Package to Your DLAE</h4><p>Submit to your <a href="https://dot.ca.gov/caltrans-near-me" target="_blank">Caltrans District Local Assistance Engineer (DLAE)</a>: completed E-76 form, FTIP project listing printout, environmental clearance, R/W certification (CON phase only), and current Master Agreement. Incomplete packages restart the clock: submit as a complete package.</p></div></div>
+    <div class="step"><div class="sn">3</div><div class="sb"><h4>Caltrans Reviews: Delegated or Full FHWA</h4><p>Most routine local agency projects are processed under Caltrans' FHWA delegation. Delegated: 2–4 weeks. Full FHWA review (complex, large, or high-risk): 6–12 weeks additional. Track your request via the <a href="https://dot.ca.gov/programs/local-assistance/reports/e-76-authorization-status-report" target="_blank">Caltrans E-76 Status Report</a>.</p></div></div>
+    <div class="step"><div class="sn">4</div><div class="sb"><h4>E-76 Issued: Date Is Everything</h4><p>The date on the E-76 is your obligation date and the earliest date any reimbursable cost can be incurred. Keep this document permanently: you'll reference it on every invoice and every audit. Each phase (PE, RW, CON) requires a separate E-76; a PE authorization does not cover construction costs.<div class="stag">Reference the E-76 date on every single reimbursement invoice</div></p></div></div>
+    <div class="step"><div class="sn">5</div><div class="sb"><h4>Federal Procurement Compliance from Day One</h4><p>All procurement after E-76 must comply: (1) <a href="https://dot.ca.gov/programs/local-assistance/guidelines-and-procedures/dbe-resources" target="_blank">DBE goal established and documented</a> before any contract award, (2) <a href="https://www.fhwa.dot.gov/construction/contracts/baba.cfm" target="_blank">Buy America/BABA certification</a> for iron, steel, and manufactured products, (3) <a href="https://www.dol.gov/agencies/whd/davis-bacon" target="_blank">Davis-Bacon prevailing wages</a> on construction contracts over $2,000 (wage determinations in all bid documents), (4) <a href="https://www.ecfr.gov/current/title-2/part-200" target="_blank">2 CFR Part 200</a> competitive bidding for consultant contracts.<div class="stag">DBE program must exist before any contract award: not after</div></p></div></div>
+    <div class="step"><div class="sn">6</div><div class="sb"><h4>Submit Reimbursement Invoices to Caltrans Local Assistance</h4><p>City pays contractors from city funds first. Submit invoices to <a href="https://dot.ca.gov/programs/local-assistance" target="_blank">Caltrans DLAE</a> with: paid invoices, certified payrolls (Davis-Bacon), DBE participation forms (CEM-2402), and progress report. Submit monthly maximum, quarterly minimum. Caltrans reviews in 30–60 days. Budget a 60–120 day cash flow gap between city payment and federal reimbursement: this is not optional to plan for.</p></div></div>
+    <div class="step"><div class="sn">7</div><div class="sb"><h4>Final Invoice & Close-Out</h4><p>After construction acceptance, submit final invoice and <a href="https://dot.ca.gov/programs/local-assistance" target="_blank">Project Completion Report</a> to Caltrans. Caltrans conducts a Local Agency Project Audit. Costs found ineligible must be repaid. Retain all records for minimum 3 years post-final payment. Obligated funds not expended within the program's obligation window lapse: typically 3 years from the fiscal year of apportionment.<div class="stag">Record retention: 3 years minimum post-final payment</div></p></div></div>
+  </div>
+
+  <div class="callout warn">
+    <div><h4>Reimbursement-Based Cash Flow: Plan Before You Commit</h4>
+    <p>Federal and state competitive grants are reimbursement-based: your city pays first, invoices later. On a $5M project, your city can have $3–4M in outstanding receivables at peak construction before the first reimbursement check arrives. Coordinate with your Finance Director to establish a project reserve fund or short-term credit facility before committing to large federal-aid projects. The one exception: <a href="https://catc.ca.gov/programs/sb1/local-streets-roads-program" target="_blank">SB 1 LSRP</a> is a direct monthly deposit, not reimbursement-based.</p></div>
+  </div>
+
+  <h3 class="sub-hd">Key Delivery References</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+    <div class="card"><div class="cs ss"></div><div class="cb"><div class="csrc cs2">Caltrans · Master Reference</div><div class="ct"><a href="https://dot.ca.gov/programs/local-assistance/guidelines-and-procedures/local-assistance-procedures-manual" target="_blank">Local Assistance Procedures Manual (LAPM)</a></div><div class="cd">The authoritative reference for all federal-aid project delivery in California. Forms, checklists, DBE requirements, invoice formats, audit procedures.</div></div></div>
+    <div class="card"><div class="cs ss"></div><div class="cb"><div class="csrc cs2">Caltrans · Program-Specific</div><div class="ct"><a href="https://dot.ca.gov/programs/local-assistance/guidelines-and-procedures/local-assistance-program-guidelines" target="_blank">Local Assistance Program Guidelines (LAPG)</a></div><div class="cd">Supplement covering specific requirements for HSIP, ATP, CMAQ, STIP, and SB 1 programs. Chapter 25 covers SB 1 programs in detail.</div></div></div>
+    <div class="card"><div class="cs sf"></div><div class="cb"><div class="csrc cf">Caltrans · Status Tracking</div><div class="ct"><a href="https://dot.ca.gov/programs/local-assistance/reports/e-76-authorization-status-report" target="_blank">E-76 Authorization Status Report</a></div><div class="cd">Real-time status of E-76 authorization requests by project. Use this to track where your package is in the Caltrans review queue.</div></div></div>
+    <div class="card"><div class="cs sf"></div><div class="cb"><div class="csrc cf">Caltrans · Updates</div><div class="ct"><a href="https://www.localassistanceblog.com" target="_blank">Caltrans Local Assistance Blog</a></div><div class="cd">Latest NOFA releases, deadline announcements, policy updates, workshop notices from Caltrans Division of Local Assistance.</div></div></div>
+    <div class="card"><div class="cs ss"></div><div class="cb"><div class="csrc cs2">CTC · Meeting Calendar</div><div class="ct"><a href="https://catc.ca.gov/about/commission-meetings" target="_blank">CTC Commission Meeting Calendar</a></div><div class="cd">CTC meets 6 times per year. Allocation requests must be submitted 30–60 days before the target meeting. Plan all phase milestones around this calendar.</div></div></div>
+    <div class="card"><div class="cs sf"></div><div class="cb"><div class="csrc cf">FHWA · Programs Hub</div><div class="ct"><a href="https://highways.dot.gov/infrastructure-investment-and-jobs-act" target="_blank">FHWA IIJA Implementation Hub</a></div><div class="cd">Fact sheets, apportionment notices, guidance documents, and program updates for all IIJA programs: the primary federal source of truth.</div></div></div>
+    <div class="card"><div class="cs sr"></div><div class="cb"><div class="csrc cr">MTC · FTIP Database</div><div class="ct"><a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">MTC Fund Management System (FMS) / TIP</a></div><div class="cd">MTC's database of all TIP-listed projects. Use to verify your project listing, fund codes, and programmed amounts before filing for E-76.</div></div></div>
+    <div class="card"><div class="cs sf"></div><div class="cb"><div class="csrc cf">Federal · Grants Portal</div><div class="ct"><a href="https://www.grants.gov/search-results-detail?agencyCode=DOT" target="_blank">Grants.gov: USDOT Programs</a></div><div class="cd">All active federal transportation grant NOFOs from USDOT, FHWA, FTA, and NHTSA. Set up alerts for your programs of interest.</div></div></div>
+  </div>
+  </div>
+</div>
+</div>
+
+<!-- SITE FOOTER -->
+<section class="related-tools" aria-label="Related tools">
+  <div class="related-tools-eyebrow">Related</div>
+  <h2>Continue with one of these</h2>
+  <div class="related-grid">
+    <a class="related-card" href="index.html#active-grants">
+      <div class="related-card-eyebrow">Open & upcoming opportunities</div>
+      <div class="related-card-title">Active Grants</div>
+      <div class="related-card-desc">Currently-open and upcoming federal, state, regional, and county grants for California local agencies.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+    <a class="related-card" href="caltrans_local_assistance_compliance.html">
+      <div class="related-card-eyebrow">Compliance navigator</div>
+      <div class="related-card-title">Caltrans LAPM</div>
+      <div class="related-card-desc">Phase-by-phase Caltrans Local Assistance Procedures Manual checklist for federally-assisted and state-funded projects.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+    <a class="related-card" href="hsip-intelligence-module.html">
+      <div class="related-card-eyebrow">Award intelligence</div>
+      <div class="related-card-title">HSIP Intelligence Module</div>
+      <div class="related-card-desc">Five HSIP cycles analyzed: countermeasure trends, agency leaderboards, and Cycle 13 application strategy.</div>
+      <div class="related-card-arrow">Open →</div>
+    </a>
+  </div>
+</section>
+
+<!-- SITE FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-logo">TrafficGrants<span class="ai"> · ai</span></div>
+    <div class="site-footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#active-grants">Active Grants</a>
+      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
+</div>
+    <div>© <span id="year"></span> TrafficGrants.ai · Independent grant intelligence for California transportation agencies</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function show(name, btn){
+  document.querySelectorAll('.tab-content').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('tabs').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function tog(head){
+  const icon = head.querySelector('.ai');
+  const body = head.nextElementSibling;
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  if (icon) icon.classList.toggle('open', !open);
+}
+</script>
+
+<script src="site-blanket-disclosure.js" defer></script>
+</body>
+</html>

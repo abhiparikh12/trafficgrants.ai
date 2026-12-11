@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('tg-hub-embed');}catch(e){}</script>
+<title>OBAG 4 Application Workbench · TrafficGrants.ai</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://trafficgrants.ai/OBAG4_Application_Workbench.html">
+<meta name="description" content="OBAG 4 pre-application workbench for CCTA's 2026 Coordinated Call for Projects: eligibility pre-flight, fund-source router, timeline generator, and mock scoring tool calibrated to the CCFP rubric, plus an MTC OBAG 4 guidance digest.">
+<meta property="og:title" content="OBAG 4 Application Workbench · TrafficGrants.ai">
+<meta property="og:description" content="Eligibility pre-flight, fund-source router, timeline generator, and mock scoring for CCTA's Coordinated Call for Projects (OBAG 4, CARE, TFCA, TLC-3, PBTF-3).">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   CCFP 2026 Application Workbench · Light theme aligned with
+   TrafficGrants.ai brand (matches ATP Pre-Application Workbench)
+   ===================================================================== */
+:root {
+  --navy: #003F7F;
+  --gold: #FFC72C;
+  --bg: #faf8f3;
+  --paper: #ffffff;
+  --ink: #142037;
+  --ink-soft: #3b4a66;
+  --muted: #7a8497;
+  --rule: #e8e2d1;
+  --rule-soft: #f0ead9;
+
+  --surface: #ffffff;
+  --surface-warm: #fdfaf2;
+  --surface-tint: #f4ecda;
+  --border: #e8e2d1;
+  --border-strong: #d4caa8;
+  --border-soft: #f0ead9;
+
+  --status-ok: #2f7d4f;   --status-ok-bg: #e8f1eb;
+  --status-warn: #b08512; --status-warn-bg: #faf2dc;
+  --status-risk: #b85d1e; --status-risk-bg: #f7e9dc;
+  --status-stop: #a32a2a; --status-stop-bg: #f7e1e1;
+
+  --accent-blue: #1d5fa6;   --accent-blue-bg: #e6effa;
+  --accent-teal: #1d6e6e;   --accent-teal-bg: #e3f0ee;
+  --accent-purple: #5e3a9a; --accent-purple-bg: #ece5f5;
+  --accent-orange: #b85d1e; --accent-orange-bg: #f7e9dc;
+  --accent-green: #2f7d4f;  --accent-green-bg: #e8f1eb;
+  --accent-yellow: #8a6510; --accent-yellow-bg: #faf2dc;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg); color: var(--ink);
+  line-height: 1.6; font-size: 16px;
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 80% -10%, rgba(0,63,127,0.04), transparent 60%),
+    radial-gradient(ellipse 800px 400px at 0% 100%, rgba(255,199,44,0.05), transparent 60%);
+}
+::selection { background: var(--gold); color: var(--navy); }
+a { color: var(--navy); text-decoration: none; }
+a:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important;} }
+
+/* ── Site header ── */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(250,248,243,0.85);
+  backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--rule); }
+.site-header-inner { max-width: 1600px; margin: 0 auto; padding: 18px 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.site-logo { display: flex; align-items: baseline; gap: 2px; font-family: 'DM Serif Display', serif;
+  color: var(--navy); letter-spacing: -0.01em; font-size: 22px; line-height: 1; }
+.site-logo .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold); margin: 0 1px 0 4px; transform: translateY(-1px); }
+.site-logo .ai { font-size: 22px; color: var(--ink); font-style: italic; }
+.site-nav { display: flex; align-items: center; gap: 28px; }
+.site-nav a { font-size: 13px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0.01em;
+  position: relative; padding: 4px 0; transition: color 0.2s; }
+.site-nav a:hover, .site-nav a.active { color: var(--navy); }
+.site-nav a.active::after { content:''; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--gold); }
+
+/* ── Hero ── */
+.page-hero { max-width: 1600px; margin: 0 auto; padding: 48px 32px 28px; border-bottom: 1px solid var(--rule); }
+.page-hero-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; letter-spacing:0.22em;
+  text-transform:uppercase; color:var(--navy); font-weight:600; margin-bottom:16px; }
+.page-hero-eyebrow::before { content:''; display:inline-block; width:24px; height:2px; background:var(--gold); }
+.page-hero-title { font-family:'DM Serif Display', serif; font-size:clamp(2rem,4vw,2.7rem); line-height:1.1;
+  color:var(--ink); letter-spacing:-0.01em; margin-bottom:12px; max-width:980px; }
+.page-hero-sub { font-size:15.5px; color:var(--ink-soft); max-width:960px; margin-bottom:24px; line-height:1.65; }
+.page-hero-stats { display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--rule); margin-top:8px; }
+.page-hero-stat { flex:1 1 170px; padding:16px 22px 16px 0; border-right:1px solid var(--rule-soft); min-width:0; }
+.page-hero-stat:last-child { border-right:none; }
+.page-hero-stat .val { font-family:'DM Serif Display', serif; font-size:24px; line-height:1.05; color:var(--navy); }
+.page-hero-stat .lbl { font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.18em; margin-top:6px; font-weight:600; }
+
+/* ── Tabs ── */
+.tab-bar { max-width:1600px; margin:0 auto; padding:0 32px; display:flex; gap:2px; flex-wrap:wrap;
+  border-bottom:1px solid var(--rule); background:transparent; position:sticky; top:61px; z-index:40;
+  background:rgba(250,248,243,0.92); backdrop-filter:blur(8px); }
+.tab-btn { appearance:none; border:none; background:transparent; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:13.5px; font-weight:600; color:var(--ink-soft);
+  padding:14px 16px 12px; border-bottom:3px solid transparent; letter-spacing:0.01em; transition:color .15s,border-color .15s; }
+.tab-btn:hover { color:var(--navy); }
+.tab-btn.active { color:var(--navy); border-bottom-color:var(--gold); }
+.tab-btn .lockglyph { font-size:11px; margin-left:4px; }
+.tab-content { display:none; max-width:1600px; margin:0 auto; padding:36px 32px 80px; }
+.tab-content.active { display:block; }
+
+/* ── Generic surfaces ── */
+.tg-section { margin-bottom:40px; }
+.sec-head { display:flex; align-items:baseline; gap:14px; margin-bottom:6px; flex-wrap:wrap; }
+.sec-head h2 { font-family:'DM Serif Display',serif; font-size:26px; color:var(--ink); letter-spacing:-0.01em; }
+.sec-head .kicker { font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.sec-note { font-size:14px; color:var(--ink-soft); max-width:900px; margin-bottom:20px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px 24px; margin-bottom:18px;
+  box-shadow:0 1px 2px rgba(20,32,55,0.03); }
+.card h3 { font-family:'DM Serif Display',serif; font-size:19px; color:var(--ink); margin-bottom:8px; }
+.card h4 { font-size:13px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.08em; margin:14px 0 6px; }
+.card p, .card li { font-size:14px; color:var(--ink-soft); }
+.card ul { padding-left:20px; margin:6px 0; }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+.tag { display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  padding:3px 9px; border-radius:20px; margin:2px 4px 2px 0; }
+.tag.blue{background:var(--accent-blue-bg);color:var(--accent-blue);} .tag.teal{background:var(--accent-teal-bg);color:var(--accent-teal);}
+.tag.purple{background:var(--accent-purple-bg);color:var(--accent-purple);} .tag.orange{background:var(--accent-orange-bg);color:var(--accent-orange);}
+.tag.green{background:var(--accent-green-bg);color:var(--accent-green);} .tag.yellow{background:var(--accent-yellow-bg);color:var(--accent-yellow);}
+.tag.stop{background:var(--status-stop-bg);color:var(--status-stop);}
+.small { font-size:12.5px; color:var(--muted); }
+.footnote { font-size:12px; color:var(--muted); border-left:3px solid var(--gold); padding:6px 12px; background:var(--surface-warm); border-radius:0 6px 6px 0; margin-top:10px; }
+
+/* ── Tables ── */
+table.tg-table { width:100%; border-collapse:collapse; font-size:13.5px; background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+.tg-table th { background:var(--navy); color:#fff; text-align:left; padding:9px 12px; font-size:12px; letter-spacing:0.04em; font-weight:600; }
+.tg-table td { padding:9px 12px; border-top:1px solid var(--border-soft); color:var(--ink-soft); vertical-align:top; }
+.tg-table tr:nth-child(even) td { background:var(--surface-warm); }
+.table-wrap { overflow-x:auto; margin-bottom:14px; border-radius:8px; }
+
+/* ── Pre-flight ── */
+.pf-q { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:12px; }
+.pf-q .pf-title { font-weight:700; font-size:14.5px; color:var(--ink); margin-bottom:4px; }
+.pf-q .pf-body { font-size:13.5px; color:var(--ink-soft); margin-bottom:10px; }
+.pf-btns { display:flex; gap:10px; }
+.pf-btns button { appearance:none; cursor:pointer; font-family:inherit; font-size:13px; font-weight:600;
+  padding:7px 22px; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface-warm); color:var(--ink-soft); transition:all .15s; }
+.pf-btns button.on-yes { background:var(--status-ok-bg); border-color:var(--status-ok); color:var(--status-ok); }
+.pf-btns button.on-no  { background:var(--status-stop-bg); border-color:var(--status-stop); color:var(--status-stop); }
+.verdict { border-radius:10px; padding:18px 22px; margin:16px 0 26px; border:1px solid var(--border); background:var(--surface-warm); }
+.verdict h3 { font-family:'DM Serif Display',serif; font-size:20px; margin-bottom:4px; }
+.verdict.v-ok { background:var(--status-ok-bg); border-color:var(--status-ok); } .verdict.v-ok h3{color:var(--status-ok);}
+.verdict.v-warn { background:var(--status-warn-bg); border-color:var(--status-warn);} .verdict.v-warn h3{color:var(--status-warn);}
+.verdict.v-stop { background:var(--status-stop-bg); border-color:var(--status-stop);} .verdict.v-stop h3{color:var(--status-stop);}
+.verdict p { font-size:14px; color:var(--ink-soft); }
+
+/* ── Program selector pills ── */
+.prog-pills { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; }
+.prog-pill { cursor:pointer; user-select:none; border:1.5px solid var(--border-strong); background:var(--surface);
+  border-radius:24px; padding:8px 18px; font-size:13.5px; font-weight:600; color:var(--ink-soft); transition:all .15s; }
+.prog-pill.sel { background:var(--navy); border-color:var(--navy); color:#fff; }
+.prog-pill.sel .sub { color:var(--gold); }
+.prog-pill .sub { font-weight:500; color:var(--muted); font-size:12px; margin-left:6px; }
+
+/* ── Checklist ── */
+.cl-item { display:flex; gap:12px; align-items:flex-start; padding:10px 14px; border:1px solid var(--border);
+  border-radius:8px; background:var(--surface); margin-bottom:8px; cursor:pointer; transition:background .15s; }
+.cl-item:hover { background:var(--surface-warm); }
+.cl-item .box { width:18px; height:18px; min-width:18px; border:2px solid var(--border-strong); border-radius:4px; margin-top:2px; position:relative; }
+.cl-item.checked .box { background:var(--navy); border-color:var(--navy); }
+.cl-item.checked .box::after { content:'✓'; color:var(--gold); position:absolute; top:-4px; left:2px; font-size:14px; font-weight:700; }
+.cl-item .cl-name { font-size:14px; font-weight:600; color:var(--ink); }
+.cl-item .cl-desc { font-size:12.5px; color:var(--muted); }
+.cl-item.checked .cl-name { color:var(--muted); text-decoration:line-through; }
+
+/* ── Forms ── */
+label.f-label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--navy); margin:12px 0 4px; }
+select.f-input, input.f-input { font-family:inherit; font-size:14px; padding:8px 12px; border:1px solid var(--border-strong);
+  border-radius:6px; background:var(--surface); color:var(--ink); min-width:200px; }
+input.f-input:focus, select.f-input:focus { outline:2px solid var(--gold); outline-offset:1px; }
+.form-row { display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end; }
+
+/* ── Scale rows & checkbox items (scoring) ── */
+.cb-item { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border-radius:6px; cursor:pointer; transition:background .12s; }
+.cb-item:hover { background:var(--surface-warm); }
+.cb-item .box { width:16px; height:16px; min-width:16px; border:2px solid var(--border-strong); border-radius:4px; margin-top:3px; position:relative; }
+.cb-item.checked .box { background:var(--navy); border-color:var(--navy); }
+.cb-item.checked .box::after { content:'✓'; color:var(--gold); position:absolute; top:-4px; left:1px; font-size:13px; font-weight:700; }
+.cb-item span { font-size:13.5px; color:var(--ink-soft); }
+.scale-row { display:flex; align-items:center; gap:8px; margin:6px 0 10px; flex-wrap:wrap; }
+.scale-row .scale-lbl { font-size:13px; color:var(--ink-soft); min-width:220px; flex:1; }
+.scale-btn { appearance:none; cursor:pointer; border:1px solid var(--border-strong); background:var(--surface);
+  border-radius:6px; padding:5px 13px; font-size:12.5px; font-weight:600; color:var(--ink-soft); font-family:inherit; transition:all .12s; }
+.scale-btn.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+.crit { background:var(--surface); border:1px solid var(--border); border-radius:10px; margin-bottom:16px; overflow:hidden; }
+.crit-head { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 20px; cursor:pointer; background:var(--surface-warm); border-bottom:1px solid var(--border-soft); }
+.crit-head h3 { font-size:15px; font-weight:700; color:var(--ink); }
+.crit-head .pts { font-family:'DM Serif Display',serif; font-size:20px; color:var(--navy); white-space:nowrap; }
+.crit-head .pts .mx { font-size:13px; color:var(--muted); font-family:'DM Sans',sans-serif; }
+.crit-body { padding:16px 20px; display:none; }
+.crit.open .crit-body { display:block; }
+.band-note { font-size:12px; color:var(--muted); background:var(--surface-warm); border:1px dashed var(--border-strong); border-radius:6px; padding:8px 12px; margin-top:10px; }
+
+/* ── Score summary ── */
+.score-panel { position:sticky; top:118px; background:var(--surface); border:1.5px solid var(--navy); border-radius:12px; padding:20px 22px; }
+.score-panel .total { font-family:'DM Serif Display',serif; font-size:40px; color:var(--navy); line-height:1; }
+.score-panel .total .of { font-size:18px; color:var(--muted); }
+.score-bar { height:8px; border-radius:4px; background:var(--rule-soft); overflow:hidden; margin:12px 0 16px; }
+.score-bar .fill { height:100%; background:linear-gradient(90deg,var(--navy),#1d5fa6); border-radius:4px; transition:width .3s; }
+.mini-row { display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-soft); padding:4px 0; border-bottom:1px dashed var(--rule-soft); }
+.mini-row b { color:var(--ink); }
+.gap-hint { font-size:12px; color:var(--accent-orange); }
+.scoring-layout { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:24px; align-items:start; }
+@media (max-width:980px){ .scoring-layout{grid-template-columns:1fr;} .score-panel{position:static;} }
+
+/* ── Router / nomination panel ── */
+.nom-panel { background:var(--surface); border:1.5px solid var(--navy); border-radius:12px; overflow:hidden; }
+.nom-panel .nom-head { background:var(--navy); color:#fff; padding:12px 20px; font-weight:700; font-size:14px; letter-spacing:0.03em; }
+.nom-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:11px 20px; border-bottom:1px solid var(--border-soft); }
+.nom-row .nom-name { font-size:13.5px; color:var(--ink); font-weight:600; }
+.nom-row .nom-why { font-size:11.5px; color:var(--muted); }
+.nom-flag { font-size:12px; font-weight:800; letter-spacing:0.06em; padding:4px 14px; border-radius:16px; min-width:56px; text-align:center; }
+.nom-flag.yes { background:var(--status-ok-bg); color:var(--status-ok); }
+.nom-flag.no { background:var(--status-stop-bg); color:var(--status-stop); }
+.nom-flag.na { background:var(--rule-soft); color:var(--muted); }
+
+/* ── Timeline / gantt ── */
+.task-item { display:grid; grid-template-columns:110px 1fr auto; gap:14px; padding:12px 16px; border:1px solid var(--border); border-radius:8px; background:var(--surface); margin-bottom:8px; align-items:center; }
+.task-item .t-date { font-size:12px; color:var(--muted); font-weight:600; }
+.task-item .t-name { font-size:14px; font-weight:600; color:var(--ink); }
+.task-item .t-note { font-size:12px; color:var(--muted); }
+.status-chip { font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; padding:4px 12px; border-radius:14px; white-space:nowrap; }
+.st-ot{background:var(--status-ok-bg);color:var(--status-ok);} .st-ti{background:var(--status-warn-bg);color:var(--status-warn);}
+.st-ar{background:var(--status-risk-bg);color:var(--status-risk);} .st-nf{background:var(--status-stop-bg);color:var(--status-stop);}
+.gantt { border:1px solid var(--border); border-radius:8px; background:var(--surface); padding:14px; overflow-x:auto; }
+.g-row { display:grid; grid-template-columns:230px 1fr; gap:10px; align-items:center; padding:4px 0; }
+.g-name { font-size:12px; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.g-track { position:relative; height:16px; background:var(--surface-warm); border-radius:4px; }
+.g-bar { position:absolute; top:2px; bottom:2px; border-radius:4px; }
+.g-bar.st-ot{background:var(--status-ok);} .g-bar.st-ti{background:var(--status-warn);}
+.g-bar.st-ar{background:var(--status-risk);} .g-bar.st-nf{background:var(--status-stop);}
+.g-today { position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--navy); }
+.btn { appearance:none; cursor:pointer; font-family:inherit; font-size:13.5px; font-weight:700; padding:10px 22px;
+  border-radius:8px; border:1.5px solid var(--navy); background:var(--navy); color:#fff; transition:all .15s; }
+.btn:hover { background:#00509f; }
+.btn.ghost { background:transparent; color:var(--navy); }
+.milestone-strip { display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--surface); }
+.milestone { flex:1 1 150px; padding:14px 16px; border-right:1px solid var(--border-soft); }
+.milestone:last-child { border-right:none; }
+.milestone .m-date { font-size:11px; font-weight:700; color:var(--navy); letter-spacing:0.05em; text-transform:uppercase; }
+.milestone .m-name { font-size:12.5px; color:var(--ink-soft); margin-top:3px; }
+
+/* ── MTC ledger ── */
+.ledger-item { display:flex; gap:12px; align-items:flex-start; padding:10px 14px; border-bottom:1px dashed var(--rule); }
+.ledger-item .l-dot { width:9px; height:9px; border-radius:50%; margin-top:7px; min-width:9px; }
+.l-dot.ing { background:var(--status-ok); } .l-dot.pend { background:var(--border-strong); }
+.ledger-item .l-name { font-size:13.5px; font-weight:600; color:var(--ink); }
+.ledger-item .l-meta { font-size:12px; color:var(--muted); }
+
+/* ── Strategy cards ── */
+.strat { border-left:4px solid var(--gold); }
+.strat .s-num { font-family:'DM Serif Display',serif; font-size:15px; color:var(--navy); }
+
+/* ── Lock gate ── */
+.gate { max-width:480px; margin:60px auto; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:44px 36px; }
+.gate .glyph { font-size:34px; margin-bottom:10px; }
+.gate h3 { font-family:'DM Serif Display',serif; font-size:24px; color:var(--ink); margin-bottom:6px; }
+.gate p { font-size:13.5px; color:var(--muted); margin-bottom:18px; }
+.gate input { width:100%; margin-bottom:12px; }
+.gate .err { color:var(--status-stop); font-size:12.5px; min-height:18px; }
+
+/* ── Footer ── */
+.site-footer { border-top:1px solid var(--rule); margin-top:40px; }
+.site-footer-inner { max-width:1600px; margin:0 auto; padding:26px 32px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+.site-footer .small { max-width:760px; }
+@media (max-width:720px){ .site-header-inner,.page-hero,.tab-bar,.tab-content,.site-footer-inner{padding-left:18px;padding-right:18px;} .tab-bar{top:57px;} }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">TrafficGrants<span class="dot"></span><span class="ai">ai</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="OBAG4_Application_Workbench.html" class="active">OBAG 4</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-eyebrow">OBAG 4 · Contra Costa Coordinated Call for Projects · FY 2026-27 – 2029-30</div>
+  <h1 class="page-hero-title">OBAG 4 Application Workbench</h1>
+  <p class="page-hero-sub">One application, five funding programs. CCTA's 2026 Coordinated Call closed August 17, 2026 (39 OBAG 4 applications; $52.1M nominated to MTC October 31, 2026 ahead of January 2027 MTC Commission adoption). Use this workbench for post-submittal benchmarking, local TLC/PBTF programming, MTC Resolution 4740 compliance, and MTC's open $45M TOC Incentive program (due July 1, 2027).</p>
+  <div class="page-hero-stats">
+    <div class="page-hero-stat"><div class="val">Jan 2027</div><div class="lbl">MTC OBAG 4 Adoption (CCFP Closed Aug 17)</div></div>
+    <div class="page-hero-stat"><div class="val">$95.0M</div><div class="lbl">Combined award capacity</div></div>
+    <div class="page-hero-stat"><div class="val">5</div><div class="lbl">Fund sources, one application</div></div>
+    <div class="page-hero-stat"><div class="val">76 + 25</div><div class="lbl">CCTA pts + MTC pts (OBAG 4)</div></div>
+    <div class="page-hero-stat"><div class="val">Jan 31, 2031</div><div class="lbl">CCTA obligation deadline</div></div>
+  </div>
+</section>
+
+<nav class="tab-bar" aria-label="Workbench sections">
+  <button class="tab-btn active" onclick="switchTab('start')">Start / Pre-Flight</button>
+  <button class="tab-btn" onclick="switchTab('programs')">Program Intelligence</button>
+  <button class="tab-btn" onclick="switchTab('timeline')">Timeline Generator</button>
+  <button class="tab-btn" onclick="switchTab('scoring')">Mock Scoring Tool</button>
+  <button class="tab-btn" onclick="switchTab('mtc')">MTC Guidance</button>
+  <button class="tab-btn" onclick="switchTab('strategy')">Strategy Bank</button>
+  <button class="tab-btn" onclick="switchTab('concord')">Concord<span class="lockglyph">🔒</span></button>
+</nav>
+
+<!-- ════════════════════════ TAB 1 · START / PRE-FLIGHT ════════════════════════ -->
+<main id="tab-start" class="tab-content active">
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>Which programs are you targeting?</h2><span class="kicker">Step 1 · Select all that apply</span></div>
+    <p class="sec-note">One coordinated application can be nominated into multiple programs, but only one <em>federal</em> fund source. Your selection here activates program-specific checks throughout the workbench.</p>
+    <div class="prog-pills" id="prog-pills">
+      <div class="prog-pill" data-prog="obag" onclick="togglePill(this)">OBAG 4 ATS <span class="sub">up to $5M · min $500K</span></div>
+      <div class="prog-pill" data-prog="care" onclick="togglePill(this)">CARE <span class="sub">$3.1M · min $250K</span></div>
+      <div class="prog-pill" data-prog="tfca" onclick="togglePill(this)">TFCA Additional <span class="sub">$3.33M · min $500K</span></div>
+      <div class="prog-pill" data-prog="tlc" onclick="togglePill(this)">Measure J TLC-3 <span class="sub">$33.1M · min $250K</span></div>
+      <div class="prog-pill" data-prog="pbtf" onclick="togglePill(this)">Measure J PBTF-3 <span class="sub">$12.0M · min $250K</span></div>
+    </div>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>Pre-Flight Eligibility Check</h2><span class="kicker">Step 2 · CCFP screening — all rows must pass</span></div>
+    <p class="sec-note">The CCFP screens every application against seven pass/fail factors before it reaches a scoring panel (Table 1, Eligibility Screening). One Fail sinks the application regardless of merit. The TFCA cost-effectiveness row applies only if TFCA Additional is selected above.</p>
+    <div id="verdict-banner" class="verdict"><h3>Answer the screening questions</h3><p>Your feasibility verdict appears here as you respond.</p></div>
+    <div id="pf-list"></div>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>Required Application Package</h2><span class="kicker">Step 3 · Every item, one combined PDF</span></div>
+    <p class="sec-note">Submission is paperless — a single combined PDF, no more than <b>20 pages beyond the application forms</b>, due by <b>5:00 PM Monday, August 17, 2026</b> to CCTA. Questions go to <a href="mailto:CCFP@ccta.ca.gov">CCFP@ccta.ca.gov</a>. Guidelines: <a href="https://ccta.ca.gov/planning/coordinated-call-for-projects" target="_blank" rel="noopener">ccta.ca.gov/planning/coordinated-call-for-projects</a>.</p>
+    <div class="grid-2">
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Required</h4>
+        <div id="checklist-required"></div>
+      </div>
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Strongly recommended</h4>
+        <div id="checklist-recommended"></div>
+        <div class="footnote">Site visits are replaced this cycle by an optional <b>5-minute field video</b> plus supporting data (StreetLight, Replica, BayViz, regional/countywide HIN, or SafeTREC TIMS). Review panels may still request a live virtual tour via Zoom/Teams.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ════════════════════════ TAB 2 · PROGRAM INTELLIGENCE ════════════════════════ -->
+<main id="tab-programs" class="tab-content">
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>Five programs, one call</h2><span class="kicker">Fund source matrix</span></div>
+    <p class="sec-note">The CCFP coordinates OBAG 4 County Program (Active Transportation &amp; Safety category), CARE, TFCA Additional, and Measure J TLC-3 and PBTF-3 into a single application. Higher-scoring applications can be awarded from multiple programs — but only one federal fund source per project.</p>
+    <div class="table-wrap"><table class="tg-table">
+      <tr><th>Program</th><th>Available</th><th>Min request</th><th>Local match</th><th>Scored by</th><th>Defining constraint</th></tr>
+      <tr><td><b>OBAG 4 · ATS</b><br><span class="small">STP/CMAQ federal</span></td><td>Up to $5M (ATS category; countywide OBAG 4 target $43.42M / $52.10M nominated)</td><td>$500,000</td><td><b>11.47% required</b>; points climb with higher match</td><td>TCC panel + MTC (25–35 pts)</td><td>Federal-aid delivery: Caltrans master agreement, CEQA/NEPA, obligation by Jan 31, 2031 (CCTA) / Sep 30, 2031 (MTC)</td></tr>
+      <tr><td><b>CARE</b><br><span class="small">OBAG 4 / REAP 2.0</span></td><td>$3.1M</td><td>$250,000</td><td>11.47% if funds are federalized</td><td>CCTA staff</td><td>Project must be <b>named in a CBTP</b>; funds advance design &amp; construction-readiness</td></tr>
+      <tr><td><b>TFCA Additional</b><br><span class="small">Bay Area Air District</span></td><td>$3,333,094 (FY2026-27)</td><td>$500,000</td><td>None</td><td>CCTA staff (Air District calculator)</td><td>Class I/IV bikeways, cycle tracks, bike parking &amp; detection only; cost-effectiveness ≤ $1M/weighted ton ($1.5M in Priority Areas)</td></tr>
+      <tr><td><b>Measure J TLC-3</b><br><span class="small">Programs 12 &amp; 25</span></td><td>$33.114M — West $14.403M (incl. $5.7M P25) · Central $11.091M · Southwest $7.619M · East $0</td><td>$250,000</td><td>Not required; encouraged at 11.47%</td><td>RTPCs: TRANSPAC, SWAT, WCCTAC</td><td>Projects must include implementation and lead to funded construction; plans/studies capped at 5% of subregional funds; staff time ≤ 5%; GMP compliance required</td></tr>
+      <tr><td><b>Measure J PBTF-3</b><br><span class="small">Programs 13 &amp; 26</span></td><td>$12.033M — countywide competitive $8.159M · West Co. $287K · EBRPD $3.587M</td><td>$250,000</td><td>Not required; encouraged at 11.47%</td><td>CBPAC (P26: WCCTAC)</td><td>Ped/bike facilities only, identified in the <b>CBPP</b>; must complete a publicly usable facility; countywide share funds no planning studies, operations, or maintenance</td></tr>
+    </table></div>
+    <div class="footnote"><b>Capacity derivation:</b> $43.418M (OBAG 4 countywide target) + $3.1M (CARE) + $3,333,094 (TFCA FY2026-27) + $33.114M (TLC-3) + $12.033M (PBTF-3) = <b>$94,998,094</b>. OBAG nominations run to 120% of target ($52.102M), so the nominated program can reach ~$103.7M, but MTC selects down to the target. The competitive ATS category is nominally &ldquo;up to $5M&rdquo; of the OBAG total; savings from the CCTA-led Countywide Programs flow back to it.</div>
+    <div class="footnote">East County jurisdictions and transit operators are ineligible for TLC in Cycle 3 — the East share was capitalized for eBART under the 2009 Measure J Strategic Plan. EBRPD's PBTF share funds one project in one subregion per year on a rotating basis with RTPC concurrence.</div>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>Application caps &amp; ineligible scopes</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>How many applications can you file?</h3>
+        <ul>
+          <li><b>Most agencies: up to 2 applications.</b></li>
+          <li>BART and Contra Costa County: up to 4 (one per subregion).</li>
+          <li>CCTA: up to 5 countywide-program applications on behalf of participating agencies (Smart Signals Ph. 2, SRTS-NI, TDM, Student Transportation, EV Blueprint) — these don't count against local caps.</li>
+          <li>Eligible applicants: Caltrans-recognized LPAs with a Caltrans master agreement on file with the Authority by <b>July 31, 2027</b> — cities, the County, EBRPD, transit operators, JPAs, tribal governments, school districts, colleges, utility/park districts, and land-protection nonprofits.</li>
+          <li>Partnerships that leverage additional funding are given higher award priority; only co-sponsors that can't receive federal aid directly need a documented lead-agency partnership.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What gets rejected on scope alone</h3>
+        <ul>
+          <li>Quick-Build materials projects under $500,000 total.</li>
+          <li>Single-phase-only scopes: design-only, environmental-only, planning-only, or a stand-alone study.</li>
+          <li>Class II, III, or "paint-only" projects with no physical barrier protecting vulnerable users.</li>
+          <li>New stand-alone SRTS-NI programs whose curriculum isn't already operating somewhere in California.</li>
+          <li>Roadway or lane widening; anything that adds VMT.</li>
+          <li>Operations or maintenance without repair, replacement, or new construction.</li>
+          <li>Maintenance bundling cap: preventive maintenance, repaving, restriping, markings, signs, and streetscape together can't exceed <b>50% of total cost</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>Fund-Source Router</h2><span class="kicker">Answer 9 questions → nomination panel</span></div>
+    <p class="sec-note">Describe the project; the panel mirrors the CCFP scoring sheet's "Nominate Application for…" block and shows which programs this project can credibly compete in, and why.</p>
+    <div class="scoring-layout">
+      <div class="card">
+        <label class="f-label">1 · RTPC subregion</label>
+        <select class="f-input" id="r-sub" onchange="runRouter()">
+          <option value="">— select —</option><option value="central">Central (TRANSPAC)</option>
+          <option value="west">West (WCCTAC)</option><option value="southwest">Southwest (SWAT)</option>
+          <option value="east">East (TRANSPLAN)</option>
+        </select>
+        <label class="f-label">2 · Total project cost ($)</label>
+        <input class="f-input" id="r-cost" type="number" min="0" placeholder="e.g. 2400000" oninput="runRouter()">
+        <label class="f-label">3 · Grant request ($)</label>
+        <input class="f-input" id="r-req" type="number" min="0" placeholder="e.g. 1800000" oninput="runRouter()">
+        <label class="f-label">4 · Primary scope</label>
+        <select class="f-input" id="r-type" onchange="runRouter()">
+          <option value="">— select —</option>
+          <option value="pedbike">Pedestrian / bicycle capital project</option>
+          <option value="cs">Complete Streets / streetscape / traffic calming</option>
+          <option value="transit">Transit access / mobility hub</option>
+          <option value="plan">Plan or study</option>
+          <option value="program">Program (SRTS-NI / TDM / education)</option>
+        </select>
+        <label class="f-label">5 · Bikeway facility class (if any)</label>
+        <select class="f-input" id="r-class" onchange="runRouter()">
+          <option value="none">None / not a bikeway</option>
+          <option value="c1">Class I (shared-use path)</option>
+          <option value="c4">Class IV (separated / cycle track)</option>
+          <option value="bikepark">Bike parking / detection</option>
+          <option value="paint">Class II / III paint-only</option>
+        </select>
+        <label class="f-label">6 · Phases funded</label>
+        <select class="f-input" id="r-phase" onchange="runRouter()">
+          <option value="">— select —</option>
+          <option value="full">Includes implementation / construction (funded)</option>
+          <option value="design">Design / environmental / ROW only</option>
+        </select>
+        <div style="margin-top:14px;">
+          <div class="cb-item" data-cb="r-fed" onclick="toggleCB(this);runRouter()"><div class="box"></div><span>7 · STP/CMAQ-eligible &amp; sponsor holds an active Caltrans master agreement</span></div>
+          <div class="cb-item" data-cb="r-cbpp" onclick="toggleCB(this);runRouter()"><div class="box"></div><span>8 · Project is in the CBPP Board-adopted project list (March 2025)</span></div>
+          <div class="cb-item" data-cb="r-cbtp" onclick="toggleCB(this);runRouter()"><div class="box"></div><span>9 · Project is named in a Community-Based Transportation Plan</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="nom-panel">
+          <div class="nom-head">Nominate Application for…</div>
+          <div id="nom-rows"></div>
+        </div>
+        <div class="footnote">Router applies the CCFP's published eligibility rules mechanically. Edge cases (e.g., MTC case-by-case PDA/TOC-supportive determinations, EBRPD rotation) still need human judgment.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ════════════════════════ TAB 3 · TIMELINE ════════════════════════ -->
+<main id="tab-timeline" class="tab-content">
+  <div class="tg-section">
+    <div class="sec-head"><h2>Submission Timeline Generator</h2><span class="kicker">Back-planned from Aug 17, 2026 · 5 PM</span></div>
+    <p class="sec-note">Enter your start date and governance cadence; the generator back-plans every CCFP deliverable from the deadline and flags what's feasible. Council-dependent items (Resolution of Local Support) are the usual critical path.</p>
+    <div class="card">
+      <div class="form-row">
+        <div><label class="f-label">Start date</label><input class="f-input" type="date" id="tg-start"></div>
+        <div><label class="f-label">Deadline</label><input class="f-input" type="date" id="tg-deadline" value="2026-08-17"></div>
+        <div><label class="f-label">Council meets</label>
+          <select class="f-input" id="tg-council" onchange="generateTimeline()">
+            <option value="1">Weekly / 2×month</option><option value="1.4">Monthly</option><option value="1.9">Monthly, packed agendas</option>
+          </select></div>
+        <div><label class="f-label">Internal review speed</label>
+          <select class="f-input" id="tg-internal" onchange="generateTimeline()">
+            <option value="1">Fast (small team)</option><option value="1.25">Standard</option><option value="1.6">Multi-department signoff</option>
+          </select></div>
+        <div><button class="btn" onclick="generateTimeline()">Generate</button></div>
+        <div><button class="btn ghost" onclick="exportICS()">Export .ics</button></div>
+      </div>
+      <div style="margin-top:12px;">
+        <span class="small">Conditional tasks: </span>
+        <span class="cb-item" style="display:inline-flex" data-cb="t-cmaq" onclick="toggleCB(this);generateTimeline()"><div class="box"></div><span>CMAQ request (AQ Input Form)</span></span>
+        <span class="cb-item" style="display:inline-flex" data-cb="t-tfca" onclick="toggleCB(this);generateTimeline()"><div class="box"></div><span>TFCA (C-E calculator)</span></span>
+        <span class="cb-item" style="display:inline-flex" data-cb="t-video" onclick="toggleCB(this);generateTimeline()"><div class="box"></div><span>Field video</span></span>
+      </div>
+    </div>
+    <div id="tl-verdict" class="verdict" style="display:none;"></div>
+    <div id="task-list"></div>
+    <div class="gantt" id="gantt-grid" style="display:none;"></div>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>What happens after you submit</h2><span class="kicker">CCFP downstream milestones</span></div>
+    <div class="milestone-strip">
+      <div class="milestone"><div class="m-date">Aug–Oct 2026</div><div class="m-name">TCC screens &amp; scores OBAG; RTPCs score TLC; CBPAC scores PBTF; CCTA scores CARE/TFCA</div></div>
+      <div class="milestone"><div class="m-date">Sep 21, 2026</div><div class="m-name">CBPAC reviews Complete Streets Checklists</div></div>
+      <div class="milestone"><div class="m-date">Oct 21, 2026</div><div class="m-name">Authority Board approves OBAG 4 nominations to MTC (due to MTC Oct 31)</div></div>
+      <div class="milestone"><div class="m-date">Dec 16, 2026</div><div class="m-name">Board approves TLC &amp; PBTF priorities</div></div>
+      <div class="milestone"><div class="m-date">Jan 2027</div><div class="m-name">MTC approves region-wide nominations</div></div>
+      <div class="milestone"><div class="m-date">Feb–Mar 2027</div><div class="m-name">Resolutions of local support &amp; compliance to CCTA</div></div>
+      <div class="milestone"><div class="m-date">Oct 2027</div><div class="m-name">OBAG 4 funds available for expenditure</div></div>
+      <div class="milestone"><div class="m-date">Jan 31, 2031</div><div class="m-name">CCTA obligation deadline (MTC federal deadline: Sep 30, 2031)</div></div>
+    </div>
+  </div>
+</main>
+
+<!-- ════════════════════════ TAB 4 · SCORING ════════════════════════ -->
+<main id="tab-scoring" class="tab-content">
+  <div class="tg-section">
+    <div class="sec-head"><h2>Mock Scoring Tool</h2><span class="kicker">CCFP Table 2 · 12 criteria · applies to all five programs</span></div>
+    <p class="sec-note">Every scoring panel — TCC, TRANSPAC/SWAT/WCCTAC, CBPAC, and CCTA staff — works from the same 12-criterion sheet. Answer the prompts as the panel would read your application; the tool maps your answers into each criterion's published scoring bands. The MTC layer below applies only to OBAG 4 nominations.</p>
+    <div class="card" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+      <div><label class="f-label" style="margin-top:0;">Application type</label>
+        <select class="f-input" id="sc-mode" onchange="updateScore()">
+          <option value="project">Capital project</option>
+          <option value="program">Programmatic (SRTS-NI / TDM / Student Transp. / Tech. Assistance)</option>
+        </select></div>
+      <div><label class="f-label" style="margin-top:0;">Include MTC layer (OBAG 4 only)</label>
+        <select class="f-input" id="sc-mtc" onchange="updateScore()">
+          <option value="none">No — non-OBAG programs (/76)</option>
+          <option value="stp">Yes — STP path (/101)</option>
+          <option value="cmaq">Yes — CMAQ path (/111)</option>
+        </select></div>
+    </div>
+    <div class="footnote"><b>Provenance note (encoded ruling):</b> CCFP Table 1 lists Criterion 3 at 7 points (summing to 75), while the detailed rubric for Criterion 3 defines an 8-point match ladder (summing to 76). This tool implements the 8-point ladder as written in the rubric; MTC's Resolution 4740 describes CTA nomination scores "out of 75." Verify against any CCTA errata before final self-assessment.</div>
+  </div>
+
+  <div class="scoring-layout">
+    <div id="crit-list"></div>
+    <div>
+      <div class="score-panel">
+        <div class="small" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--navy);">Projected score</div>
+        <div class="total"><span id="sc-total">0</span><span class="of"> / <span id="sc-denom">76</span></span></div>
+        <div class="score-bar"><div class="fill" id="sc-fill" style="width:0%"></div></div>
+        <div id="sc-minis"></div>
+        <div id="sc-gaps" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ════════════════════════ TAB 5 · MTC GUIDANCE ════════════════════════ -->
+<main id="tab-mtc" class="tab-content">
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>MTC OBAG 4 — Governing Documents Digest</h2><span class="kicker">The regional layer above the CCFP</span></div>
+    <p class="sec-note">CCTA's CCFP operates inside MTC's OBAG 4 framework. For OBAG 4 (and federalized CARE) awards, MTC's rules govern eligibility, compliance, and 25 of your points. This digest condenses the four governing sources ingested to date; the ledger at the bottom tracks what's in and what's pending.</p>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>1 · MTC Resolution 4740 (Revised April 22, 2026)</h2><span class="kicker">Program policy &amp; project selection criteria</span></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>County Program architecture</h3>
+        <ul>
+          <li>OBAG 4 spans FY 2026-27 through FY 2029-30 in Surface Transportation Block Grant (STP) and CMAQ funds; each of the nine CTAs administers a County Program share.</li>
+          <li>Contra Costa's funding target is <b>$43,418,000</b>, plus <b>$4,868,000</b> in base planning &amp; implementation funds; CTAs nominate up to <b>120% of target</b> ($52,102,000) and MTC selects down.</li>
+          <li>Nominations are due to MTC by <b>October 31, 2026</b>, approved by the CTA board, scored on the CTA's published criteria, with public outreach documented.</li>
+          <li>A minimum of <b>80% of County Program funds</b> in larger counties (incl. Contra Costa) must be invested in or within one mile of PDAs or Transit-Oriented Communities; supportive projects outside the buffer can qualify by MTC case-by-case determination.</li>
+          <li>Minimum grant size: <b>$500,000</b> for counties over 1M population; limited exceptions no lower than $150,000.</li>
+          <li>Federal obligation deadline: <b>September 30, 2031</b>, under MTC's Regional Project Delivery Policy (Res. 3606). CCTA locally requires January 31, 2031.</li>
+          <li>Toll credits (Res. 4008) may be available in lieu of local match for construction phases at MTC's discretion — worth raising with MTC staff if match is a barrier, though a low cash match forfeits Criterion 3 points at CCTA.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sponsor compliance requirements</h3>
+        <p>Project sponsors must remain compliant through the life of the grant with:</p>
+        <ul>
+          <li><b>State housing law</b> — HCD-certified Housing Element and Annual Progress Reports submitted (land-use jurisdictions only).</li>
+          <li><b>Safety planning</b> — a Local Road Safety Plan (or equivalent, e.g., a Safe Streets action plan) updated within 5 years, addressing equity and a Safe System approach.</li>
+          <li><b>Pavement management</b> — PMP certification current; Local Street &amp; Roadway needs survey submitted.</li>
+          <li><b>Performance reporting</b> — HPMS counts submitted.</li>
+          <li><b>Complete Streets</b> — Res. 4493 checklist per project through MTC's portal, now with transit-operator review under the Transit Priority Policy for Roadways (Res. 4739, Jan 2026), reviewed by the county BPAC.</li>
+        </ul>
+        <h4>Ineligible under OBAG 4</h4>
+        <ul>
+          <li>New roadways or roadway extensions; right-of-way banking for expansion.</li>
+          <li>Transit operations and routine maintenance.</li>
+          <li>Projects that worsen air quality conformity status.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>MTC evaluation criteria — the 25 points beyond CCTA's 75/76</h3>
+      <div class="table-wrap"><table class="tg-table">
+        <tr><th>MTC criterion</th><th>Max</th><th>What earns it</th></tr>
+        <tr><td>Regional Alignment</td><td>10</td><td>Support for PBA 2050+ strategies, Regional Safety/Vision Zero Policy (Res. 4400), Complete Streets Policy (Res. 4493), the Bay Area Transit Transformation Action Plan, and the Transit Priority Policy for Roadways (Res. 4739). Name the strategies; don't gesture at them.</td></tr>
+        <tr><td>Federal Performance Goals</td><td>5</td><td>Documented improvements to safety, infrastructure condition, system reliability, freight movement &amp; economic vitality, congestion reduction, and environmental sustainability.</td></tr>
+        <tr><td>Deliverability &amp; Risk</td><td>10</td><td>Sponsor capacity and expertise, recent record delivering regional funds, and a credible schedule/risk plan. Your OBAG 3 / TLC Cycle-2 delivery record is scored — quantify it.</td></tr>
+        <tr><td>Air Quality Benefits (CMAQ only)</td><td>10</td><td>Relative cost-effectiveness in reducing criteria pollutants, computed from the OBAG 4 Air Quality Input Form. Required for CMAQ assignment.</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>2 · Administrative Guidance — County Program Requirements (Feb 2026)</h2><span class="kicker">How MTC decides you're compliant, and what happens if you're not</span></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Compliance determinations</h3>
+        <ul>
+          <li>Housing Element: certified by HCD as of the application deadline; APRs current per HCD's tracker.</li>
+          <li>LRSP/safety plan: adopted within the last five years; equity and Safe System integration verified — a comprehensive safety action plan (SS4A-style CSAP) satisfies this.</li>
+          <li>PMP certification runs on a two-year cycle via the MTC pavement program; the LSR needs survey and HPMS submittals are annual.</li>
+          <li>Requirements apply by sponsor type: agencies without land-use authority (transit operators, JPAs, districts, CTAs) are exempt from housing-law items but not from delivery, Complete Streets, or reporting obligations.</li>
+          <li>Projects with more than ~10% of scope in another jurisdiction need that jurisdiction's letter of support, and the host jurisdiction's compliance status is checked too.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Enforcement ladder</h3>
+        <ul>
+          <li><b>Delay:</b> non-compliance at programming/nomination makes the sponsor ineligible to receive new OBAG 4 funds until cured.</li>
+          <li><b>Withhold:</b> non-compliance at obligation blocks E-76 / fund obligation.</li>
+          <li><b>Rescind &amp; redirect:</b> sustained non-compliance or missed obligation deadlines lets MTC deprogram funds and redirect them within the county or region.</li>
+          <li>Repeated delivery failures ("three strikes" pattern across cycles) weigh against future nominations under the Regional Project Delivery Policy.</li>
+        </ul>
+        <div class="footnote">Practical read: compliance is checked at two gates — nomination (Oct 2026) and obligation. Cure any housing-APR, PMP, or LRSP gaps before the first gate; a technically strong application from a non-compliant sponsor never gets programmed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>3 · County Program Base Application (v1) — field map</h2><span class="kicker">Every MTC field, mapped to the CCTA criterion it feeds</span></div>
+    <div class="table-wrap"><table class="tg-table">
+      <tr><th>Base Application section</th><th>What it asks</th><th>Feeds</th></tr>
+      <tr><td>General information</td><td>Sponsor, single point of contact (SPOC — must be posted on your website), partners, co-sponsors</td><td>Screening; CCTA C4</td></tr>
+      <tr><td>Project description &amp; location</td><td>Limits, cross-streets, map attachment, % of scope in/within 1 mi of a PDA or TOC</td><td>MTC 80% geographic minimum; CCTA C1/C6</td></tr>
+      <tr><td>Fund-source eligibility</td><td>STP vs. CMAQ election; CMAQ projects must attach the Air Quality Input Form</td><td>MTC AQ 10 pts; CMAQ path</td></tr>
+      <tr><td>Need &amp; benefits</td><td>Safety data, collision history, network gaps, users served</td><td>CCTA C1, C6, C7, C8</td></tr>
+      <tr><td>Local priority &amp; community support</td><td>Adopted plans containing the project; outreach performed; letters of support</td><td>CCTA C9, C10</td></tr>
+      <tr><td>Equity</td><td>Equity Priority Community service, engagement with underserved groups</td><td>CCTA C7, C8; MTC Regional Alignment</td></tr>
+      <tr><td>Regional alignment prompts</td><td>Named PBA 2050+ strategies; Res. 4400 safety policy; Complete Streets; Transit Transformation Action Plan; Transit Priority</td><td>MTC 10 pts</td></tr>
+      <tr><td>Federal performance goals</td><td>Checkbox + narrative per goal area</td><td>MTC 5 pts</td></tr>
+      <tr><td>Deliverability &amp; risk</td><td>Phase status, NEPA class of action, ROW status, schedule, sponsor delivery record</td><td>MTC 10 pts; CCTA C5</td></tr>
+      <tr><td>Funding plan</td><td>Phase-by-phase costs, secured vs. unsecured, match %, toll-credit request</td><td>CCTA C3; screening</td></tr>
+      <tr><td>Acknowledgements</td><td>Obligation deadline, Complete Streets checklist, project delivery policy, data sharing</td><td>Screening; compliance</td></tr>
+    </table></div>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>4 · Reference shelf</h2><span class="kicker">Linked, not summarized — tools and templates</span></div>
+    <div class="card">
+      <ul>
+        <li><a href="https://mtc.ca.gov/funding/federal-funding/federal-highway-administration-grants/one-bay-area-grant-4-obag-4" target="_blank" rel="noopener">MTC OBAG 4 program page</a> — canonical source for templates, updates, and staff contact (Mallory Atkinson, MTC Funding Policy &amp; Programs).</li>
+        <li><a href="https://mtc.ca.gov/digital-library/5135523-one-bay-area-grant-obag-4-mtc-resolution-no-4740-revised-april-2026" target="_blank" rel="noopener">Resolution 4740 (Rev. April 2026)</a> — full program policy, county targets, project selection criteria.</li>
+        <li><a href="https://mtc.ca.gov/digital-library/5135715-obag-4-administrative-guidance-county-program-requirements" target="_blank" rel="noopener">Administrative Guidance — County Program Requirements</a>.</li>
+        <li><a href="https://mtc.ca.gov/digital-library/5135714-obag-4-county-program-base-application-template" target="_blank" rel="noopener">County Program Base Application template</a>.</li>
+        <li>OBAG 4 Air Quality Input Form (Excel) — required for CMAQ projects; produces the inputs MTC scores for the 10 AQ points. Run it early; it drives fund-source election.</li>
+        <li>MTC Complete Streets Portal — file the Res. 4493 checklist here <em>before</em> formal submittal; CBPAC reviews it Sep 21, 2026.</li>
+        <li>Resolution of Local Support template — MTC's required form; CCTA collects them Feb/Mar 2027 for awarded grants, but the CCFP screening asks for local support/compliance now.</li>
+        <li>PDA / TOC one-mile buffer map (ArcGIS) — verify your geographic-minimum claim against the official layer, not your own buffer.</li>
+        <li>Caltrans SRTS-NI guidance; PBA 2050+ strategy &amp; project lists — feed these to the workbench later for ingestion if pursuing those angles.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tg-section">
+    <div class="sec-head"><h2>Sources ingested</h2><span class="kicker">Ledger — updated as documents are fed</span></div>
+    <div class="card">
+      <div class="ledger-item"><div class="l-dot ing"></div><div><div class="l-name">CCTA CCFP Program Requirements — June 23, 2026</div><div class="l-meta">Ingested July 8, 2026 · full text · rubric, screening, schedules, fund tables</div></div></div>
+      <div class="ledger-item"><div class="l-dot ing"></div><div><div class="l-name">MTC Resolution 4740, Revised April 22, 2026</div><div class="l-meta">Ingested July 8, 2026 · Attachment A policies + project lists</div></div></div>
+      <div class="ledger-item"><div class="l-dot ing"></div><div><div class="l-name">OBAG 4 Administrative Guidance — County Program Requirements (Feb 2026)</div><div class="l-meta">Ingested July 8, 2026 · compliance determinations + enforcement</div></div></div>
+      <div class="ledger-item"><div class="l-dot ing"></div><div><div class="l-name">OBAG 4 County Program Base Application, v1 (Mar 2026)</div><div class="l-meta">Ingested July 8, 2026 · field-by-field structure</div></div></div>
+      <div class="ledger-item"><div class="l-dot pend"></div><div><div class="l-name">Contra Costa Supplemental Application</div><div class="l-meta">Pending — not yet published in reviewed materials</div></div></div>
+      <div class="ledger-item"><div class="l-dot pend"></div><div><div class="l-name">Caltrans SRTS-NI guidance</div><div class="l-meta">Pending — feed to ingest</div></div></div>
+      <div class="ledger-item"><div class="l-dot pend"></div><div><div class="l-name">PBA 2050+ strategies &amp; TFCA FY27 Expenditure Plan Guidance (App. J)</div><div class="l-meta">Pending — feed to ingest</div></div></div>
+    </div>
+  </div>
+</main>
+
+<!-- ════════════════════════ TAB 6 · STRATEGY BANK ════════════════════════ -->
+<main id="tab-strategy" class="tab-content">
+  <div class="tg-section">
+    <div class="sec-head"><h2>Strategy Bank</h2><span class="kicker">Where CCFP points are actually won</span></div>
+    <p class="sec-note">Structural reads of the 2026 CCFP — the moves that separate a 60-point application from a 72-point one under this specific rubric.</p>
+    <div class="grid-2">
+      <div class="card strat"><div class="s-num">01 · Match is the cheapest 8 points on the sheet</div><p>Criterion 3 is purely computational: 20% match = 2 pts, 40% = 6, 60% = 8. No narrative skill required — just money. Measure J LSM (Programs 11/23) funds count as match dollars for OBAG/TLC/PBTF eligibility purposes, but Measure J is excluded from the leverage <em>scoring</em> calculation, so structure the funding plan with non-Measure-J sources doing the visible work.</p></div>
+      <div class="card strat"><div class="s-num">02 · Criterion 1 is 26% of the sheet — HIN + LTS-1 is the gate</div><p>The top band (11–20 pts) effectively requires: regional or countywide HIN location, LTS-1 outcome, an adopted jurisdiction-wide Vision Zero policy, and an adopted timeline to eliminate KSI. Miss the HIN and you're capped near 10 no matter how good the design is. Cite the corridor's HIN designation explicitly and quantify countermeasure CRFs.</p></div>
+      <div class="card strat"><div class="s-num">03 · Design ≥65% + SB-71 unlocks Criterion 5's top band</div><p>Deliverability scores 0 if design is under 35% at submittal. The 6–8 band goes to scopes that are significantly designed, Quick-Build, and/or SB-71-eligible (CEQA streamlining). If you can credibly restructure to a quick-build-first phasing, you convert a 3-point criterion into a 7–8 point one — and pick up engagement credit under Criterion 9's quick-build clause.</p></div>
+      <div class="card strat"><div class="s-num">04 · One application, multiple nominations</div><p>The coordinated structure means a Class I trail on the HIN connecting to BART can plausibly nominate into OBAG ATS + TFCA + PBTF + TLC simultaneously. Only one federal source applies, but Measure J and Air District funds stack. Write once, qualify everywhere: check every eligible box in the router and let the panels allocate.</p></div>
+      <div class="card strat"><div class="s-num">05 · Savings flow downhill to ATS</div><p>Funding not consumed by the five CCTA-led Countywide Programs upon screening is redirected to the competitive programs. The published ATS cap is "up to $5M," but the realistic pot may be larger — competitive local applications should be sized and scored to be next-in-line, not just inside the nominal cap.</p></div>
+      <div class="card strat"><div class="s-num">06 · RTPC lists run at 120% — ranking position matters more than passing</div><p>TLC lists submitted by each RTPC total roughly 120% of the subregional share. Being ranked is not being funded; the Authority assembles the final coordinated program across sources. Aim for the top of your RTPC's list, and give the Authority a clean multi-source story so your project is easy to fund from whichever bucket has room.</p></div>
+      <div class="card strat"><div class="s-num">07 · Policy adoptions are point multipliers with deadlines</div><p>Four local-policy commitments unlock maxima across criteria: micromobility regulations (Dec 31, 2026), O&amp;M commitment resolution (Jul 31, 2027), Transit First policy (Jul 31, 2027 → Criterion 12 max), and a bicycle parking &amp; charging ordinance (→ Criterion 7). These are council actions, not project features — schedule them now, cite the calendared date in the application.</p></div>
+      <div class="card strat"><div class="s-num">08 · TLC's construction-linkage rule kills design-only asks</div><p>TLC funds no scope that is solely design/ROW/environmental. Every funded project must include some implementation (quick-build counts) and a funded path to construction. If construction money isn't secured, pair a quick-build implementation phase with a committed construction funding plan — that satisfies the rule and scores better on C5.</p></div>
+      <div class="card strat"><div class="s-num">09 · PBTF countywide = CBPP list + finished facility</div><p>The countywide PBTF share only funds projects on the Board-adopted CBPP list (March 2025) and must end in a publicly usable facility. If your project isn't on the list, PBTF is closed this cycle — but the sheet's Criterion 9 rewards having submitted it for the next CBPP update. Do both.</p></div>
+      <div class="card strat"><div class="s-num">10 · The MTC 25 is won with proper nouns</div><p>Regional Alignment scoring rewards naming: the specific PBA 2050+ strategies, Res. 4400, the Transit Transformation Action Plan actions, Res. 4739 transit priority. Deliverability &amp; Risk scores your agency's actual OBAG 3 / Cycle-2 delivery record — quantify months of delay (or absence of it) rather than asserting "strong track record."</p></div>
+      <div class="card strat"><div class="s-num">11 · Data provenance is now a screening item, not garnish</div><p>GIS layers (LTS-classified networks, HIN, CIP boundaries, development pipeline) are a pass/fail screen and a data-sharing condition of award. BayViz, SWITRS/TIMS, StreetLight or Replica citations are expected in the need statement, and any AI/ML use in the project must be disclosed to CCTA.</p></div>
+      <div class="card strat"><div class="s-num">12 · The 20-page ceiling is a design constraint</div><p>Twenty pages beyond the forms, single PDF. The rubric has ~90 checkbox prompts across 12 criteria; you cannot narrate them all. Structure attachments so each criterion's top-band evidence is findable in one place — evaluators score against the sheet, so mirror the sheet's order.</p></div>
+    </div>
+  </div>
+</main>
+
+<!-- ════════════════════════ TAB 7 · CONCORD (LOCKED) ════════════════════════ -->
+<main id="tab-concord" class="tab-content">
+  <div id="gate-wrap" class="gate">
+    <div class="glyph">🔒</div>
+    <h3>Concord Intelligence</h3>
+    <p>This tab contains jurisdiction-specific strategy. Enter the access phrase to unlock for this session.</p>
+    <input class="f-input" type="password" id="gate-pw" placeholder="Access phrase" onkeydown="if(event.key==='Enter')tryGate()">
+    <div class="err" id="gate-err"></div>
+    <button class="btn" onclick="tryGate()">Unlock</button>
+  </div>
+
+  <div id="concord-content" style="display:none;">
+    <div class="tg-section">
+      <div class="sec-head"><h2>Concord in the 2026 CCFP</h2><span class="kicker">Central subregion · TRANSPAC</span></div>
+      <div class="grid-3">
+        <div class="card"><h3>$11.091M</h3><p>Central County TLC-3 target. Concord competes at TRANSPAC against Pleasant Hill, Walnut Creek, Martinez, and Clayton — a shortlist where a top-ranked, construction-ready application can take a large share.</p></div>
+        <div class="card"><h3>2 applications</h3><p>Concord's cap. Every countywide program (Smart Signals Ph. 2, SRTS-NI, TDM, Student Transportation, EV Blueprint) is CCTA-filed and doesn't consume the cap — participate in those separately and spend both local slots on capital projects.</p></div>
+        <div class="card"><h3>CSAP = screen pass</h3><p>The adopted Comprehensive Safety Action Plan (Council, May 12, 2026) satisfies the LRSP screening row and MTC's safety-planning requirement: within 5 years, equity-integrated, Safe System-based, with a public commitment at concordsafestreets.org.</p></div>
+      </div>
+    </div>
+
+    <div class="tg-section">
+      <div class="sec-head"><h2>Screening &amp; scoring position</h2></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Assets already in hand</h3>
+          <ul>
+            <li><b>HIN coverage:</b> Clayton Road, Monument Boulevard, Willow Pass Road, Concord Avenue, and Galindo Street are documented HIN corridors — any project on them starts inside Criterion 1's top band conditions.</li>
+            <li><b>Adopted project lists:</b> the CSAP's 16 recommended safety projects and Safe Streets Toolkit give Criterion 9's "in a locally adopted plan, with ranked project list" answer a clean citation.</li>
+            <li><b>Data infrastructure:</b> SWITRS/TIMS collision analysis (2021–2025), HIN scoring methodology, and GIS layers already exist — the pass/fail GIS screen and the field-data expectations are pre-met.</li>
+            <li><b>Delivery record:</b> recent competitive awards and active federal-aid delivery support the MTC Deliverability &amp; Risk 10 points — quantify obligation timeliness rather than asserting it.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Gaps to close before scoring panels meet</h3>
+          <ul>
+            <li><b>Micromobility regulations</b> — screening row 4: adopted (or moratorium in place) by Dec 31, 2026; confirm code status and calendar the item.</li>
+            <li><b>O&amp;M commitment resolution</b> — screening row 5: publicly stated commitment to annual O&amp;M, repair, and lifecycle replacement, or a firm plan to adopt by Jul 31, 2027.</li>
+            <li><b>Transit First policy</b> — Criterion 12 maximum requires a written commitment by Jul 31, 2027 using MTC's template language. A two-point criterion, but cheap.</li>
+            <li><b>Bicycle parking &amp; charging ordinance</b> — Criterion 7 prompt; pair with the micromobility item as one council package.</li>
+            <li><b>Vision Zero policy resolution with KSI-elimination timeline</b> — the CSAP establishes the plan; Criterion 1's top band and Criterion 9 look for an adopted jurisdiction-wide <em>policy resolution</em> adapting the countywide template with safety-before-speed language. Verify the adoption instrument satisfies this as written, or calendar a conforming resolution.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tg-section">
+      <div class="sec-head"><h2>Candidate application shapes</h2><span class="kicker">Fit against the router — verify before committing the 2 slots</span></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Shape A — HIN corridor safety package (OBAG ATS + TLC)</h3>
+          <p>A bundled Safe System corridor project on a countywide-HIN segment (Monument, Clayton, or Willow Pass): protected intersections, LPI, lighting, curb extensions, LTS-1 bike facility. Router: OBAG-Yes (federal-eligible, &gt;$500K, physical protection), TLC-Yes (Central, walkability-supportive, construction-linked), PBTF-Yes only if CBPP-listed, TFCA-Yes if the bikeway element is Class I/IV. Quick-build first phase converts C5 and C9 into top bands.</p>
+        </div>
+        <div class="card">
+          <h3>Shape B — Trail-to-transit gap closure (PBTF + TFCA + TLC)</h3>
+          <p>A Class I connection completing a CBPP-listed gap toward BART/transit. Router: PBTF-Yes (CBPP list, usable facility), TFCA-Yes (Class I, run the C-E calculator early — trail projects with strong latent demand usually clear $1M/ton), TLC-Yes, OBAG-Yes if federalized delivery is acceptable. Criterion 6 (9 pts, gap closure) and Criterion 1 trail-crossing patterns score naturally; pair with EBRPD where a trail crossing is involved for Criterion 4 credit.</p>
+        </div>
+      </div>
+      <div class="footnote">Slot discipline: with a 2-application cap and multi-program nomination, two well-shaped applications can compete in up to eight nomination lanes simultaneously. Choose the two that maximize distinct lanes rather than two that compete in the same ones. Nothing in this tab is confidential agency information — it is public-record strategy framing; do not add competitively sensitive material here, since client-side gating is deterrence, not security.</div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <a href="index.html" class="site-logo" style="font-size:18px;" aria-label="TrafficGrants.ai home">TrafficGrants<span class="dot"></span><span class="ai">ai</span></a>
+    <p class="small">Self-assessment tool built from the CCTA 2026 Coordinated Call for Projects Program Requirements (June 23, 2026), MTC Resolution 4740 (Rev. April 2026), the OBAG 4 Administrative Guidance, and the OBAG 4 County Program Base Application. Not affiliated with CCTA, MTC, or the Bay Area Air District. Verify all figures against official errata before relying on them. Mock scores are directional, not predictive.</p>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════ STATE ═══════════════════════════ */
+const STATE = {
+  programs: new Set(),
+  preflight: {},          // qid -> true/false/null
+  generatedTasks: [],
+  tlStart: null, tlDeadline: null,
+  unlocked: false
+};
+
+function switchTab(name){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  const map={start:0,programs:1,timeline:2,scoring:3,mtc:4,strategy:5,concord:6};
+  document.querySelectorAll('.tab-btn')[map[name]].classList.add('active');
+  window.scrollTo({top:0});
+}
+
+function toggleCB(el){ el.classList.toggle('checked'); }
+function getCB(name){ const el=document.querySelector(`.cb-item[data-cb="${name}"]`); return el?el.classList.contains('checked'):false; }
+
+/* ═══════════════════════════ PROGRAM PILLS ═══════════════════════════ */
+function togglePill(el){
+  el.classList.toggle('sel');
+  const p = el.dataset.prog;
+  if (STATE.programs.has(p)) STATE.programs.delete(p); else STATE.programs.add(p);
+  renderPreflight();
+}
+
+/* ═══════════════════════════ PRE-FLIGHT ═══════════════════════════ */
+const PF_QUESTIONS = [
+  {id:1, hard:true, t:'1 of 7 · Clear and Complete Proposal', b:'Will every required form be completed and submitted — MTC Base Application, Contra Costa Supplemental, draft Complete Streets Checklist, Funding Plan, Resolution of Local Support, and GIS files — in one combined PDF within the 20-page limit?'},
+  {id:2, hard:true, t:'2 of 7 · Local Road Safety Plan', b:'Does the sponsor have an adopted LRSP (or equivalent safety action plan) within the last 5 years that integrates equity and a Safe System approach, and is the proposed scope within its recommendations, actions, projects, or policies?'},
+  {id:3, hard:true, t:'3 of 7 · Resolution of Local Support', b:'Does (or will) the agency have an adopted resolution of local support and compliance consistent with the MTC template?'},
+  {id:4, hard:true, t:'4 of 7 · Micromobility Policy', b:'Has the agency adopted — or will it adopt jurisdiction-wide regulations (or a moratorium pending the countywide model) by December 31, 2026 — allowing, or at least not intentionally banning, electric micromobility devices for transportation?'},
+  {id:5, hard:true, t:'5 of 7 · Operations & Maintenance Commitment', b:'Does the jurisdiction have a publicly stated commitment to annual O&M, repair, and lifecycle replacement costs after completion — or a firm plan to adopt one no later than July 31, 2027?'},
+  {id:6, hard:true, t:'6 of 7 · Mapping / GIS File Availability', b:'If awarded, can the applicant provide GIS or other cartographic data on request (shapefiles, GeoJSON, raster/vector, spreadsheets, or API files) — including LTS-classified networks and safety-plan layers?'},
+  {id:7, hard:true, t:'7 of 7 · Preventive Maintenance Cap', b:'Does the cumulative scope for preventive maintenance, (re)paving, (re)striping, markings, safety/wayfinding signs, and streetscape stay at or under 50% of total project cost?'},
+  {id:8, hard:true, tfca:true, t:'TFCA · Cost-Effectiveness Threshold', b:'Does the Air District calculator show cost-effectiveness at or below $1,000,000 per weighted ton ($1,500,000 in Air District Priority Areas)? Applies only to TFCA Additional.'}
+];
+
+function renderPreflight(){
+  const wrap = document.getElementById('pf-list');
+  wrap.innerHTML = '';
+  const showTfca = STATE.programs.has('tfca');
+  PF_QUESTIONS.forEach(q=>{
+    if (q.tfca && !showTfca) { delete STATE.preflight[q.id]; return; }
+    if (!(q.id in STATE.preflight)) STATE.preflight[q.id] = null;
+    const d = document.createElement('div');
+    d.className='pf-q';
+    d.innerHTML = `<div class="pf-title">${q.t}</div><div class="pf-body">${q.b}</div>
+      <div class="pf-btns">
+        <button onclick="setPF(${q.id},true,this)" class="${STATE.preflight[q.id]===true?'on-yes':''}">Yes / will comply</button>
+        <button onclick="setPF(${q.id},false,this)" class="${STATE.preflight[q.id]===false?'on-no':''}">No</button>
+      </div>`;
+    wrap.appendChild(d);
+  });
+  pfVerdict();
+}
+function setPF(id,val,btn){
+  STATE.preflight[id]=val;
+  const btns = btn.parentElement.querySelectorAll('button');
+  btns[0].className = val===true?'on-yes':''; btns[1].className = val===false?'on-no':'';
+  pfVerdict();
+}
+function pfVerdict(){
+  const banner=document.getElementById('verdict-banner');
+  const vals = Object.entries(STATE.preflight);
+  const answered = vals.filter(([k,v])=>v!==null).length;
+  const fails = vals.filter(([k,v])=>v===false).length;
+  const total = vals.length;
+  banner.className='verdict';
+  if (answered===0){ banner.innerHTML='<h3>Answer the screening questions</h3><p>Your feasibility verdict appears here as you respond.</p>'; return; }
+  if (fails>0){
+    banner.classList.add('v-stop');
+    banner.innerHTML=`<h3>Fail — application would be screened out</h3><p>The CCFP totals Pass only if <b>every</b> row passes. ${fails} row(s) currently fail. Rows 4 and 5 accept a committed adoption plan (Dec 31, 2026 / Jul 31, 2027) — a calendared council action converts a No to a Yes.</p>`;
+  } else if (answered<total){
+    banner.classList.add('v-warn');
+    banner.innerHTML=`<h3>${answered} of ${total} passing — keep going</h3><p>No fails so far. All rows must be answered Yes for the application to clear screening.</p>`;
+  } else {
+    banner.classList.add('v-ok');
+    banner.innerHTML=`<h3>Screening feasible — all ${total} rows pass</h3><p>Move to the Fund-Source Router and the Mock Scoring Tool. Screening passage puts you in front of a panel; it earns zero points.</p>`;
+  }
+}
+
+/* ═══════════════════════════ CHECKLISTS ═══════════════════════════ */
+const REQ_DOCS = [
+  ['MTC Base Application','County Program form — every field maps to a scoring criterion (see MTC tab field map)'],
+  ['Contra Costa Supplemental Application','CCTA-specific responses; includes the Project Funding Plan'],
+  ['MTC Complete Streets Checklist (draft)','Filed via the MTC portal before formal submittal; CBPAC reviews Sep 21, 2026; transit-operator review under Res. 4739'],
+  ['Project Funding Plan','Phase-by-phase costs, secured vs. unsecured sources, match % — feeds Criterion 3'],
+  ['Resolution of Local Support & Compliance','Consistent with MTC template; screening row 3'],
+  ['Project Mapping / GIS files','Boundaries, LTS classifications, supporting data layers — screening row 6']
+];
+const REC_DOCS = [
+  ['5-minute field video','Replaces prior-cycle site visits; walk the corridor, show the deficiency'],
+  ['Big-data need evidence','StreetLight / Replica / BayViz / HIN / SafeTREC TIMS exports supporting purpose & need'],
+  ['Letters of support','Elected officials, partner agencies, advocacy groups, residents — Criterion 9 asks who signed'],
+  ['CMAQ Air Quality Input Form','Required if electing CMAQ; produces MTC\u2019s 10 AQ points'],
+  ['TFCA C-E calculation','Air District spreadsheet output — eligibility threshold, run it before writing'],
+  ['EV siting/mapping output','Only if scope adds EV chargers']
+];
+function renderChecklists(){
+  const mk = (arr)=>arr.map(([n,d],i)=>`<div class="cl-item" onclick="this.classList.toggle('checked')"><div class="box"></div><div><div class="cl-name">${n}</div><div class="cl-desc">${d}</div></div></div>`).join('');
+  document.getElementById('checklist-required').innerHTML = mk(REQ_DOCS);
+  document.getElementById('checklist-recommended').innerHTML = mk(REC_DOCS);
+}
+
+/* ═══════════════════════════ ROUTER ═══════════════════════════ */
+const NOM_TARGETS = [
+  ['obag','MTC consideration · OBAG Cycle-4 (ATS)'],
+  ['care','MTC consideration · CARE / REAP'],
+  ['tfca','Air District · TFCA Additional'],
+  ['tlc12','RTPC · TLC-12 Cycle-3'],
+  ['tlc25','WCCTAC · TLC-25 Cycle-3 (West Co.)'],
+  ['pbtf13','CBPAC · PBTF-13 Cycle-3'],
+  ['pbtf26','WCCTAC · PBTF-26 Cycle-3 (West Co.)']
+];
+function runRouter(){
+  const sub=document.getElementById('r-sub').value;
+  const cost=parseFloat(document.getElementById('r-cost').value)||0;
+  const req=parseFloat(document.getElementById('r-req').value)||0;
+  const type=document.getElementById('r-type').value;
+  const cls=document.getElementById('r-class').value;
+  const phase=document.getElementById('r-phase').value;
+  const fed=getCB('r-fed'), cbpp=getCB('r-cbpp'), cbtp=getCB('r-cbtp');
+  const rows=document.getElementById('nom-rows'); rows.innerHTML='';
+  const answered = sub && type && phase && req>0;
+  const R = {};
+
+  const paintOnly = cls==='paint';
+  const singlePhase = phase==='design';
+  const isPlan = type==='plan';
+
+  // OBAG 4 ATS
+  if(!answered) R.obag=['na','Complete the questions'];
+  else if(!fed) R.obag=['no','Needs STP/CMAQ eligibility + active Caltrans master agreement'];
+  else if(req<500000) R.obag=['no','Below $500K OBAG minimum'];
+  else if(paintOnly) R.obag=['no','Paint-only Class II/III scopes are ineligible'];
+  else if(singlePhase && !isPlan) R.obag=['no','Single-phase (design/env-only) scopes are ineligible'];
+  else if(isPlan) R.obag=['no','Stand-alone plans/studies are ineligible for OBAG ATS'];
+  else R.obag=['yes','Federal-eligible capital scope ≥ $500K; 11.47% match required'];
+
+  // CARE
+  if(!answered) R.care=['na',''];
+  else if(!cbtp) R.care=['no','Must be named in a Community-Based Transportation Plan'];
+  else if(req<250000) R.care=['no','Below $250K minimum'];
+  else R.care=['yes','CBTP-named; funds design & construction-readiness ($3.1M pool)'];
+
+  // TFCA
+  if(!answered) R.tfca=['na',''];
+  else if(!(cls==='c1'||cls==='c4'||cls==='bikepark')) R.tfca=['no','Only Class I/IV bikeways, cycle tracks, or bike parking/detection'];
+  else if(req<500000) R.tfca=['no','Below $500K minimum'];
+  else R.tfca=['yes','Eligible facility class; must clear ≤$1M/weighted-ton C-E'];
+
+  // TLC-12
+  if(!answered) R.tlc12=['na',''];
+  else if(sub==='east') R.tlc12=['no','East County is ineligible for TLC Cycle-3 (eBART capitalization)'];
+  else if(req<250000) R.tlc12=['no','Below $250K minimum'];
+  else if(type==='program') R.tlc12=['no','Operations/incentive programs are TLC-ineligible'];
+  else if(isPlan) R.tlc12=['yes','Eligible as a plan/study — capped at 5% of the subregional share'];
+  else if(singlePhase) R.tlc12=['no','TLC funds no design/ROW/env-only scopes — must include implementation + funded construction'];
+  else R.tlc12=['yes','Walkability-supportive project with implementation; scored by your RTPC'];
+
+  // TLC-25 (West only)
+  if(!answered) R.tlc25=['na',''];
+  else if(sub!=='west') R.tlc25=['no','West County sponsors/projects only'];
+  else R.tlc25=[R.tlc12[0]==='yes'?'yes':'no', R.tlc12[0]==='yes'?'West County additional TLC funds (WCCTAC-scored)':'Same TLC rules apply'];
+
+  // PBTF-13
+  if(!answered) R.pbtf13=['na',''];
+  else if(!cbpp) R.pbtf13=['no','Countywide share funds only CBPP-listed projects'];
+  else if(!(type==='pedbike'||type==='cs')) R.pbtf13=['no','Ped/bike facilities only — no planning studies, operations, or maintenance'];
+  else if(req<250000) R.pbtf13=['no','Below $250K minimum'];
+  else if(phase!=='full') R.pbtf13=['no','Must result in a completed, publicly usable facility'];
+  else R.pbtf13=['yes','CBPP-listed ped/bike facility completing a usable project'];
+
+  // PBTF-26
+  if(!answered) R.pbtf26=['na',''];
+  else if(sub!=='west') R.pbtf26=['no','West County only'];
+  else R.pbtf26=[(type==='pedbike'||type==='cs')&&req>=250000?'yes':'no','West Co. share — may also fund maintenance/rehab of trails'];
+
+  NOM_TARGETS.forEach(([k,name])=>{
+    const [flag,why]=R[k];
+    rows.insertAdjacentHTML('beforeend',
+      `<div class="nom-row"><div><div class="nom-name">${name}</div><div class="nom-why">${why||''}</div></div><div class="nom-flag ${flag}">${flag==='yes'?'YES':flag==='no'?'NO':'—'}</div></div>`);
+  });
+}
+
+/* ═══════════════════════════ TIMELINE ═══════════════════════════ */
+const TASKS = [
+  {name:'Confirm program targets, eligibility & application slots', owner:'Project lead', lead:5.5, gov:false, deliverable:'Program selection memo; router output'},
+  {name:'Verify LRSP/safety-plan coverage of scope', owner:'Engineering', lead:5, gov:false, deliverable:'Plan citation for screening row 2'},
+  {name:'Resolution of Local Support — council action', owner:'City Clerk / Council', lead:4.5, gov:true, deliverable:'Adopted resolution per MTC template'},
+  {name:'Draft MTC Base Application', owner:'Grants lead', lead:4.5, gov:false, deliverable:'Complete Base App with all sections'},
+  {name:'Draft Contra Costa Supplemental + Funding Plan', owner:'Grants lead', lead:4, gov:false, deliverable:'Supplemental + phase-by-phase funding plan'},
+  {name:'Complete Streets Checklist — portal draft + transit operator review', owner:'Engineering', lead:4, gov:false, deliverable:'Portal submission before formal filing'},
+  {name:'Secure match commitments (non–Measure J sources for scoring)', owner:'Finance', lead:3.5, gov:true, deliverable:'Committed match letters; Criterion 3 target %'},
+  {name:'GIS layer package (LTS network, HIN, boundaries)', owner:'GIS', lead:3, gov:false, deliverable:'Shapefiles/GeoJSON per screening row 6'},
+  {name:'Letters of support', owner:'Project lead', lead:3, gov:false, deliverable:'Signed letters — electeds, partners, public'},
+  {name:'CMAQ Air Quality Input Form', owner:'Engineering', lead:2.5, gov:false, cond:'t-cmaq', deliverable:'MTC AQ form outputs'},
+  {name:'TFCA cost-effectiveness calculation', owner:'Engineering', lead:2.5, gov:false, cond:'t-tfca', deliverable:'Air District C-E spreadsheet ≤ $1M/ton'},
+  {name:'Field video + supporting data exports', owner:'Engineering', lead:2, gov:false, cond:'t-video', deliverable:'≤5-min video; StreetLight/TIMS exports'},
+  {name:'Internal mock-score & red-team review', owner:'Grants lead', lead:1.5, gov:false, deliverable:'Scored draft against Table 2; gap fixes'},
+  {name:'Assemble single PDF (≤20 pages + forms) & submit', owner:'Grants lead', lead:0.5, gov:false, deliverable:'Submitted to CCTA before 5 PM Aug 17'}
+];
+function addDays(d,n){ const r=new Date(d); r.setDate(r.getDate()+n); return r; }
+function diffDays(a,b){ return Math.round((b-a)/86400000); }
+function fmtDate(d){ return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+
+function generateTimeline(){
+  const si=document.getElementById('tg-start'), di=document.getElementById('tg-deadline');
+  const start = si.value ? new Date(si.value+'T00:00:00') : new Date();
+  if(!si.value){ si.value = start.toISOString().slice(0,10); }
+  const deadline = di.value ? new Date(di.value+'T00:00:00') : new Date('2026-08-17T00:00:00');
+  const gMult = parseFloat(document.getElementById('tg-council').value);
+  const iMult = parseFloat(document.getElementById('tg-internal').value);
+  STATE.tlStart=start; STATE.tlDeadline=deadline;
+
+  const tasks = TASKS.filter(t=>!t.cond || getCB(t.cond)).map(t=>{
+    const mult = t.gov ? gMult : iMult;
+    const leadDays = Math.round(t.lead*7*mult);
+    const due = addDays(deadline, -Math.max(0, Math.round((t.lead-0.5)*7*mult*0.35)));
+    const mustStart = addDays(deadline, -leadDays);
+    const slack = diffDays(start, mustStart);
+    let status = slack>=10?'ot': slack>=0?'ti': slack>=-10?'ar':'nf';
+    return {...t, mustStart, due, status, leadDays};
+  });
+  STATE.generatedTasks = tasks;
+
+  const tally={ot:0,ti:0,ar:0,nf:0}; tasks.forEach(t=>tally[t.status]++);
+  const v=document.getElementById('tl-verdict'); v.style.display='block'; v.className='verdict';
+  const days = diffDays(start,deadline);
+  if(tally.nf>0){ v.classList.add('v-stop'); v.innerHTML=`<h3>${days} days to deadline — ${tally.nf} task(s) not feasible on standard lead times</h3><p>Compress by parallelizing, using an already-calendared council date for the resolution, or trimming scope to documents already in hand. Governance items break first.</p>`; }
+  else if(tally.ar>0||tally.ti>2){ v.classList.add('v-warn'); v.innerHTML=`<h3>${days} days to deadline — feasible but tight</h3><p>${tally.ar} at risk, ${tally.ti} tight. Start governance-dependent items (resolution, match commitments) this week.</p>`; }
+  else { v.classList.add('v-ok'); v.innerHTML=`<h3>${days} days to deadline — on track</h3><p>All tasks have slack on your stated cadence. Lock the internal mock-score date now; it always slips last and matters most.</p>`; }
+
+  const list=document.getElementById('task-list');
+  const lbl={ot:'On Track',ti:'Tight',ar:'At Risk',nf:'Not Feasible'};
+  list.innerHTML = tasks.map(t=>
+    `<div class="task-item"><div class="t-date">Start by<br><b>${fmtDate(t.mustStart)}</b></div>
+     <div><div class="t-name">${t.name}</div><div class="t-note">${t.owner} · ${t.deliverable}</div></div>
+     <div class="status-chip st-${t.status}">${lbl[t.status]}</div></div>`).join('');
+
+  // Gantt
+  const g=document.getElementById('gantt-grid'); g.style.display='block';
+  const span=Math.max(1,diffDays(start,deadline));
+  const today=new Date(); today.setHours(0,0,0,0);
+  const todayPct = Math.max(0,Math.min(100, diffDays(start,today)/span*100));
+  g.innerHTML = tasks.map(t=>{
+    const l = Math.max(0, diffDays(start,t.mustStart)/span*100);
+    const r = Math.min(100, diffDays(start,deadline)/span*100);
+    const w = Math.max(2, (100-l)*0.92 - (100-r));
+    return `<div class="g-row"><div class="g-name">${t.name}</div>
+      <div class="g-track"><div class="g-bar st-${t.status}" style="left:${l}%;width:${Math.max(2,Math.min(100-l,w))}%"></div>
+      <div class="g-today" style="left:${todayPct}%"></div></div></div>`;
+  }).join('');
+}
+function exportICS(){
+  if(!STATE.generatedTasks.length){ generateTimeline(); }
+  const pad=n=>String(n).padStart(2,'0');
+  const dstr=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  const now=new Date();
+  const stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
+  let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//TrafficGrants.ai//CCFP Workbench//EN\r\n';
+  STATE.generatedTasks.forEach((t,i)=>{
+    ics+=`BEGIN:VEVENT\r\nUID:ccfp-${i}-${stamp}@trafficgrants.ai\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${dstr(t.mustStart)}\r\nDTEND;VALUE=DATE:${dstr(addDays(t.mustStart,1))}\r\nSUMMARY:[CCFP] Start: ${t.name.replace(/[\\,;]/g,' ')}\r\nDESCRIPTION:Owner: ${t.owner}\\nDeliverable: ${t.deliverable}\\nGenerated by TrafficGrants.ai CCFP Workbench\r\nEND:VEVENT\r\n`;
+  });
+  ics+='END:VCALENDAR\r\n';
+  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='CCFP_2026_Timeline.ics'; a.click();
+}
+
+/* ═══════════════════════════ SCORING ═══════════════════════════ */
+/* Criterion definitions: each has inputs (checkboxes 'cb', scales 'sc', selects 'sel', numbers 'num') and a scorer. */
+const CRITERIA = [
+ {id:'c1', max:20, name:'Criterion 1 · Vision Zero Safety & Injury Prevention', band:'0–5 minimal / not on a HIN / LTS 3–4 · 6–10 moderate, local HIN, LTS 2–3 · 11–20 LTS-1 on a regional or countywide HIN with adopted VZ policy + KSI-elimination timeline',
+  html:`
+   <label class="f-label">Highest injury-network designation of the project location</label>
+   <select class="f-input" id="c1-hin" onchange="updateScore()"><option value="0">Not on any HIN</option><option value="1">Local HIN</option><option value="2">Countywide HIN</option><option value="3">Regional HIN (MTC)</option></select>
+   <label class="f-label">Level of Traffic Stress delivered by the final scope</label>
+   <select class="f-input" id="c1-lts" onchange="updateScore()"><option value="4">LTS 3–4 (or n/a)</option><option value="3">LTS 2–3</option><option value="1">LTS 1</option></select>
+   <div style="margin-top:10px;">
+   <div class="cb-item" data-cb="c1-vz" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Jurisdiction-wide Vision Zero policy resolution adopted</span></div>
+   <div class="cb-item" data-cb="c1-timeline" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Locally adopted timeline to eliminate fatal &amp; severe injuries</span></div>
+   <div class="cb-item" data-cb="c1-cm" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Caltrans/FHWA proven countermeasures cited with quantified CRFs</span></div>
+   <div class="cb-item" data-cb="c1-speed" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Reduces maximum potential vehicle speed (bulb-outs, geometry, AB 43 commitment)</span></div>
+   <div class="cb-item" data-cb="c1-kinetic" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Quantifies severity/kinetic-energy reduction ($ and % vs. the $1.3B countywide KSI cost)</span></div>
+   </div>
+   <label class="f-label">CCTSAP collision patterns addressed (systemic, multi-location)</label>
+   <div class="scale-row"><span class="scale-lbl">Patterns addressed (speeding, DUI, trail crossings, unprotected lefts, seniors/youth, slip lanes…)</span>
+     <button class="scale-btn" data-v="0" onclick="setScale(this)">0</button><button class="scale-btn" data-v="1" onclick="setScale(this)">1–2</button><button class="scale-btn" data-v="2" onclick="setScale(this)">3+</button>
+   </div><div class="scale-holder" data-scale="c1-patterns"></div>`,
+  score:(mode)=>{
+    const hin=+document.getElementById('c1-hin').value;
+    const lts=+document.getElementById('c1-lts').value;
+    let base;
+    if(hin>=2 && lts===1) base=13; else if(hin>=1 && lts<=3) base=7; else base=2;
+    let add=0;
+    if(getCB('c1-vz'))add+=2; if(getCB('c1-timeline'))add+=2; if(getCB('c1-cm'))add+=1.5;
+    if(getCB('c1-speed'))add+=1; if(getCB('c1-kinetic'))add+=1; add+=getScale('c1-patterns');
+    let cap = (hin>=2&&lts===1)?20 : (hin>=1)?10 : 5;
+    if(mode==='program'){ base=Math.max(base,7); cap=Math.max(cap,14); }
+    return Math.min(cap, Math.round(base+add));
+  }},
+ {id:'c2', max:6, name:'Criterion 2 · Public Health', band:'0–1 minimal · 2–4 moderate · 5–6 significant',
+  html:`
+   <div class="scale-row"><span class="scale-lbl">GHG &amp; air-pollution reduction demonstrated with tools</span>
+    <button class="scale-btn" data-v="0" onclick="setScale(this)">None</button><button class="scale-btn" data-v="1" onclick="setScale(this)">Qualitative</button><button class="scale-btn" data-v="2" onclick="setScale(this)">Quantified</button></div><div class="scale-holder" data-scale="c2-ghg"></div>
+   <div class="scale-row"><span class="scale-lbl">Net new trees added (climate adaptation / shade / Tree Equity)</span>
+    <button class="scale-btn" data-v="0" onclick="setScale(this)">0</button><button class="scale-btn" data-v="1" onclick="setScale(this)">Some</button><button class="scale-btn" data-v="2" onclick="setScale(this)">Substantial</button></div><div class="scale-holder" data-scale="c2-trees"></div>
+   <div class="cb-item" data-cb="c2-php" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Qualified public-health professional committed in writing to participate</span></div>
+   <div class="cb-item" data-cb="c2-health" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Physical/mental health benefits articulated at the individual level</span></div>`,
+  score:(mode)=>{ let s=getScale('c2-ghg')+getScale('c2-trees'); if(getCB('c2-php'))s+=1; if(getCB('c2-health'))s+=1; return Math.min(6,s); }},
+ {id:'c3', max:8, name:'Criterion 3 · Total Cost & Funding Match (computed)', band:'11.47% = 0 · 20% = 2 · 30% = 4 · 40% = 6 · 50% = 7 · 60% = 8. Measure J funds are excluded from the leverage calculation.',
+  html:`
+   <div class="form-row">
+    <div><label class="f-label">Total project cost ($)</label><input class="f-input" id="c3-cost" type="number" min="0" oninput="updateScore()"></div>
+    <div><label class="f-label">Secured non-grant, non-Measure-J match ($)</label><input class="f-input" id="c3-match" type="number" min="0" oninput="updateScore()"></div>
+   </div>
+   <div class="band-note" id="c3-readout">Enter cost and match to compute the ladder score and the 11.47% minimum.</div>`,
+  score:()=>{
+    const c=parseFloat(document.getElementById('c3-cost').value)||0;
+    const m=parseFloat(document.getElementById('c3-match').value)||0;
+    const ro=document.getElementById('c3-readout');
+    if(!c){ ro.textContent='Enter cost and match to compute the ladder score and the 11.47% minimum.'; return 0; }
+    const pct=m/c*100;
+    const min=(c*0.1147).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+    let s=0; if(pct>=60)s=8; else if(pct>=50)s=7; else if(pct>=40)s=6; else if(pct>=30)s=4; else if(pct>=20)s=2; else s=0;
+    ro.innerHTML=`Match = <b>${pct.toFixed(1)}%</b> → <b>${s} pts</b>. OBAG minimum 11.47% = <b>${min}</b>. Next rung: ${s<8?['20%','20%','30%','40%','40%','50%','50%','60%'][s]+' match':'maxed'}.`;
+    return s;
+  }},
+ {id:'c4', max:4, name:'Criterion 4 · Safe System Approach Bundled Projects', band:'0 minimal · 1–2 moderate · 3–4 significant (multi-jurisdiction / multi-agency bundling)',
+  html:`
+   <div class="cb-item" data-cb="c4-juris" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Partners with another (smaller / EPC / resource-limited) jurisdiction; scope crosses boundaries</span></div>
+   <div class="cb-item" data-cb="c4-agency" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Cross-agency partnership (public health, park district, utility, flood district, NGO)</span></div>
+   <div class="cb-item" data-cb="c4-trail" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Trail-crossing safety with collaborative EBRPD participation</span></div>
+   <div class="cb-item" data-cb="c4-fiber" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Includes fiberoptic broadband construction alongside the transportation scope</span></div>`,
+  score:()=>{ let s=0; ['c4-juris','c4-agency','c4-trail','c4-fiber'].forEach(k=>{if(getCB(k))s+=1.2;}); return Math.min(4,Math.round(s)); }},
+ {id:'c5', max:8, name:'Criterion 5 · Deliverability, Readiness & Feasibility', band:'0 if design < 35% · 1–2 minimal · 3–5 design < 65% and/or SB-71 · 6–8 significant / Quick-Build / SB-71 final scope',
+  html:`
+   <label class="f-label">Design completion at submittal</label>
+   <select class="f-input" id="c5-design" onchange="updateScore()"><option value="0">&lt; 35%</option><option value="1">35–64%</option><option value="2">≥ 65%</option><option value="3">Quick-Build (mostly/entirely)</option></select>
+   <div style="margin-top:10px;">
+   <div class="cb-item" data-cb="c5-sb71" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>SB-71-eligible scope (streamlined CEQA)</span></div>
+   <div class="cb-item" data-cb="c5-row" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>All necessary right-of-way already acquired (or none needed)</span></div>
+   <div class="cb-item" data-cb="c5-2030" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Open to public use no later than 2030; realistic construction start stated</span></div>
+   <div class="cb-item" data-cb="c5-om" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>O&amp;M, repair &amp; lifecycle costs quantified ($ and frequency) and committed</span></div>
+   <div class="cb-item" data-cb="c5-record" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Sponsor delivery record quantified vs. countywide Cycle-2 averages (delays, audit-ready invoicing)</span></div>
+   </div>`,
+  score:(mode)=>{
+    const d=+document.getElementById('c5-design').value;
+    if(d===0 && mode!=='program') return 0;
+    let s = d===3?6 : d===2?5 : d===1?3 : 2;
+    if(getCB('c5-sb71'))s+=1; if(getCB('c5-row'))s+=0.5; if(getCB('c5-2030'))s+=0.5;
+    if(getCB('c5-om'))s+=0.5; if(getCB('c5-record'))s+=0.5;
+    return Math.min(8,Math.round(s));
+  }},
+ {id:'c6', max:9, name:'Criterion 6 · Improve System/Network Connectivity', band:'1–3 not a gap closure / minimal · 3–6 moderate · 7–9 significant',
+  html:`
+   <div class="cb-item" data-cb="c6-gap" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Closes a gap in an existing pedestrian/bikeway network or removes an access barrier</span></div>
+   <div class="cb-item" data-cb="c6-dest" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Facilitates connections to work, public school, health facilities, or transit</span></div>
+   <div class="cb-item" data-cb="c6-shortcut" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Shortens/straightens a route or opens a gate/fence/wall to adjacent trail access (incl. retail/grocery access)</span></div>
+   <div class="cb-item" data-cb="c6-plan" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Included in MTC's Active Transportation Plan or the CBPP Low-Stress Network map</span></div>`,
+  score:(mode)=>{
+    let s=1; if(getCB('c6-gap'))s+=3.5; if(getCB('c6-dest'))s+=2; if(getCB('c6-shortcut'))s+=1.5; if(getCB('c6-plan'))s+=2;
+    if(mode==='program' && s<4) s=4;
+    return Math.min(9,Math.round(s));
+  }},
+ {id:'c7', max:6, name:'Criterion 7 · Range & Number of Users', band:'1–2 unknown/minimal · 3–5 moderate · 6 significant',
+  html:`
+   <div class="cb-item" data-cb="c7-aaa" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Serves all ages &amp; abilities and increases user counts within the project limits (estimated)</span></div>
+   <div class="cb-item" data-cb="c7-epc" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Serves an Equity Priority Community (residence or work)</span></div>
+   <div class="cb-item" data-cb="c7-vuln" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Reduces senior/youth vulnerable-population collision patterns</span></div>
+   <div class="cb-item" data-cb="c7-ada" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>ADA Transition Plan completion % stated; universal design beyond compliance</span></div>
+   <div class="cb-item" data-cb="c7-ord" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Jurisdiction commits to a bicycle parking &amp; charging ordinance (per CCFP date)</span></div>
+   <div class="cb-item" data-cb="c7-vmt" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Reduces congestion/VMT in an urbanized area; improves job access or cargo-bike goods movement</span></div>`,
+  score:()=>{ let s=1; ['c7-aaa','c7-epc','c7-vuln','c7-ada','c7-ord','c7-vmt'].forEach(k=>{if(getCB(k))s+=1;}); return Math.min(6,Math.round(s)); }},
+ {id:'c8', max:2, name:'Criterion 8 · Latent Demand', band:'0 unknown/minimal · 1 moderate · 2 significant',
+  html:`
+   <div class="cb-item" data-cb="c8-density" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>High population/employment density, land-use mix, or low/zero-vehicle households documented</span></div>
+   <div class="cb-item" data-cb="c8-epc" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Located within a Plan Bay Area Equity Priority Community</span></div>`,
+  score:()=>{ let s=0; if(getCB('c8-density'))s+=1; if(getCB('c8-epc'))s+=1; return Math.min(2,s); }},
+ {id:'c9', max:3, name:'Criterion 9 · Public Engagement, Outreach & Policy Support', band:'0 minimal · 1 moderate · 2–3 significant / Quick-Build engagement / adopted VZ-consistent policy',
+  html:`
+   <div class="cb-item" data-cb="c9-cbpp" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>In the adopted CBPP future network / ranked project list (or a locally adopted plan with dates)</span></div>
+   <div class="cb-item" data-cb="c9-vzres" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Locally adopted VZ policy resolution — safety-before-speed, countywide template language, public KSI commitment URL</span></div>
+   <div class="cb-item" data-cb="c9-letters" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Letters of support from electeds, organizations, and residents attached</span></div>
+   <div class="cb-item" data-cb="c9-qb" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Quick-Build / demonstration activities serve as engagement and support-building</span></div>`,
+  score:()=>{ let s=0; if(getCB('c9-cbpp'))s+=1; if(getCB('c9-vzres'))s+=1; if(getCB('c9-letters'))s+=0.5; if(getCB('c9-qb'))s+=1; return Math.min(3,Math.round(s)); }},
+ {id:'c10', max:6, name:'Criterion 10 · Alignment with Regional Policy & Objectives', band:'0–1 minimal · 2–3 moderate · 4–6 significant (e.g., project identified in a CBTP)',
+  html:`
+   <div class="cb-item" data-cb="c10-cbtp" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Project identified in a Community-Based Transportation Plan</span></div>
+   <div class="cb-item" data-cb="c10-scale" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Scalable &amp; replicable by other jurisdictions / transit agencies</span></div>
+   <div class="cb-item" data-cb="c10-prohousing" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Jurisdiction is an HCD Prohousing Designation Program member (documented)</span></div>
+   <div class="cb-item" data-cb="c10-housing" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Housing supply growth quantified (units, %, entitled pipeline) and tied to the project</span></div>`,
+  score:()=>{ let s=0; if(getCB('c10-cbtp'))s+=3; if(getCB('c10-scale'))s+=1; if(getCB('c10-prohousing'))s+=1; if(getCB('c10-housing'))s+=1; return Math.min(6,Math.round(s)); }},
+ {id:'c11', max:2, name:'Criterion 11 · Prioritizing Public Space', band:'0 minimal · 1 moderate · 2 significant',
+  html:`
+   <div class="cb-item" data-cb="c11-park" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Right-sizes vehicle parking / adopts parking policy reform (maximums, removed minimums, demand pricing)</span></div>
+   <div class="cb-item" data-cb="c11-zone" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Vehicle-free commercial area or Entertainment Zone with physically separated ped priority</span></div>
+   <div class="cb-item" data-cb="c11-bike" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Adds APBP-compliant bicycle parking (covered/secured/adaptive/cargo; net-new counts stated — serpentine/grid ineligible)</span></div>`,
+  score:()=>{ let s=0; if(getCB('c11-park'))s+=1; if(getCB('c11-zone'))s+=1; if(getCB('c11-bike'))s+=0.5; return Math.min(2,Math.round(s)); }},
+ {id:'c12', max:2, name:'Criterion 12 · Increase or Sustain Transit Ridership', band:'0 minimal · 1 moderate (bus) · 2 significant (rail) — max only with a written Transit First commitment by Jul 31, 2027',
+  html:`
+   <label class="f-label">Transit relationship</label>
+   <select class="f-input" id="c12-transit" onchange="updateScore()"><option value="0">None / minimal</option><option value="1">Bus stop/route access, shelters, mobility hub</option><option value="2">Rail station access (BART / rail)</option></select>
+   <div style="margin-top:8px;">
+   <div class="cb-item" data-cb="c12-tf" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Written Transit First policy commitment by Jul 31, 2027 (MTC template language)</span></div>
+   <div class="cb-item" data-cb="c12-toc" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Within 2 miles / 15 min travel time of a Transit-Oriented Community; PPA % stated</span></div>
+   </div>`,
+  score:()=>{ let s=+document.getElementById('c12-transit').value; if(!getCB('c12-tf')&&s>1)s=1.5; if(getCB('c12-toc'))s+=0.5; return Math.min(2,Math.round(s)); }}
+];
+
+const MTC_CRITERIA = [
+ {id:'m1', max:10, name:'MTC · Regional Alignment', band:'PBA 2050+ strategies · Res. 4400 · Complete Streets · Transit Transformation Action Plan · Transit Priority (Res. 4739)',
+  html:`
+   <div class="cb-item" data-cb="m1-pba" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Names specific PBA 2050+ strategies the project implements</span></div>
+   <div class="cb-item" data-cb="m1-safety" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Advances Regional Safety / Vision Zero Policy (Res. 4400)</span></div>
+   <div class="cb-item" data-cb="m1-cs" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Complete Streets checklist filed; design responds to operator comments</span></div>
+   <div class="cb-item" data-cb="m1-ttap" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Implements Transit Transformation Action Plan actions (wayfinding, access, priority)</span></div>
+   <div class="cb-item" data-cb="m1-tppr" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Consistent with Transit Priority Policy for Roadways (Res. 4739)</span></div>`,
+  score:()=>{ let s=0; ['m1-pba','m1-safety','m1-cs','m1-ttap','m1-tppr'].forEach(k=>{if(getCB(k))s+=2;}); return Math.min(10,s); }},
+ {id:'m2', max:5, name:'MTC · Federal Performance Goals', band:'Safety · condition · reliability · freight/economy · congestion · environment',
+  html:`
+   <div class="scale-row"><span class="scale-lbl">Goal areas with documented improvement</span>
+    <button class="scale-btn" data-v="1" onclick="setScale(this)">1–2</button><button class="scale-btn" data-v="3" onclick="setScale(this)">3–4</button><button class="scale-btn" data-v="5" onclick="setScale(this)">5–6</button></div><div class="scale-holder" data-scale="m2-goals"></div>`,
+  score:()=>Math.min(5,getScale('m2-goals'))},
+ {id:'m3', max:10, name:'MTC · Deliverability & Risk', band:'Sponsor capacity · recent regional-fund delivery record · schedule/risk credibility',
+  html:`
+   <div class="cb-item" data-cb="m3-cap" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Sponsor capacity &amp; expertise demonstrated (staffing, SPOC, federal-aid experience)</span></div>
+   <div class="cb-item" data-cb="m3-record" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Recent on-time delivery of regional funds, quantified (OBAG 3, prior cycles)</span></div>
+   <div class="cb-item" data-cb="m3-schedule" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>Credible schedule with risks identified and mitigations stated; obligation well before Jan 31, 2031</span></div>
+   <div class="cb-item" data-cb="m3-row" onclick="toggleCB(this);updateScore()"><div class="box"></div><span>NEPA class of action identified; ROW status resolved</span></div>`,
+  score:()=>{ let s=0; if(getCB('m3-cap'))s+=2.5; if(getCB('m3-record'))s+=3; if(getCB('m3-schedule'))s+=2.5; if(getCB('m3-row'))s+=2; return Math.min(10,Math.round(s)); }},
+ {id:'m4', max:10, cmaq:true, name:'MTC · Air Quality Benefits (CMAQ only)', band:'Relative cost-effectiveness in reducing criteria pollutants — from the OBAG 4 AQ Input Form',
+  html:`
+   <div class="scale-row"><span class="scale-lbl">Cost-effectiveness vs. peer CMAQ projects (self-assessed from AQ Input Form output)</span>
+    <button class="scale-btn" data-v="2" onclick="setScale(this)">Weak</button><button class="scale-btn" data-v="5" onclick="setScale(this)">Middle</button><button class="scale-btn" data-v="8" onclick="setScale(this)">Strong</button><button class="scale-btn" data-v="10" onclick="setScale(this)">Top tier</button></div><div class="scale-holder" data-scale="m4-ce"></div>`,
+  score:()=>getScale('m4-ce')}
+];
+
+function setScale(el){
+  const row=el.closest('.scale-row');
+  row.querySelectorAll('.scale-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  // store on the sibling holder
+  const holder=row.nextElementSibling;
+  if(holder&&holder.classList.contains('scale-holder')) holder.dataset.v=el.dataset.v;
+  updateScore();
+}
+function getScale(name){
+  const h=document.querySelector(`.scale-holder[data-scale="${name}"]`);
+  return h&&h.dataset.v?parseInt(h.dataset.v,10):0;
+}
+
+function renderCriteria(){
+  const wrap=document.getElementById('crit-list');
+  wrap.innerHTML='';
+  const all=[...CRITERIA, ...MTC_CRITERIA];
+  all.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='crit'+(i===0?' open':''); d.id='crit-'+c.id;
+    d.innerHTML=`<div class="crit-head" onclick="this.parentElement.classList.toggle('open')">
+      <h3>${c.name}</h3><div class="pts"><span id="pts-${c.id}">0</span><span class="mx"> / ${c.max}</span></div></div>
+      <div class="crit-body">${c.html}<div class="band-note"><b>Published band:</b> ${c.band}</div></div>`;
+    wrap.appendChild(d);
+  });
+}
+
+function updateScore(){
+  const mode=document.getElementById('sc-mode').value;
+  const mtc=document.getElementById('sc-mtc').value;
+  let ccta=0;
+  const minis=[]; const gaps=[];
+  CRITERIA.forEach(c=>{
+    const s=c.score(mode); ccta+=s;
+    document.getElementById('pts-'+c.id).textContent=s;
+    minis.push([c.name.replace(/Criterion \d+ · /,''),s,c.max]);
+    if(c.max-s>=3) gaps.push([c.name,c.max-s]);
+  });
+  let mtcPts=0, denom=76;
+  MTC_CRITERIA.forEach(c=>{
+    const el=document.getElementById('crit-'+c.id);
+    const applies = mtc!=='none' && (!c.cmaq || mtc==='cmaq');
+    el.style.display=applies?'':'none';
+    const s=applies?c.score():0;
+    document.getElementById('pts-'+c.id).textContent=s;
+    if(applies){ mtcPts+=s; }
+  });
+  if(mtc==='stp')denom=101; if(mtc==='cmaq')denom=111;
+  const total=ccta+mtcPts;
+  document.getElementById('sc-total').textContent=total;
+  document.getElementById('sc-denom').textContent=denom;
+  document.getElementById('sc-fill').style.width=Math.min(100,total/denom*100)+'%';
+  document.getElementById('sc-minis').innerHTML =
+    `<div class="mini-row"><span>CCTA subtotal</span><b>${ccta} / 76</b></div>`+
+    (mtc!=='none'?`<div class="mini-row"><span>MTC subtotal</span><b>${mtcPts} / ${mtc==='cmaq'?35:25}</b></div>`:'')+
+    minis.map(([n,s,m])=>`<div class="mini-row"><span>${n}</span><b>${s}/${m}</b></div>`).join('');
+  const g=document.getElementById('sc-gaps');
+  g.innerHTML = gaps.length? `<div class="small" style="font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-orange);margin-bottom:4px;">Largest gaps</div>`+gaps.sort((a,b)=>b[1]-a[1]).slice(0,4).map(([n,d])=>`<div class="gap-hint">−${d} · ${n.replace(/ ·.*$/,'').replace('Criterion ','C')}</div>`).join('') : '<div class="small">No criterion leaving 3+ points on the table.</div>';
+}
+
+/* ═══════════════════════════ CONCORD GATE ═══════════════════════════ */
+const GATE_HASH='62a7f2881ca49a39a5bad5cf256d27e862e5ff5353918d216a9e25b93fe78c6e';
+async function tryGate(){
+  const pw=document.getElementById('gate-pw').value;
+  const err=document.getElementById('gate-err');
+  let ok=false;
+  try{
+    if(window.crypto&&crypto.subtle){
+      const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
+      const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+      ok = hex===GATE_HASH;
+    } else {
+      ok = btoa(pw.split('').reverse().join(''))==='ISFrZWhzaWhiQQ==';
+    }
+  }catch(e){ ok = btoa(pw.split('').reverse().join(''))==='ISFrZWhzaWhiQQ=='; }
+  if(ok){
+    STATE.unlocked=true;
+    document.getElementById('gate-wrap').style.display='none';
+    document.getElementById('concord-content').style.display='block';
+  } else {
+    err.textContent='Access phrase not recognized.';
+  }
+}
+
+/* ═══════════════════════════ INIT ═══════════════════════════ */
+renderPreflight();
+renderChecklists();
+runRouter();
+renderCriteria();
+updateScore();
+document.getElementById('tg-start').value = new Date().toISOString().slice(0,10);
+generateTimeline();
+</script>
+<script src="site-blanket-disclosure.js" defer></script>
+</body>
+</html>
