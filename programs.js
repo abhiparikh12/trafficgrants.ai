@@ -1,7 +1,7 @@
 window.TG_PROGRAMS = [
   {
-    "title": "Statewide Park Program (SPP) — Round 5 (Prop 4)",
-    "agency": "California State Parks — OGALS",
+    "title": "Statewide Park Program (SPP): Round 5 (Prop 4)",
+    "agency": "California State Parks: OGALS",
     "desc": "New parks, park expansions, and multi-use recreational trails/active transportation paths in underserved California communities funded by the 2024 Proposition 4 Climate Bond ($188.5M total).",
     "note": "",
     "meta": "$188.5M available · $200K–$8.5M awards · No match required",
@@ -29,7 +29,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Crash Causal Factors Program (Heavy-Duty Truck Study)",
-    "agency": "USDOT — FMCSA",
+    "agency": "USDOT: FMCSA",
     "desc": "Cooperative agreements supporting advanced Class 7/8 heavy-duty truck crash investigations and data collection. Restricted eligibility: open only to 30 pre-selected states and 15 named local police departments listed in the NOFO.",
     "note": "",
     "meta": "$7M total ($25K–$500K/award) · No match · Pre-selected agencies only",
@@ -43,7 +43,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Data-Driven Approaches to Crime & Traffic Safety (DDACTS 2.0)",
-    "agency": "USDOT — NHTSA",
+    "agency": "USDOT: NHTSA",
     "desc": "Single national cooperative agreement ($1M–$2M) to administer technical assistance and training for the DDACTS analytics model nationwide. Not a local capital infrastructure grant.",
     "note": "",
     "meta": "1 national cooperative agreement ($1M–$2M) · No match",
@@ -56,8 +56,8 @@ window.TG_PROGRAMS = [
     "scope": "National Technical Assistance Cooperator (1 Award)"
   },
   {
-    "title": "Land & Water Conservation Fund (LWCF) — Trails & Connectivity",
-    "agency": "NPS — via CA State Parks OGALS",
+    "title": "Land & Water Conservation Fund (LWCF): Trails & Connectivity",
+    "agency": "NPS: via CA State Parks OGALS",
     "desc": "Federal grants for acquisition and development of multi-use recreational trails, trailheads, active transportation park connectors, and outdoor facilities across California.",
     "note": "",
     "meta": "$27.5M CA apportionment · Up to $6M/project · 50% match",
@@ -85,7 +85,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Congestion Relief Program (FY2025–2026 Amended NOFO)",
-    "agency": "USDOT — FHWA",
+    "agency": "USDOT: FHWA",
     "desc": "Integrated multimodal, transit, TDM, parking/curb pricing, and managed-lane solutions reducing highway congestion in urbanized areas >1M population (Bay Area, LA, San Diego, Sacramento, Inland Empire). Dec 11 amendment extended deadline from Dec 17 to Jan 19, 2027.",
     "note": "",
     "meta": "Up to $100M total · $10M min award · 20% non-federal match",
@@ -99,7 +99,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Great American Digital Corridors (GADC) Program",
-    "agency": "USDOT — FHWA Office of Research & Technology",
+    "agency": "USDOT: FHWA Office of Research & Technology",
     "desc": "State-led deployment of interoperable digital corridor feeds along interstate highways for work-zone safety, freight bottlenecks, and emergency response coordination. Extended to Jan 25, 2027.",
     "note": "",
     "meta": "$20M total · 100% federal share (no match) · State DOT lead",
@@ -112,7 +112,7 @@ window.TG_PROGRAMS = [
     "scope": "State DOT Lead (Caltrans + Corridor Partners)"
   },
   {
-    "title": "Office of Traffic Safety (OTS) Grants — FFY2028",
+    "title": "Office of Traffic Safety (OTS) Grants: FFY2028",
     "agency": "California Office of Traffic Safety (OTS)",
     "desc": "Annual behavioral safety, pedestrian & bicycle safety education, speed management, traffic records/GIS crash systems, and post-crash EMS equipment grants via the GEMS+ portal.",
     "note": "",
@@ -127,7 +127,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "State Process for Informing Consumers of Recalls",
-    "agency": "USDOT — NHTSA",
+    "agency": "USDOT: NHTSA",
     "desc": "Grants for state motor-vehicle registration agencies to notify owners and lessees of open vehicle safety recalls at registration. State DMV-only opportunity; local agencies are not eligible.",
     "note": "",
     "meta": "$1.5M total ($300K–$1.5M) · No match · State DMV only",
@@ -140,8 +140,8 @@ window.TG_PROGRAMS = [
     "scope": "Restricted: State Motor Vehicle Agencies Only"
   },
   {
-    "title": "Accelerating Innovative Mobility (AIM — Section 5312)",
-    "agency": "USDOT — Federal Transit Administration (FTA)",
+    "title": "Accelerating Innovative Mobility (AIM: Section 5312)",
+    "agency": "USDOT: Federal Transit Administration (FTA)",
     "desc": "Posted Dec 11, 2026: competitive research and demonstration awards advancing novel transit service delivery models, integrated payment/traveler information, and creative transit financing.",
     "note": "",
     "meta": "$3.93M available (~3 awards) · Section 5312 match rules apply",
@@ -154,8 +154,8 @@ window.TG_PROGRAMS = [
     "scope": "Transit Agencies & Section 5312 Direct Recipients"
   },
   {
-    "title": "BUILD Transportation Discretionary Grants — FY2027",
-    "agency": "USDOT — Office of the Secretary (formerly RAISE)",
+    "title": "BUILD Transportation Discretionary Grants: FY2027",
+    "agency": "USDOT: Office of the Secretary (formerly RAISE)",
     "desc": "Flagship multimodal capital ($5M–$25M urban; $1M–$25M rural) and planning grants for roads, bridges, transit, Complete Streets, and port/freight projects. FY2027 NOFO released Dec 2026 ($145M initial appropriation; up to $1.5B subject to FY27 appropriations/reauthorization). Closes 11:59 p.m. ET.",
     "note": "",
     "meta": "$145M–$1.5B pool · $25M max award · 20% match (waived rural/HDC)",
@@ -169,7 +169,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Innovative Traffic Safety Enforcement (ITSE) Grant Program",
-    "agency": "USDOT — NHTSA",
+    "agency": "USDOT: NHTSA",
     "desc": "Develop, demonstrate, and evaluate scalable traffic safety enforcement countermeasures reducing crashes from speeding, impairment, and distracted driving toward pedestrians and motorists. Phase 2 closes Mar 1, 2027; Phase 3 closes Sep 1, 2027.",
     "note": "",
     "meta": "$20M total (~10 awards, $500K min) · No local match",
@@ -182,8 +182,8 @@ window.TG_PROGRAMS = [
     "scope": "County & Municipal Law Enforcement / Safety Agencies"
   },
   {
-    "title": "Outdoor Recreation Legacy Partnership (ORLP — Round 8B)",
-    "agency": "NPS — via California State Parks OGALS",
+    "title": "Outdoor Recreation Legacy Partnership (ORLP: Round 8B)",
+    "agency": "NPS: via California State Parks OGALS",
     "desc": "Two-stage urban park and recreational trail connectivity grants in disadvantaged urban communities. Check OGALS Round 8B guidance for trail and active-park connector eligibility.",
     "note": "Expected Winter 2027",
     "meta": "$300K–$15M awards · 50% non-federal match",
@@ -196,8 +196,8 @@ window.TG_PROGRAMS = [
     "scope": "Cities, Counties, Park Districts, Tribes & JPAs"
   },
   {
-    "title": "Habitat Conservation Fund (HCF) — Trails Category",
-    "agency": "California State Parks — OGALS",
+    "title": "Habitat Conservation Fund (HCF): Trails Category",
+    "agency": "California State Parks: OGALS",
     "desc": "Annual state grants where non-motorized trail development and wildlife/open-space corridor connections are eligible categories.",
     "note": "Expected Spring 2027",
     "meta": "~$2M/yr statewide · 50% local match",
@@ -211,7 +211,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Recreational Trails Program (RTP)",
-    "agency": "FHWA — via California State Parks OGALS",
+    "agency": "FHWA: via California State Parks OGALS",
     "desc": "Federal-aid non-motorized multi-use trail construction, trailhead facilities, and rehabilitation grants administered by CA State Parks.",
     "note": "Expected Early Summer 2027",
     "meta": "12% local match · Non-motorized trail construction & rehab",
@@ -224,7 +224,7 @@ window.TG_PROGRAMS = [
     "scope": "Cities, Counties, Districts, Tribes & Nonprofits"
   },
   {
-    "title": "MTC OBAG 4 — Transit-Oriented Communities (TOC) Incentive",
+    "title": "MTC OBAG 4: Transit-Oriented Communities (TOC) Incentive",
     "agency": "Metropolitan Transportation Commission (MTC)",
     "desc": "$45M regional OBAG 4 incentive pool for Bay Area jurisdictions demonstrating compliance with MTC's TOC Policy on density, affordable housing/stabilization, parking management, and station access within 0.5 mi of major transit by 5:00 p.m. PT July 1, 2027.",
     "note": "Compliance Milestone: Jul 1, 2027",
@@ -238,7 +238,7 @@ window.TG_PROGRAMS = [
     "scope": "Bay Area Cities & Counties with Transit Areas"
   },
   {
-    "title": "Active Transportation Program (ATP) — Cycle 8 (2027 ATP)",
+    "title": "Active Transportation Program (ATP): Cycle 8 (2027 ATP)",
     "agency": "Caltrans / California Transportation Commission (CTC)",
     "desc": "On Dec 3, 2026 (Res. G-26-75), CTC adopted $371,592,000 across 25 unique projects ($309.66M Statewide across 22 awards + $61.93M Small Urban/Rural across 4 awards; City of Soledad won in both). Remaining $247.73M MPO component adopts June 2027.",
     "note": "Adopted Dec 3, 2026 · MPO Jun 2027",
@@ -252,10 +252,10 @@ window.TG_PROGRAMS = [
     "scope": "CA Cities, Counties, MPOs, Transit, Schools & Tribes"
   },
   {
-    "title": "Transit & Intercity Rail Capital Program (TIRCP — Cycle 8)",
+    "title": "Transit & Intercity Rail Capital Program (TIRCP: Cycle 8)",
     "agency": "California State Transportation Agency (CalSTA)",
     "desc": "On Nov 10, 2026, CalSTA selected 19 transformative rail, zero-emission bus, BRT, microtransit, and ferry projects across California: $549,399,000 in Cycle 8 awards plus $650,000,000 in multi-year funding agreements ($1.20B combined).",
-    "note": "Cycle 8 Awards — Nov 10, 2026",
+    "note": "Cycle 8 Awards: Nov 10, 2026",
     "meta": "19 projects · $549.40M awarded + $650M multi-year ($8.67B total project cost)",
     "url": "https://calsta.ca.gov/subject-areas/transit-intercity-rail-capital-prog",
     "level": "state",
@@ -266,10 +266,10 @@ window.TG_PROGRAMS = [
     "scope": "Transit Operators, Rail Authorities, Cities & MPOs"
   },
   {
-    "title": "Safe Streets and Roads for All (SS4A) — FY2026",
-    "agency": "USDOT — Office of the Secretary",
+    "title": "Safe Streets and Roads for All (SS4A): FY2026",
+    "agency": "USDOT: Office of the Secretary",
     "desc": "On Oct 30, 2026, USDOT awarded $1,012,969,919 across 297 grants nationwide (100 Implementation Grants totaling $683.68M + 197 Planning & Demo Grants totaling $329.29M), including 12 California awards ($31.67M). Completes 5-year IIJA total of 2,659 awards ($4.93B); watch for surface transportation reauthorization.",
-    "note": "Awards Announced — Oct 30, 2026",
+    "note": "Awards Announced: Oct 30, 2026",
     "meta": "$1.013B awarded (297 grants) · 20% match · Reauthorization pending",
     "url": "https://www.transportation.gov/grants/ss4a/2026-awards",
     "level": "federal",
@@ -280,10 +280,10 @@ window.TG_PROGRAMS = [
     "scope": "Cities, Counties, MPOs, Transit Agencies & Tribes"
   },
   {
-    "title": "Railroad Crossing Elimination (RCE) Program — FY2025–2026",
-    "agency": "USDOT — Federal Railroad Administration (FRA)",
-    "desc": "Highway-rail and pathway-rail grade separation and crossing safety improvements. Closed June 8, 2026 and awarded $1.24B across 91 projects in 37 states on Oct 30, 2026 — including $111M in the Bay Area.",
-    "note": "Awards Announced — Oct 30, 2026",
+    "title": "Railroad Crossing Elimination (RCE) Program: FY2025–2026",
+    "agency": "USDOT: Federal Railroad Administration (FRA)",
+    "desc": "Highway-rail and pathway-rail grade separation and crossing safety improvements. Closed June 8, 2026 and awarded $1.24B across 91 projects in 37 states on Oct 30, 2026: including $111M in the Bay Area.",
+    "note": "Awards Announced: Oct 30, 2026",
     "meta": "$1.24B awarded (91 projects) · 20% non-federal match",
     "url": "https://railroads.dot.gov/grants-loans/competitive-discretionary-grant-programs/railroad-crossing-elimination-grant-program",
     "level": "federal",
@@ -294,10 +294,10 @@ window.TG_PROGRAMS = [
     "scope": "Cities, Counties, Rail/Transit Authorities, Ports & States"
   },
   {
-    "title": "INFRA — Nationally Significant Freight & Highway (MPDG)",
-    "agency": "USDOT — FHWA / Office of the Secretary",
+    "title": "INFRA: Nationally Significant Freight & Highway (MPDG)",
+    "agency": "USDOT: FHWA / Office of the Secretary",
     "desc": "FY2026 closed July 2026 and awarded $626.7M across 26 projects in Oct 2026: $426.7M Track 1 to 12 highway/freight projects (incl. $25M to LA Metro SR-71) and $200M Track 2 to 14 truck parking projects (~2,403 spaces). Watch for FY2027 MPDG/reauthorization NOFO.",
-    "note": "FY2026 Selections — Oct 2026",
+    "note": "FY2026 Selections: Oct 2026",
     "meta": "$626.7M awarded (26 projects) · 20–40% non-federal match",
     "url": "https://www.transportation.gov/grants/infra-grant-program",
     "level": "federal",
@@ -322,8 +322,8 @@ window.TG_PROGRAMS = [
     "scope": "Cities, Counties, Transit & Caltrans via County RTIP"
   },
   {
-    "title": "HSIP — Local Highway Safety Improvement Program (Cycle 13)",
-    "agency": "Caltrans — Division of Local Assistance",
+    "title": "HSIP: Local Highway Safety Improvement Program (Cycle 13)",
+    "agency": "Caltrans: Division of Local Assistance",
     "desc": "Data-driven local roadway safety capital grants. Cycle 13 closed Nov 2, 2026 with 441 applications requesting $670M; award selections expected March–April 2027. Requires adopted LRSP/CSAP. (Cycle 12 awarded $299.6M across 288 projects.)",
     "note": "Closed Nov 2, 2026 · Awards Spring 2027",
     "meta": "$670M requested (441 apps) · Typically 90–100% reimbursement",
@@ -336,8 +336,8 @@ window.TG_PROGRAMS = [
     "scope": "CA Cities, Counties & Tribal Governments"
   },
   {
-    "title": "Trade Corridor Enhancement Program (TCEP — Cycle 5)",
-    "agency": "CTC — SB 1 + Federal NHFP",
+    "title": "Trade Corridor Enhancement Program (TCEP: Cycle 5)",
+    "agency": "CTC: SB 1 + Federal NHFP",
     "desc": "Freight corridor, rail grade separation, port access, and zero-emission truck infrastructure grants. Cycle 5 applications closed Nov 20, 2026; CTC staff recommendations and adoption slated June 2027.",
     "note": "Cycle 5 Closed Nov 20 · Adoption Jun 2027",
     "meta": "$300M+/yr · 30% minimum match",
@@ -350,8 +350,8 @@ window.TG_PROGRAMS = [
     "scope": "Cities, Counties, MPOs, Ports & Caltrans"
   },
   {
-    "title": "Solutions for Congested Corridors Program (SCCP — Cycle 5)",
-    "agency": "CTC — SB 1 Competitive",
+    "title": "Solutions for Congested Corridors Program (SCCP: Cycle 5)",
+    "agency": "CTC: SB 1 Competitive",
     "desc": "Multimodal corridor improvements tied to a comprehensive multimodal corridor plan. Cycle 5 (FY27-28 & FY28-29) closed Nov 19, 2026 (LPP Competitive closed Nov 18); CTC adoption slated June 2027.",
     "note": "Cycle 5 Closed Nov 19 · Adoption Jun 2027",
     "meta": "$250M/yr · Regional MPO/RTPAs & Caltrans nominate",
@@ -364,8 +364,8 @@ window.TG_PROGRAMS = [
     "scope": "MPOs/RTPAs & Caltrans (with Local Agency Partners)"
   },
   {
-    "title": "PROTECT — Promoting Resilient Operations (FY2024–2026)",
-    "agency": "USDOT — FHWA",
+    "title": "PROTECT: Promoting Resilient Operations (FY2024–2026)",
+    "agency": "USDOT: FHWA",
     "desc": "Discretionary climate/hazard resilience grants addressing flooding, sea-level rise, and wildfire evacuation corridors. Re-released NOFO (up to $787M) closed Oct 9, 2026; USDOT award selections pending.",
     "note": "Closed Oct 9, 2026 · Awards Pending",
     "meta": "Up to $787M pool · 20% match (0% for Resilience Planning)",
@@ -378,8 +378,8 @@ window.TG_PROGRAMS = [
     "scope": "Cities, Counties, MPOs, States & Tribes"
   },
   {
-    "title": "Sustainable Transportation Planning Grants (STPG — FY2027–28)",
-    "agency": "Caltrans — Division of Transportation Planning",
+    "title": "Sustainable Transportation Planning Grants (STPG: FY2027–28)",
+    "agency": "Caltrans: Division of Transportation Planning",
     "desc": "Sustainable Communities ($30.4M), Climate Adaptation, and Strategic Partnerships ($4.5M). FY2027–28 call ($34.9M) closed Oct 9, 2026 with awards expected Spring 2027. (FY26–27 awarded $23.6M to 58 projects May 29, 2026.)",
     "note": "Closed Oct 9, 2026 · Awards Spring 2027",
     "meta": "$34.9M cycle · 11.47%–20% local match",
@@ -393,7 +393,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "FTA Buses & Bus Facilities / Low-No Program (FY2026)",
-    "agency": "USDOT — Federal Transit Administration (FTA)",
+    "agency": "USDOT: Federal Transit Administration (FTA)",
     "desc": "Zero-emission/low-emission transit buses, charging/fueling depots, and maintenance facility modernization. FY2026 re-issued competition closed Sep 21, 2026; selections pending.",
     "note": "Closed Sep 21, 2026 · Selections Pending",
     "meta": "~$610M–$1.5B/yr · 10–20% local match",
@@ -406,7 +406,7 @@ window.TG_PROGRAMS = [
     "scope": "Transit Agencies, States & Indian Tribes"
   },
   {
-    "title": "One Bay Area Grant (OBAG 4 — County & Local Program)",
+    "title": "One Bay Area Grant (OBAG 4: County & Local Program)",
     "agency": "MTC / 9 Bay Area County CMAs",
     "desc": "$820M in federal STBG/CMAQ funding (FFY2027–2030). All 9 Bay Area CMA county calls closed July–Oct 2026 and county nominations were submitted Oct 31, 2026; MTC Commission project adoption is scheduled for January 2027.",
     "note": "County Calls Closed · MTC Adoption Jan 2027",
@@ -420,8 +420,8 @@ window.TG_PROGRAMS = [
     "scope": "Bay Area Cities, Counties, Transit & CMAs"
   },
   {
-    "title": "Contra Costa Transportation Authority (CCTA — 2026 CCFP)",
-    "agency": "CMA — Contra Costa County",
+    "title": "Contra Costa Transportation Authority (CCTA: 2026 CCFP)",
+    "agency": "CMA: Contra Costa County",
     "desc": "2026 Coordinated Call (>$95M across OBAG 4, CARE, TFCA, Measure J TLC/PBTF) closed Aug 17, 2026 (39 OBAG 4 apps; $52.1M nominated to MTC Oct 31). CCTA also won a $2.8M FY26 SS4A Connected Emergency Response grant Oct 30, 2026. Watch for FY27-28 TDA Art. 3 & TFCA calls early 2027.",
     "note": "2026 CCFP Closed · MTC Jan 2027",
     "meta": "Programs: OBAG 4, Measure J TLC/PBTF, TFCA, TDA Art. 3",
@@ -435,7 +435,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Alameda County Transportation Commission (2028 CIP)",
-    "agency": "CMA — Alameda County",
+    "agency": "CMA: Alameda County",
     "desc": "$200M 2028 CIP call closed July 27, 2026: Phase 1 OBAG 4 & CARE nominations approved Oct 22, 2026; Phase 2 local Measure B/BB/VRF/TFCA awards slated May 2027. Alameda CTC also won $22.30M ATP Cy8 (Hayward) & $1.76M FY26 SS4A.",
     "note": "2028 CIP Closed · Phase 2 May 2027",
     "meta": "Programs: 2028 CIP, Measure BB, VRF, TFCA, OBAG 4",
@@ -449,7 +449,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Santa Clara Valley Transportation Authority (VTA Grants)",
-    "agency": "CMA — Santa Clara County",
+    "agency": "CMA: Santa Clara County",
     "desc": "OBAG 4 ($81M) & CARE ($4.22M) calls closed July 27, 2026 and submitted to MTC Oct 2026 for Jan 2027 adoption. Watch for FY2027-28 TFCA 40%, TDA Article 3, and 2016 Measure B bike/ped calls in early 2027.",
     "note": "OBAG 4 Nominated · MTC Jan 2027",
     "meta": "Programs: OBAG 4, 2016 Measure B, TFCA 40%, TDA Art. 3",
@@ -463,7 +463,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "San Mateo County (SMCTA / C/CAG Joint Calls)",
-    "agency": "CMA — San Mateo County",
+    "agency": "CMA: San Mateo County",
     "desc": "Measure A / Measure W Pedestrian & Bicycle, OBAG 4, CARE TA, and TFCA calls closed summer/Oct 30, 2026. Watch for FY2027-28 TDA Article 3, TFCA 40%, and Lifeline/community shuttle rounds.",
     "note": "2026 Calls Closed Oct 30",
     "meta": "Programs: Measure A/W, OBAG 4, TFCA, TDA Art. 3",
@@ -490,7 +490,7 @@ window.TG_PROGRAMS = [
     "scope": "All California Cities & Counties"
   },
   {
-    "title": "TDA Article 3 — Bicycle & Pedestrian Program",
+    "title": "TDA Article 3: Bicycle & Pedestrian Program",
     "agency": "MTC (via 9 Bay Area County CMAs)",
     "desc": "Annual formula/county-competitive funding for bikeways, crosswalks, ADA curb ramps, and sidewalk gap closures. Administered on each county CMA's annual spring/summer calendar.",
     "note": "Annual County Schedules",
@@ -504,7 +504,7 @@ window.TG_PROGRAMS = [
     "scope": "Bay Area Cities & Counties"
   },
   {
-    "title": "TFCA — Transportation Fund for Clean Air (40% & 60%)",
+    "title": "TFCA: Transportation Fund for Clean Air (40% & 60%)",
     "agency": "Bay Area Air District & County CMAs",
     "desc": "$4 DMV surcharge funding clean-air transit, signal synchronization, EV infrastructure, and bikeway projects via the Air District's 60% Regional Fund and each County CMA's 40% Program Manager Fund.",
     "note": "Annual Regional & County Calls",
@@ -518,8 +518,8 @@ window.TG_PROGRAMS = [
     "scope": "Bay Area Public Agencies"
   },
   {
-    "title": "CMAQ — Congestion Mitigation & Air Quality",
-    "agency": "FHWA — via Regional MPOs (MTC OBAG 4)",
+    "title": "CMAQ: Congestion Mitigation & Air Quality",
+    "agency": "FHWA: via Regional MPOs (MTC OBAG 4)",
     "desc": "Federal formula funds for emissions-reducing signal coordination, transit priority, active transportation, and clean vehicles; programmed regionally through MTC OBAG and non-Bay Area MPO calls.",
     "note": "Formula via MPOs",
     "meta": "Programmed via MPOs · 11.47% non-federal match",
@@ -533,7 +533,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Surface Transportation Block Grant (STBG / RSTP)",
-    "agency": "FHWA — via Regional MPOs (MTC OBAG 4)",
+    "agency": "FHWA: via Regional MPOs (MTC OBAG 4)",
     "desc": "Flexible federal-aid funding for roadway rehab, Complete Streets, bridges, transit capital, and bike/ped safety; programmed in the Bay Area via MTC's OBAG 4 framework.",
     "note": "Formula via MPOs",
     "meta": "Programmed via MPOs · 11.47% non-federal match",
@@ -546,7 +546,7 @@ window.TG_PROGRAMS = [
     "scope": "Cities, Counties & Transit via MPOs"
   },
   {
-    "title": "CARE Program — Community Action Resource & Empowerment",
+    "title": "CARE Program: Community Action Resource & Empowerment",
     "agency": "Metropolitan Transportation Commission (MTC)",
     "desc": "CBTP Technical Assistance and Community Power-Building investments in Priority Equity Communities. Phase 1 county CBTP-TA nominations submitted Oct 2026 for Jan 2027 MTC adoption.",
     "note": "Phase 1 Nominated · Periodic",
@@ -575,7 +575,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "San Francisco County Transportation Authority (SFCTA)",
-    "agency": "CMA — San Francisco",
+    "agency": "CMA: San Francisco",
     "desc": "Prop L Half-Cent Sales Tax, Neighborhood Program (NTIP), Prop AA Vehicle Registration Fee, and TFCA 40%. SFCTA also won $28.0M in ATP Cycle 8 Statewide funds (Dec 3, 2026) for the Yerba Buena Island Multi-Use Pathway.",
     "note": "Prop L / NTIP / TFCA",
     "meta": "Ongoing SF sales tax & VRF capital allocations",
@@ -589,7 +589,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Transportation Authority of Marin (TAM)",
-    "agency": "CMA — Marin County",
+    "agency": "CMA: Marin County",
     "desc": "Measure AA/B local streets & Safe Pathways to Schools, crossing guard/crosswalk upgrades, OBAG 4 (nominated Oct 2026), TFCA 40%, and TDA Article 3.",
     "note": "Measure AA / Safe Pathways",
     "meta": "Marin County local sales tax & regional calls",
@@ -603,7 +603,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Solano Transportation Authority (STA)",
-    "agency": "CMA — Solano County",
+    "agency": "CMA: Solano County",
     "desc": "Safe Routes to School, OBAG 4 county program (nominated Oct 2026), TFCA 40%, TDA Article 3, and active transportation/transit corridor funding.",
     "note": "STA County Programs",
     "meta": "Solano County regional & clean-air calls",
@@ -617,7 +617,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "Napa Valley Transportation Authority (NVTA)",
-    "agency": "CMA — Napa County",
+    "agency": "CMA: Napa County",
     "desc": "Measure T / Measure U local street rehabilitation, Vine Trail active transportation connections, OBAG 4 (nominated Oct 2026), TFCA 40%, and TDA Article 3.",
     "note": "Measure T / U & Regional",
     "meta": "Napa County sales tax & regional calls",
@@ -631,7 +631,7 @@ window.TG_PROGRAMS = [
   },
   {
     "title": "CCTA Measure J Local Street Maintenance (18% Return-to-Source)",
-    "agency": "CCTA — Contra Costa County",
+    "agency": "CCTA: Contra Costa County",
     "desc": "18% Measure J sales-tax return-to-source allocation for local street maintenance and Complete Streets improvements to Growth Management Program-compliant Contra Costa jurisdictions.",
     "note": "Measure J Formula",
     "meta": "Formula return-to-source · GMP compliance required",
@@ -644,8 +644,8 @@ window.TG_PROGRAMS = [
     "scope": "Contra Costa Cities & County"
   },
   {
-    "title": "FHWA Competitive Grant Programs — Master Matrix",
-    "agency": "USDOT — FHWA",
+    "title": "FHWA Competitive Grant Programs: Master Matrix",
+    "agency": "USDOT: FHWA",
     "desc": "Official FHWA matrix organizing federal highway and multimodal competitive programs by eligible applicant type, statutory authority, and project activity.",
     "note": "Reference Portal",
     "meta": "Federal eligibility lookup matrix",
@@ -658,8 +658,8 @@ window.TG_PROGRAMS = [
     "scope": "All Public Agencies"
   },
   {
-    "title": "Caltrans Division of Local Assistance — Federal-Aid Hub",
-    "agency": "Caltrans — Division of Local Assistance (DLA)",
+    "title": "Caltrans Division of Local Assistance: Federal-Aid Hub",
+    "agency": "Caltrans: Division of Local Assistance (DLA)",
     "desc": "Central California portal for LAPM/LAPG procedures, E-76 authorization, DBE/Buy America guidance, HSIP, ATP, CMAQ, STBG, and local bridge programs.",
     "note": "Reference Portal",
     "meta": "LAPM / E-76 / Federal-aid administration",
@@ -672,7 +672,7 @@ window.TG_PROGRAMS = [
     "scope": "All California Local Agencies"
   },
   {
-    "title": "California Grants Portal — Transportation & Mobility",
+    "title": "California Grants Portal: Transportation & Mobility",
     "agency": "State of California",
     "desc": "Statewide California Grants Portal indexing active and forecasted funding opportunities across Caltrans, CEC, CARB, OTS, State Parks, and Strategic Growth Council.",
     "note": "Reference Portal",

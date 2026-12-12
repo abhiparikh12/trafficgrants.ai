@@ -1,5 +1,5 @@
 /**
- * TrafficGrants.ai — Intelligence Pages Password Gate
+ * TrafficGrants.ai: Intelligence Pages Password Gate
  * --------------------------------------------------------------------
  * Client-side password gate (deterrent-only) for the four
  * intelligence-related pages:

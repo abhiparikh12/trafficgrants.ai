@@ -1438,7 +1438,7 @@ a:hover { color:var(--ink); }
         <div class="grant-note">90% federal / 10% local (100% systemic/ped) · 441 Cy13 apps ($670M) under review · Requires LRSP/CSAP · LRSM-coded countermeasures</div>
       </div>
       <div class="grant-elig">
-        <span class="badge badge-caltrans">✓ Primary Program</span>
+        <span class="badge badge-caltrans">Primary Program</span>
       </div>
     </div>
     <div class="grant-row">
@@ -1448,7 +1448,7 @@ a:hover { color:var(--ink); }
         <div class="grant-note">Planning &amp; implementation grants · 20% match · Requires adopted Action Plan · Safe System &amp; post-crash care alignment</div>
       </div>
       <div class="grant-elig">
-        <span class="badge badge-fhwa">✓ Implementation Eligible</span>
+        <span class="badge badge-fhwa">Implementation Eligible</span>
       </div>
     </div>
     <div class="grant-row">
@@ -1468,17 +1468,17 @@ a:hover { color:var(--ink); }
         <div class="grant-note">$820M total · County CMA nominations submitted Oct 2026 · 11.47% match · Complete streets, safety, and TOC investments</div>
       </div>
       <div class="grant-elig">
-        <span class="badge badge-caltrans">✓ Capital Eligible</span>
+        <span class="badge badge-caltrans">Capital Eligible</span>
       </div>
     </div>
     <div class="grant-row">
       <span class="grant-icon"></span>
       <div>
-        <div class="grant-name">OTS Grants: Office of Traffic Safety (FFY2028 Open Now — Due Jan 31, 2027)</div>
+        <div class="grant-name">OTS Grants: Office of Traffic Safety (FFY2028 Open Now: Due Jan 31, 2027)</div>
         <div class="grant-note">DUI, speed, ped/bike (§405h), EMS response · ~$120M/yr · 100% federal (no match) · Apply via GEMS</div>
       </div>
       <div class="grant-elig" id="ots-elig">
-        <span class="badge badge-cost-low">✓ If DUI/Speed PCFs</span>
+        <span class="badge badge-cost-low">If DUI/Speed PCFs</span>
       </div>
     </div>
   </div>
@@ -2647,7 +2647,7 @@ function togglePCF(id) {
   } else {
     selectedPCFs.add(id);
     document.getElementById('pcfrow-'+id).classList.add('selected');
-    document.getElementById('check-'+id).textContent = '✓';
+    document.getElementById('check-'+id).textContent = '';
   }
   updateCounts(); updateSummary(); updateMatrix();
   updateNext1ButtonState();
@@ -2662,7 +2662,7 @@ function toggleCT(id) {
   } else {
     selectedCTs.add(id);
     document.getElementById('ctrow-'+id).classList.add('selected');
-    document.getElementById('ctcheck-'+id).textContent = '✓';
+    document.getElementById('ctcheck-'+id).textContent = '';
   }
   updateCounts(); updateSummary(); updateMatrix();
   updateNext1ButtonState();
@@ -2810,7 +2810,7 @@ function goToStep(step) {
   document.querySelectorAll('.step-item').forEach((el, i) => {
     el.classList.remove('active','done');
     const sn = document.getElementById('sn'+(i+1));
-    if (i+1 < step) { el.classList.add('done'); sn.textContent = '✓'; }
+    if (i+1 < step) { el.classList.add('done'); sn.textContent = ''; }
     else if (i+1 === step) { el.classList.add('active'); sn.textContent = i+1; }
     else { sn.textContent = i+1; }
   });

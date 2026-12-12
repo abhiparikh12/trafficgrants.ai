@@ -344,11 +344,10 @@
     margin-top: 4px !important;
   }
 
-  body .breadcrumb {
-    max-width: 1284px !important;
-    margin: 0 auto !important;
-    padding: 16px 32px 6px !important;
-    box-sizing: border-box !important;
+  /* Hide redundant breadcrumb & back-bars; clickable TrafficGrants.ai logo returns home */
+  body .breadcrumb,
+  body .back-bar {
+    display: none !important;
   }
 
   body .tab-bar {
@@ -374,13 +373,24 @@
   body .wrap,
   body .main-content,
   body .related-section,
-  body .site-footer-inner {
+  body .site-footer-inner,
+  body .caltrans-lapm-root .app-main,
+  body .tf-sheet,
+  body main.tab-content,
+  body .workflow-bar,
+  body .cm-tool-body {
     max-width: 1284px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     padding-left: 32px !important;
     padding-right: 32px !important;
     box-sizing: border-box !important;
+  }
+
+  body .tf-sheet .sec {
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 
   body .card,
@@ -421,9 +431,9 @@
   .awardpanel {
     width: calc(100% - 64px);
     max-width: 1220px;
-    margin: 26px auto;
+    margin: 22px auto 8px;
     color: var(--tg-ink);
-    font: 16px/1.55 'DM Sans', -apple-system, sans-serif;
+    font: 15px/1.5 'DM Sans', -apple-system, sans-serif;
   }
 
   .anchor-section {
@@ -916,23 +926,22 @@
   }
 
   .scope-pill {
-    font: 600 11px/1.2 'DM Sans', -apple-system, sans-serif;
-    padding: 2px 8px;
-    border-radius: 99px;
-    background: var(--tg-teal-50);
-    color: var(--tg-ink-soft);
-    border: 1px solid #d5e2f5;
+    font: 500 12px/1.2 'DM Sans', -apple-system, sans-serif;
+    color: var(--tg-muted);
   }
 
   .scope-pill.restricted {
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 5px;
     background: #fff4e8;
-    border-color: #f3d0ad;
+    border: 1px solid #f3d0ad;
     color: #8f470c;
   }
 
   .info h3 {
-    font: 740 19.5px/1.26 'DM Sans', -apple-system, sans-serif;
-    letter-spacing: -0.024em;
+    font: 700 18.5px/1.3 'DM Sans', -apple-system, sans-serif;
+    letter-spacing: -0.02em;
     margin: 2px 0 6px;
   }
 
@@ -948,20 +957,17 @@
 
   .info p,
   .awardpanel p {
-    font-size: 14.2px;
+    font-size: 14px;
     color: var(--tg-ink-soft);
     line-height: 1.56;
-    margin: 0 0 8px;
+    margin: 0 0 6px;
   }
 
   .info-meta {
-    display: inline-block;
-    font: 600 12.5px/1.4 'JetBrains Mono', monospace;
-    color: var(--tg-navy);
-    background: var(--tg-teal-50);
-    border: 1px solid #dce7f7;
-    padding: 3px 9px;
-    border-radius: 6px;
+    display: block;
+    font: 500 12.5px/1.45 'DM Sans', -apple-system, sans-serif;
+    color: var(--tg-muted);
+    margin-top: 2px;
   }
 
   .save-btn {

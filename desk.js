@@ -86,16 +86,13 @@
   }
 
   const filterDefs = [
-    { key: 'Open', label: 'Open now' },
-    { key: 'Local', label: 'Local agency open' },
+    { key: 'Open', label: 'Open' },
+    { key: 'Local', label: 'Local Agency' },
     { key: 'Upcoming', label: 'Upcoming' },
-    { key: 'Results', label: 'Awards out' },
+    { key: 'Results', label: 'Awards Out' },
     { key: 'Closed', label: 'Closed' },
-    { key: 'Milestone', label: 'Milestone' },
-    { key: 'Reference', label: 'Formula & portals' },
-    { key: 'Safety', label: 'Safety' },
-    { key: 'All', label: 'All programs' },
-    { key: 'Saved', label: '★ Saved' }
+    { key: 'All', label: 'All Programs' },
+    { key: 'Saved', label: 'Saved' }
   ];
 
   const statusOrder = ['Open', 'Upcoming', 'Milestone', 'Results', 'Closed', 'Reference'];
@@ -104,7 +101,6 @@
     if (key === 'All') return true;
     if (key === 'Local') return x.status === 'Open' && x.localEligible !== false;
     if (key === 'Saved') return saved.has(x.title);
-    if (key === 'Safety') return Boolean(x.safety);
     return x.status === key;
   };
 
@@ -183,14 +179,13 @@
               urgencyHtml = '<span class="urgency">Closes today</span>';
             } else if (x.daysLeft > 0 && x.daysLeft <= 10) {
               urgencyHtml = `<span class="urgency">${x.daysLeft}d left</span>`;
-            } else if (x.daysLeft > 10 && x.daysLeft <= 35) {
-              urgencyHtml = `<span class="urgency soon">${x.daysLeft}d left</span>`;
             }
           }
           const flagLabel = x.status === 'Results' ? 'Awards Out' : x.status;
-          const scopeHtml = x.scope
-            ? `<span class="scope-pill${x.localEligible === false ? ' restricted' : ''}">${escapeHtml(x.scope)}</span>`
-            : '';
+          const scopeHtml =
+            x.localEligible === false && x.scope
+              ? `<span class="scope-pill restricted">${escapeHtml(x.scope)}</span>`
+              : '';
 
           return `<article>
             <div class="status-col">
@@ -200,23 +195,23 @@
             </div>
             <div class="info">
               <div class="info-top">
-                <small>${escapeHtml(levelLabels[x.level] || x.level)} &nbsp;/&nbsp; ${escapeHtml(x.agency)}</small>
+                <small>${escapeHtml(levelLabels[x.level] || x.level)} · ${escapeHtml(x.agency)}</small>
                 ${scopeHtml}
               </div>
-              <h3><a href="${escapeHtml(x.url)}" target="_blank" rel="noopener">${escapeHtml(x.title)} ↗</a></h3>
+              <h3><a href="${escapeHtml(x.url)}" target="_blank" rel="noopener">${escapeHtml(x.title)}</a></h3>
               <p>${escapeHtml(x.desc)}</p>
               ${x.meta ? `<span class="info-meta">${escapeHtml(x.meta)}</span>` : ''}
             </div>
             <button type="button" class="save-btn" data-n="${idx}" aria-label="Save ${escapeHtml(x.title)}" aria-pressed="${isSaved}">${
-              isSaved ? '★ Saved' : '☆ Save'
+              isSaved ? 'Saved' : 'Save'
             }</button>
           </article>`;
         })
         .join('') ||
       `<p class="empty">${
         status === 'Saved'
-          ? 'No saved grants yet. Click "☆ Save" beside any program to build a shortlist in your browser.'
-          : 'No matching grant programs in this view. Try switching to "All programs" or resetting your filters.'
+          ? 'No saved grants yet. Select Save beside any program to keep a shortlist in this browser.'
+          : 'No matching grant programs in this view. Try switching to All Programs or resetting your filters.'
       }</p>`;
 
     $('more').hidden = limit >= currentItems.length;

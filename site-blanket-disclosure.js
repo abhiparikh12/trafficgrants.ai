@@ -1,5 +1,5 @@
 /**
- * TrafficGrants.ai — First-visit site disclosure
+ * TrafficGrants.ai: First-visit site disclosure
  * --------------------------------------------------------------------
  * Shown once per browser (localStorage) on any page that includes this
  * script. Skipped in iframes / hub embeds. Deferred after intel-gate.js
@@ -23,7 +23,7 @@
     try {
       if (window.localStorage.getItem(STORAGE_KEY)) return true;
     } catch (e) {
-      /* private mode / blocked storage — show each time is acceptable */
+      /* private mode / blocked storage: show each time is acceptable */
     }
     return false;
   }

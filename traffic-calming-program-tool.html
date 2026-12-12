@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Traffic Calming Program Tool — Neighborhood Traffic Management | TrafficGrants.ai</title>
-<meta name="description" content="Traffic calming request workflow, scoring, measure library, and grant alignment for California local agencies. Informational reference — not professional engineering advice.">
+<title>Traffic Calming Program Tool: Neighborhood Traffic Management | TrafficGrants.ai</title>
+<meta name="description" content="Traffic calming request workflow, scoring, measure library, and grant alignment for California local agencies. Informational reference: not professional engineering advice.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://trafficgrants.ai/traffic-calming-program-tool.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,7 @@
 
 .tcp-tool-page{font-family:'DM Sans',sans-serif;background:#0A1628;color:#E2E8F0;font-size:14px;line-height:1.5;min-height:100%;}
 
-/* ── LAYOUT — horizontal tab nav, no sidebar ── */
+/* ── LAYOUT: horizontal tab nav, no sidebar ── */
 .tcp-app{display:flex;flex-direction:column;min-height:100vh;}
 .tcp-main{display:flex;flex:1;overflow:hidden;}
 .tcp-content{flex:1;overflow-y:auto;height:calc(100vh - 112px);background:#0A1628;}
@@ -118,7 +118,7 @@
 .tcp-tab-sep{width:1px;height:20px;background:rgba(255,255,255,0.1);flex-shrink:0;margin:0 4px;}
 
 /* ══════════════════════════════════════
-   HEADER — trafficgrants.ai navy/gold
+   HEADER: trafficgrants.ai navy/gold
 ══════════════════════════════════════ */
 .tcp-hdr{
   height:64px;background:var(--navy2);color:white;
@@ -177,7 +177,7 @@
 .ph-sub{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.6;max-width:850px;}
 
 /* ══════════════════════════════════════
-   SHARED COMPONENTS — trafficgrants card style
+   SHARED COMPONENTS: trafficgrants card style
 ══════════════════════════════════════ */
 .card{background:#0F1E33;border:1px solid rgba(255,255,255,0.08);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.3);overflow:hidden;transition:all .2s;}
 .card:hover{border-color:#005EB8;box-shadow:0 4px 20px rgba(0,94,184,0.18);}
@@ -662,7 +662,7 @@
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 .pulse{animation:pulse 2s ease infinite;}
 
-/* ── Injected toolbar (agency / export / help) — standalone file had these in .hdr ── */
+/* ── Injected toolbar (agency / export / help): standalone file had these in .hdr ── */
 .tcp-tool-toolbar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   flex-wrap:wrap;padding:8px 16px;background:var(--navy2);
@@ -683,7 +683,7 @@
   align-self:stretch;
 }
 
-/* Dashboard / sidebar lists — colors overridden in traffic-calming-program-tool-light.css */
+/* Dashboard / sidebar lists: colors overridden in traffic-calming-program-tool-light.css */
 .tcp-dash-empty{
   padding:20px;text-align:center;font-size:13px;
   color:rgba(255,255,255,0.35);
@@ -713,17 +713,17 @@
 <style data-source="tg-theme.css">
 /* === Inlined: tg-theme.css === */
 /* =============================================================================
-   TrafficGrants.ai — global light / dark theme (pairs with data-tg-theme on html)
+   TrafficGrants.ai: global light / dark theme (pairs with data-tg-theme on html)
    Load after index-home.css (and page CSS). tg-theme-boot.js sets initial theme.
 
    Contrast: use html[data-tg-theme='light'] --tg-ink-* tokens for text on warm/white
    surfaces. Page/module CSS must not hardcode #fff on surfaces that become light
-   in this file — use var(--text) under .module-scroll or add overrides here.
+   in this file: use var(--text) under .module-scroll or add overrides here.
    ============================================================================= */
 
 html[data-tg-theme='light'] {
   color-scheme: light;
-  /* Central contrast tokens — use for headings/body on warm & white surfaces (never #fff here) */
+  /* Central contrast tokens: use for headings/body on warm & white surfaces (never #fff here) */
   --tg-ink-primary: #0f172a;
   --tg-ink-secondary: #334155;
   --tg-ink-muted: #64748b;
@@ -785,10 +785,10 @@ html[data-tg-theme='dark'] .sb-section-title {
   line-height: 1;
 }
 .sidebar.collapsed .sb-theme-btn[data-tg-theme-set='light']::after {
-  content: '☀';
+  content: '';
 }
 .sidebar.collapsed .sb-theme-btn[data-tg-theme-set='dark']::after {
-  content: '☾';
+  content: '';
 }
 .sidebar.collapsed .sb-theme-btn[data-tg-theme-set='system']::after {
   content: 'A';
@@ -834,7 +834,7 @@ html[data-tg-theme='light'] .sb-section-title {
 html[data-tg-theme='light'] .sb-item {
   color: #334155;
 }
-/* index-home sets .sb-label / .active .sb-label to light colors — must beat (0,3,0) for labels */
+/* index-home sets .sb-label / .active .sb-label to light colors: must beat (0,3,0) for labels */
 html[data-tg-theme='light'] .sb-label {
   color: #334155;
 }
@@ -1295,7 +1295,7 @@ html[data-tg-theme='dark'] body.tg-caltrans-page {
   --navy-900: #e8eef5;
   --navy-100: #1e293b;
   --navy-50: #152032;
-  /* Callouts still use gold surfaces — keep them deep so remapped “ink” text stays legible */
+  /* Callouts still use gold surfaces: keep them deep so remapped “ink” text stays legible */
   --gold-50: #1a170d;
   --gold-100: #2c2614;
   --gold-700: #f0d080;
@@ -1712,7 +1712,7 @@ html[data-tg-theme='light'] .module-scroll .cm-tool-page .cm-card:hover {
 </style>
 <style data-source="traffic-calming-program-tool-light.css">
 /* === Inlined: traffic-calming-program-tool-light.css === */
-/* Light theme for traffic calming tool — load after traffic-calming-program-tool.css + tg-theme.css */
+/* Light theme for traffic calming tool: load after traffic-calming-program-tool.css + tg-theme.css */
 
 html[data-tg-theme='light'] .module-scroll .tcp-tool-page {
   background: var(--tg-page-bg, #faf8f3) !important;
@@ -2283,7 +2283,7 @@ html[data-tg-theme='light'] .modal-body [style*="color:rgba(255, 255, 255, 0.35)
   color: #64748b !important;
 }
 
-/* Borders set with rgba(255,255,255,0.08) — invisible on white */
+/* Borders set with rgba(255,255,255,0.08): invisible on white */
 html[data-tg-theme='light'] .modal-body [style*="rgba(255,255,255,0.08)"],
 html[data-tg-theme='light'] .modal-body [style*="rgba(255, 255, 255, 0.08)"] {
   border-color: #e2e8f0 !important;
@@ -2447,7 +2447,7 @@ body { background: var(--tg-bg); }
 <!-- Tool chrome: agency + export (site shell provides global header) -->
 <div class="tcp-tool-toolbar" role="toolbar" aria-label="Traffic calming actions">
   <div class="tcp-hdr-agency" onclick="nav('setup')">
-    <span>⚙</span><span id="tcp-hdr-agency-name">Configure Agency</span>
+    <span></span><span id="tcp-hdr-agency-name">Configure Agency</span>
   </div>
   <div class="tcp-toolbar-actions">
     <button type="button" class="tcp-hdr-pill" onclick="printReport()">⎙ Export</button>
@@ -2462,23 +2462,23 @@ body { background: var(--tg-bg); }
 <!-- ████████████████ TAB BAR ████████████████ -->
 <nav class="tcp-tab-bar" id="main-tab-bar">
   <!-- Overview -->
-  <button class="tcp-tab-btn on" id="sbi-dashboard" onclick="nav('dashboard')">📋 Dashboard</button>
-  <button class="tcp-tab-btn" id="sbi-requests" onclick="nav('requests')">📥 Requests <span class="tcp-tb-badge" id="sb-open-count">0</span></button>
+  <button class="tcp-tab-btn on" id="sbi-dashboard" onclick="nav('dashboard')">Dashboard</button>
+  <button class="tcp-tab-btn" id="sbi-requests" onclick="nav('requests')">Requests <span class="tcp-tb-badge" id="sb-open-count">0</span></button>
   <div class="tcp-tab-sep"></div>
   <!-- Submit -->
-  <button class="tcp-tab-btn" id="sbi-new" onclick="nav('new')">✚ Submit</button>
-  <button class="tcp-tab-btn" id="sbi-calculator" onclick="nav('calculator')">🧮 Score</button>
-  <button class="tcp-tab-btn" id="sbi-selector" onclick="nav('selector')">🎯 Measure Selector</button>
+  <button class="tcp-tab-btn" id="sbi-new" onclick="nav('new')">Submit</button>
+  <button class="tcp-tab-btn" id="sbi-calculator" onclick="nav('calculator')">Score</button>
+  <button class="tcp-tab-btn" id="sbi-selector" onclick="nav('selector')">Measure Selector</button>
   <div class="tcp-tab-sep"></div>
   <!-- Tools -->
-  <button class="tcp-tab-btn" id="sbi-library" onclick="nav('library')">📚 Measure Library</button>
-  <button class="tcp-tab-btn" id="sbi-caltrans" onclick="nav('caltrans')">🏛 Caltrans Guide</button>
-  <button class="tcp-tab-btn" id="sbi-visionzero" onclick="nav('visionzero')">🎯 Vision Zero</button>
-  <button class="tcp-tab-btn" id="sbi-compat" onclick="nav('compat')">🚒 Emergency Compat.</button>
-  <button class="tcp-tab-btn" id="sbi-beforeafter" onclick="nav('beforeafter')">📊 Before/After</button>
-  <button class="tcp-tab-btn" id="sbi-funding" onclick="nav('funding')">💰 Grant Funding</button>
+  <button class="tcp-tab-btn" id="sbi-library" onclick="nav('library')">Measure Library</button>
+  <button class="tcp-tab-btn" id="sbi-caltrans" onclick="nav('caltrans')">Caltrans Guide</button>
+  <button class="tcp-tab-btn" id="sbi-visionzero" onclick="nav('visionzero')">Vision Zero</button>
+  <button class="tcp-tab-btn" id="sbi-compat" onclick="nav('compat')">Emergency Compat.</button>
+  <button class="tcp-tab-btn" id="sbi-beforeafter" onclick="nav('beforeafter')">Before/After</button>
+  <button class="tcp-tab-btn" id="sbi-funding" onclick="nav('funding')">Grant Funding</button>
   <div class="tcp-tab-sep"></div>
-  <button class="tcp-tab-btn" id="sbi-setup" onclick="nav('setup')">⚙️ Setup</button>
+  <button class="tcp-tab-btn" id="sbi-setup" onclick="nav('setup')">Setup</button>
 </nav>
 
 <!-- ████████████████ CONTENT ████████████████ -->
@@ -2496,37 +2496,37 @@ body { background: var(--tg-bg); }
   <!-- KPIs -->
   <div class="grid4" style="margin-bottom:20px" id="kpi-row">
     <div class="kpi blue"><div class="kpi-lbl">Total Requests</div><div class="kpi-val" id="k-total">0</div><div class="kpi-sub">All active & in-progress</div></div>
-    <div class="kpi green"><div class="kpi-lbl">Tier I — Active</div><div class="kpi-val" id="k-t1">0</div><div class="kpi-sub">Low-cost, fast implementation</div></div>
-    <div class="kpi amber"><div class="kpi-lbl">Tier II — Engineering</div><div class="kpi-val" id="k-t2">0</div><div class="kpi-sub">Analysis & design required</div></div>
-    <div class="kpi red"><div class="kpi-lbl">Tier III — Capital</div><div class="kpi-val" id="k-t3">0</div><div class="kpi-sub">Petition + approval required</div></div>
+    <div class="kpi green"><div class="kpi-lbl">Tier I: Active</div><div class="kpi-val" id="k-t1">0</div><div class="kpi-sub">Low-cost, fast implementation</div></div>
+    <div class="kpi amber"><div class="kpi-lbl">Tier II: Engineering</div><div class="kpi-val" id="k-t2">0</div><div class="kpi-sub">Analysis & design required</div></div>
+    <div class="kpi red"><div class="kpi-lbl">Tier III: Capital</div><div class="kpi-val" id="k-t3">0</div><div class="kpi-sub">Petition + approval required</div></div>
   </div>
 
   <!-- Workflow banner -->
   <div class="card" style="margin-bottom:20px">
     <div class="card-hdr">
-      <div class="card-title">Standard Traffic Calming Workflow — Click Any Step to Learn More</div>
+      <div class="card-title">Standard Traffic Calming Workflow: Click Any Step to Learn More</div>
     </div>
     <div class="card-body">
       <div class="stepper">
-        <div class="step done" onclick="showStepInfo('report')"><div class="step-circle">📥</div><div class="step-lbl">Report Concern</div></div>
+        <div class="step done" onclick="showStepInfo('report')"><div class="step-circle"></div><div class="step-lbl">Report Concern</div></div>
         <div class="step-arrow">›</div>
-        <div class="step done" onclick="showStepInfo('eval')"><div class="step-circle">🔍</div><div class="step-lbl">City Evaluates</div></div>
+        <div class="step done" onclick="showStepInfo('eval')"><div class="step-circle"></div><div class="step-lbl">City Evaluates</div></div>
         <div class="step-arrow">›</div>
-        <div class="step current" onclick="showStepInfo('petition')"><div class="step-circle">📝</div><div class="step-lbl">Community Petition</div></div>
+        <div class="step current" onclick="showStepInfo('petition')"><div class="step-circle"></div><div class="step-lbl">Community Petition</div></div>
         <div class="step-arrow">›</div>
-        <div class="step" onclick="showStepInfo('t1')"><div class="step-circle" style="background:#F0FDF4;border-color:#4ADE80;color:var(--green)">🟢</div><div class="step-lbl">Tier I Solutions</div></div>
+        <div class="step" onclick="showStepInfo('t1')"><div class="step-circle" style="background:#F0FDF4;border-color:#4ADE80;color:var(--green)"></div><div class="step-lbl">Tier I Solutions</div></div>
         <div class="step-arrow">›</div>
-        <div class="step pending" onclick="showStepInfo('feedback')"><div class="step-circle">💬</div><div class="step-lbl">Feedback</div></div>
+        <div class="step pending" onclick="showStepInfo('feedback')"><div class="step-circle"></div><div class="step-lbl">Feedback</div></div>
         <div class="step-arrow">›</div>
-        <div class="step pending" onclick="showStepInfo('t23')"><div class="step-circle" style="background:var(--amber3);border-color:#FCD34D;color:#92400E">🟡</div><div class="step-lbl">Tier II / III</div></div>
+        <div class="step pending" onclick="showStepInfo('t23')"><div class="step-circle" style="background:var(--amber3);border-color:#FCD34D;color:#92400E"></div><div class="step-lbl">Tier II / III</div></div>
         <div class="step-arrow">›</div>
-        <div class="step pending" onclick="showStepInfo('fire')"><div class="step-circle">🚒</div><div class="step-lbl">Emergency Review</div></div>
+        <div class="step pending" onclick="showStepInfo('fire')"><div class="step-circle"></div><div class="step-lbl">Emergency Review</div></div>
         <div class="step-arrow">›</div>
-        <div class="step pending" onclick="showStepInfo('design')"><div class="step-circle">⚙️</div><div class="step-lbl">Design & Fund</div></div>
+        <div class="step pending" onclick="showStepInfo('design')"><div class="step-circle"></div><div class="step-lbl">Design & Fund</div></div>
         <div class="step-arrow">›</div>
-        <div class="step pending" onclick="showStepInfo('build')"><div class="step-circle">🏗️</div><div class="step-lbl">Implement</div></div>
+        <div class="step pending" onclick="showStepInfo('build')"><div class="step-circle"></div><div class="step-lbl">Implement</div></div>
         <div class="step-arrow">›</div>
-        <div class="step pending" onclick="showStepInfo('ba')"><div class="step-circle">📈</div><div class="step-lbl">Before/After Eval</div></div>
+        <div class="step pending" onclick="showStepInfo('ba')"><div class="step-circle"></div><div class="step-lbl">Before/After Eval</div></div>
       </div>
     </div>
   </div>
@@ -2536,7 +2536,7 @@ body { background: var(--tg-bg); }
     <div>
       <div class="card">
         <div class="card-hdr">
-          <div class="card-title">Recent Requests — Sorted by Priority</div>
+          <div class="card-title">Recent Requests: Sorted by Priority</div>
           <div style="display:flex;gap:7px">
             <button class="btn btn-sm btn-secondary" onclick="nav('requests')">View All</button>
             <button class="btn btn-sm btn-primary" onclick="nav('new')">+ Add</button>
@@ -2550,16 +2550,16 @@ body { background: var(--tg-bg); }
       <div class="card">
         <div class="card-hdr"><div class="card-title">Quick Actions</div></div>
         <div class="card-body" style="display:flex;flex-direction:column;gap:9px">
-          <button class="btn btn-primary" style="justify-content:flex-start" onclick="nav('new')">📥 Submit New Request</button>
-          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="nav('selector')">🎯 Find the Right Measure</button>
-          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="nav('calculator')">🧮 Score a Location</button>
-          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="nav('beforeafter')">📊 Log Before/After Data</button>
-          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="nav('funding')">💰 Find Grant Funding</button>
+          <button class="btn btn-primary" style="justify-content:flex-start" onclick="nav('new')">Submit New Request</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="nav('selector')">Find the Right Measure</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="nav('calculator')">Score a Location</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="nav('beforeafter')">Log Before/After Data</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="nav('funding')">Find Grant Funding</button>
         </div>
       </div>
       <!-- FHWA Effectiveness summary -->
       <div class="card">
-        <div class="card-hdr"><div class="card-title">FHWA — Top Measures by Effectiveness</div></div>
+        <div class="card-hdr"><div class="card-title">FHWA: Top Measures by Effectiveness</div></div>
         <div style="padding:4px 0;" id="top-eff-list"></div>
       </div>
     </div>
@@ -2574,7 +2574,7 @@ body { background: var(--tg-bg); }
   </div>
   <div class="card">
     <div class="card-hdr">
-      <div class="card-title">Request Queue — Priority Ranked</div>
+      <div class="card-title">Request Queue: Priority Ranked</div>
       <div style="display:flex;gap:8px">
         <select class="fs" style="width:auto;padding:6px 10px;font-size:12px" id="filter-tier" onchange="renderRequestList()">
           <option value="">All Tiers</option>
@@ -2605,7 +2605,7 @@ body { background: var(--tg-bg); }
   <div class="grid2" style="gap:20px;align-items:start">
     <div>
       <div class="card" style="margin-bottom:16px">
-        <div class="card-hdr"><div class="card-title">📍 Location Details</div></div>
+        <div class="card-hdr"><div class="card-title">Location Details</div></div>
         <div class="card-body">
           <div class="fg">
             <label class="fl">Street / Intersection / Block *</label>
@@ -2632,7 +2632,7 @@ body { background: var(--tg-bg); }
         </div>
       </div>
       <div class="card" style="margin-bottom:16px">
-        <div class="card-hdr"><div class="card-title">🧑 Requestor Information</div></div>
+        <div class="card-hdr"><div class="card-title">Requestor Information</div></div>
         <div class="card-body">
           <div class="grid2">
             <div class="fg">
@@ -2647,12 +2647,12 @@ body { background: var(--tg-bg); }
         </div>
       </div>
       <div class="card" style="margin-bottom:16px">
-        <div class="card-hdr"><div class="card-title">⚠️ Safety Concerns</div></div>
+        <div class="card-hdr"><div class="card-title">Safety Concerns</div></div>
         <div class="card-body">
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px" id="concern-checks"></div>
           <div class="fg">
             <label class="fl">Description (what, when, how often)</label>
-            <textarea class="fta" id="n-desc" placeholder="Describe the concern in detail — what you observe, peak times, how it affects residents and pedestrians…" style="height:90px"></textarea>
+            <textarea class="fta" id="n-desc" placeholder="Describe the concern in detail: what you observe, peak times, how it affects residents and pedestrians…" style="height:90px"></textarea>
           </div>
         </div>
       </div>
@@ -2672,14 +2672,14 @@ body { background: var(--tg-bg); }
           </div>
           <div style="text-align:right">
             <div class="calc-score-lbl" style="margin-bottom:6px">Tier Recommendation</div>
-            <div id="calc-tier-mini" style="font-size:13px;font-weight:700;padding:5px 12px;background:rgba(255,255,255,.15);border-radius:6px">—</div>
+            <div id="calc-tier-mini" style="font-size:13px;font-weight:700;padding:5px 12px;background:rgba(255,255,255,.15);border-radius:6px">: </div>
           </div>
         </div>
         <div id="calc-rows"></div>
         <div class="calc-foot">
           <div style="font-size:11.5px;color:rgba(255,255,255,0.45);margin-bottom:10px">Score updates as you fill in the form</div>
           <div id="calc-tier-banner" class="tier-banner t1">
-            <span style="font-size:18px">🟢</span>
+            <span style="font-size:18px"></span>
             <div id="calc-tier-text">Fill in the scoring fields to see recommendation</div>
           </div>
         </div>
@@ -2710,9 +2710,9 @@ body { background: var(--tg-bg); }
       <div id="calc2-rows"></div>
       <div class="calc-foot">
         <div id="calc2-tier-banner" class="tier-banner t1">
-          <span id="calc2-icon" style="font-size:18px">🟢</span>
+          <span id="calc2-icon" style="font-size:18px"></span>
           <div>
-            <div id="calc2-tier-name" style="font-weight:700">Tier I — Standard Evaluation</div>
+            <div id="calc2-tier-name" style="font-weight:700">Tier I: Standard Evaluation</div>
             <div id="calc2-tier-desc" style="font-size:11px;font-weight:400;margin-top:1px">Low-cost measures · Typically no governing body approval required</div>
           </div>
         </div>
@@ -2764,9 +2764,9 @@ body { background: var(--tg-bg); }
 <div class="page fade-in" id="page-compat">
   <div class="ph">
     <div class="ph-title">Emergency Response Compatibility</div>
-    <div class="ph-sub">FHWA Module 5 guidance — measures requiring fire department and EMS review before installation</div>
+    <div class="ph-sub">FHWA Module 5 guidance: measures requiring fire department and EMS review before installation</div>
   </div>
-  <div class="alert alert-amber"><span class="alert-icon">⚠️</span><div>Before any measure that narrows, raises, or closes a roadway, coordinate with your Fire Department, EMS, and Police Department. Some measures require formal sign-off as a condition of installation.</div></div>
+  <div class="alert alert-amber"><span class="alert-icon"></span><div>Before any measure that narrows, raises, or closes a roadway, coordinate with your Fire Department, EMS, and Police Department. Some measures require formal sign-off as a condition of installation.</div></div>
   <div class="card">
     <div class="card-body-flush">
       <table class="compat-table">
@@ -2785,8 +2785,8 @@ body { background: var(--tg-bg); }
   </div>
   <div class="grid2" style="gap:20px;margin-bottom:20px">
     <div class="ba-col">
-      <div class="ba-col-hdr">📏 <span>Before Data (Pre-Installation)</span></div>
-      <div class="fg"><label class="fl">Project / Location</label><input class="fi" id="ba-loc" placeholder="Oak Street — Speed Hump Installation"></div>
+      <div class="ba-col-hdr"><span>Before Data (Pre-Installation)</span></div>
+      <div class="fg"><label class="fl">Project / Location</label><input class="fi" id="ba-loc" placeholder="Oak Street: Speed Hump Installation"></div>
       <div class="fg"><label class="fl">Measure Installed</label><input class="fi" id="ba-measure" placeholder="Speed Humps (2 per block)"></div>
       <div class="fg"><label class="fl">Installation Date</label><input class="fi" type="date" id="ba-date"></div>
       <div class="grid2">
@@ -2799,7 +2799,7 @@ body { background: var(--tg-bg); }
       </div>
     </div>
     <div class="ba-col after">
-      <div class="ba-col-hdr">📐 <span>After Data (Post-Installation)</span></div>
+      <div class="ba-col-hdr"><span>After Data (Post-Installation)</span></div>
       <div class="fg"><label class="fl">Data Collection Date</label><input class="fi" type="date" id="ba-postdate"></div>
       <div class="fg"><label class="fl">Months Since Installation</label><input class="fi" type="number" id="ba-months" placeholder="6" oninput="calcBA()"></div>
       <div class="fg"><label class="fl">Collected By</label><input class="fi" id="ba-collector" placeholder="Traffic Engineering Division"></div>
@@ -2814,7 +2814,7 @@ body { background: var(--tg-bg); }
     </div>
   </div>
   <div class="ba-result" id="ba-result">
-    <div class="ba-result-title">Results — Enter before & after data above</div>
+    <div class="ba-result-title">Results: Enter before & after data above</div>
     <div id="ba-metrics"></div>
   </div>
   <div style="margin-top:16px;display:flex;gap:10px">
@@ -2823,7 +2823,7 @@ body { background: var(--tg-bg); }
   </div>
   <div class="divider"></div>
   <div class="card">
-    <div class="card-hdr"><div class="card-title">📁 Saved Before/After Records</div></div>
+    <div class="card-hdr"><div class="card-title">Saved Before/After Records</div></div>
     <div id="ba-saved-list" class="card-body-flush"></div>
   </div>
 </div>
@@ -2836,28 +2836,28 @@ body { background: var(--tg-bg); }
   </div>
   <div class="grid2" style="gap:14px;margin-bottom:20px">
     <div class="vz-pillar vz-road">
-      <div class="vz-icon">🛣️</div>
+      <div class="vz-icon"></div>
       <div><div class="vz-name">Safe Roads</div><div class="vz-desc">Design infrastructure that accounts for human error. Forgiving design reduces crash severity when mistakes occur.</div></div>
     </div>
     <div class="vz-pillar vz-speed">
-      <div class="vz-icon">🚗</div>
+      <div class="vz-icon"></div>
       <div><div class="vz-name">Safe Speeds</div><div class="vz-desc">Manage speed limits and physical design so that a crash at typical operating speed is survivable for all road users.</div></div>
     </div>
     <div class="vz-pillar vz-users">
-      <div class="vz-icon">🚶</div>
-      <div><div class="vz-name">Safe Road Users</div><div class="vz-desc">Education, enforcement, and empowerment — changing behavior through awareness, rules, and community participation.</div></div>
+      <div class="vz-icon"></div>
+      <div><div class="vz-name">Safe Road Users</div><div class="vz-desc">Education, enforcement, and empowerment: changing behavior through awareness, rules, and community participation.</div></div>
     </div>
     <div class="vz-pillar vz-vehicle">
-      <div class="vz-icon">🚕</div>
+      <div class="vz-icon"></div>
       <div><div class="vz-name">Safe Vehicles</div><div class="vz-desc">Leverage advances in vehicle safety technology. Smart infrastructure can communicate with vehicles to prevent crashes.</div></div>
     </div>
   </div>
   <div class="vz-pillar vz-post" style="margin-bottom:20px">
-    <div class="vz-icon">🏥</div>
+    <div class="vz-icon"></div>
     <div><div class="vz-name">Post-Crash Care</div><div class="vz-desc">Ensure rapid emergency response when crashes occur. Evaluate measures for emergency access impacts before installation.</div></div>
   </div>
   <div class="card">
-    <div class="card-hdr"><div class="card-title">Measure Alignment Matrix — Safe System Pillars</div></div>
+    <div class="card-hdr"><div class="card-title">Measure Alignment Matrix: Safe System Pillars</div></div>
     <div class="card-body-flush">
       <table class="tbl">
         <thead><tr><th>Measure</th><th>Safe Roads</th><th>Safe Speeds</th><th>Safe Users</th><th>Safe Vehicles</th><th>Post-Crash</th><th>VZ Priority</th></tr></thead>
@@ -2886,8 +2886,8 @@ body { background: var(--tg-bg); }
   </div>
 
   <div class="alert alert-blue">
-    <span class="alert-icon">🏛️</span>
-    <div><strong>Safe System Approach.</strong> Caltrans has a vision to eliminate fatalities and serious injuries on California roadways by 2050 (Director's Policy 36). SWITRS data from 2011–2021 shows 34% of single-vehicle fatal and serious-injury crashes involve speeding or aggressive driving. The focus of this guide is to build <em>self-enforcing roadways</em> that guide users to safe speeds, especially through conflict points. Design flexibility is essential — Caltrans does not apply a one-size-fits-all philosophy.</div>
+    <span class="alert-icon"></span>
+    <div><strong>Safe System Approach.</strong> Caltrans has a vision to eliminate fatalities and serious injuries on California roadways by 2050 (Director's Policy 36). SWITRS data from 2011–2021 shows 34% of single-vehicle fatal and serious-injury crashes involve speeding or aggressive driving. The focus of this guide is to build <em>self-enforcing roadways</em> that guide users to safe speeds, especially through conflict points. Design flexibility is essential: Caltrans does not apply a one-size-fits-all philosophy.</div>
   </div>
 
   <!-- Caltrans filter tabs -->
@@ -2909,7 +2909,7 @@ body { background: var(--tg-bg); }
   <div id="caltrans-list"></div>
 
   <div class="alert alert-amber" style="margin-top:24px">
-    <span class="alert-icon">📖</span>
+    <span class="alert-icon"></span>
     <div><strong>Source.</strong> Diagrams and content summarized from Caltrans, <em>Traffic Calming Guide: A Compendium of Strategies</em>. Illustrations originate with Caltrans, FHWA, DelDOT, PennDOT, MNDOT, NACTO, ITE, and the California MUTCD as referenced in each card. This compendium is reference material for agency use and is not a substitute for engineering judgment. For projects on the State Highway System, consult with your District Traffic Safety Engineer, District Pedestrians and Bicyclists Safety Engineer, and District ISOAP Coordinator.</div>
   </div>
 </div>
@@ -2918,10 +2918,10 @@ body { background: var(--tg-bg); }
 <div class="page fade-in" id="page-setup">
   <div class="ph">
     <div class="ph-title">Agency Setup</div>
-    <div class="ph-sub">Configure this tool for your municipality — personalizes labels, thresholds, and defaults throughout</div>
+    <div class="ph-sub">Configure this tool for your municipality: personalizes labels, thresholds, and defaults throughout</div>
   </div>
   <div class="setup-section">
-    <div class="setup-section-hdr"><span class="setup-section-icon">🏛️</span> Agency Information</div>
+    <div class="setup-section-hdr"><span class="setup-section-icon"></span> Agency Information</div>
     <div class="grid2">
       <div class="fg"><label class="fl">Agency / City Name *</label><input class="fi" id="cfg-agency" placeholder="City of Springfield" oninput="updateAgency()"></div>
       <div class="fg"><label class="fl">Department</label><input class="fi" id="cfg-dept" placeholder="Department of Public Works"></div>
@@ -2931,7 +2931,7 @@ body { background: var(--tg-bg); }
     </div>
   </div>
   <div class="setup-section">
-    <div class="setup-section-hdr"><span class="setup-section-icon">📋</span> Petition & Approval Thresholds</div>
+    <div class="setup-section-hdr"><span class="setup-section-icon"></span> Petition & Approval Thresholds</div>
     <div class="grid2">
       <div class="fg"><label class="fl">Tier I Petition (% of residents within radius)</label><input class="fi" type="number" id="cfg-t1pet" placeholder="67" value="67"></div>
       <div class="fg"><label class="fl">Tier I Petition Radius (feet)</label><input class="fi" type="number" id="cfg-t1rad" placeholder="500" value="500"></div>
@@ -2940,7 +2940,7 @@ body { background: var(--tg-bg); }
     </div>
   </div>
   <div class="setup-section">
-    <div class="setup-section-hdr"><span class="setup-section-icon">🧮</span> Scoring Thresholds — Tier Cutoffs</div>
+    <div class="setup-section-hdr"><span class="setup-section-icon"></span> Scoring Thresholds: Tier Cutoffs</div>
     <div class="grid2">
       <div class="fg"><label class="fl">Tier I Max Score (below = Tier I)</label><input class="fi" type="number" id="cfg-t1max" placeholder="34" value="34"></div>
       <div class="fg"><label class="fl">Tier II Max Score (below = Tier II)</label><input class="fi" type="number" id="cfg-t2max" placeholder="59" value="59"></div>
@@ -2949,7 +2949,7 @@ body { background: var(--tg-bg); }
     </div>
   </div>
   <div class="setup-section">
-    <div class="setup-section-hdr"><span class="setup-section-icon">🚒</span> Emergency Response Partners</div>
+    <div class="setup-section-hdr"><span class="setup-section-icon"></span> Emergency Response Partners</div>
     <div class="grid2">
       <div class="fg"><label class="fl">Fire Department Contact</label><input class="fi" id="cfg-fire" placeholder="Fire Marshal, Fire Station 1"></div>
       <div class="fg"><label class="fl">EMS / Police Contact</label><input class="fi" id="cfg-ems" placeholder="Traffic Division, Police Department"></div>
@@ -2958,7 +2958,7 @@ body { background: var(--tg-bg); }
       <label class="fcheck"><input type="checkbox" id="cfg-firerequired" checked> Require formal Fire Dept. review for all Tier III measures</label>
     </div>
   </div>
-  <button class="btn btn-primary" onclick="saveSetup()">💾 Save Settings</button>
+  <button class="btn btn-primary" onclick="saveSetup()">Save Settings</button>
   <button class="btn btn-secondary" style="margin-left:10px" onclick="loadDemoData()">Load Demo Data</button>
 </div>
 
@@ -2975,7 +2975,7 @@ body { background: var(--tg-bg); }
     <div class="ph-sub">FHWA guidance, ITE standards, and platform documentation</div>
   </div>
   <div class="grid2" style="gap:16px">
-    <div class="card"><div class="card-hdr"><div class="card-title">📖 Key References</div></div>
+    <div class="card"><div class="card-hdr"><div class="card-title">Key References</div></div>
       <div class="card-body" style="display:flex;flex-direction:column;gap:10px">
         <div style="font-size:13px"><strong>FHWA Traffic Calming ePrimer</strong><br><span style="font-size:12px;color:rgba(255,255,255,0.45)">highways.dot.gov/safety/speed-management/traffic-calming-eprimer</span></div>
         <div style="font-size:13px"><strong>ITE Traffic Calming State of the Practice (1999)</strong><br><span style="font-size:12px;color:rgba(255,255,255,0.45)">ite.org/technical-resources/traffic-calming</span></div>
@@ -2984,10 +2984,10 @@ body { background: var(--tg-bg); }
         <div style="font-size:13px"><strong>FHWA CMF Clearinghouse</strong><br><span style="font-size:12px;color:rgba(255,255,255,0.45)">cmfclearinghouse.org</span></div>
       </div>
     </div>
-    <div class="card"><div class="card-hdr"><div class="card-title">🏛️ Platform Guide</div></div>
+    <div class="card"><div class="card-hdr"><div class="card-title">Platform Guide</div></div>
       <div class="card-body" style="display:flex;flex-direction:column;gap:12px;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6">
         <div><strong style="color:#fff">1. Set up your agency</strong><br>Go to Agency Setup to enter your municipality name, petition thresholds, and scoring cutoffs.</div>
-        <div><strong style="color:#fff">2. Submit & Score Requests</strong><br>Use the Score Calculator or the New Request form. Scoring is based on FHWA and ITE guidance — speed, crashes, volume, schools, and pedestrian generators.</div>
+        <div><strong style="color:#fff">2. Submit & Score Requests</strong><br>Use the Score Calculator or the New Request form. Scoring is based on FHWA and ITE guidance: speed, crashes, volume, schools, and pedestrian generators.</div>
         <div><strong style="color:#fff">3. Find the Right Measure</strong><br>Use the Smart Measure Selector to answer 6 questions and get ranked recommendations with FHWA CMF effectiveness data.</div>
         <div><strong style="color:#fff">4. Track Before/After Data</strong><br>Log pre- and post-installation speed, volume, and crash data. Results are calculated automatically and can be used in grant reports.</div>
         <div><strong style="color:#fff">5. Check Emergency Compatibility</strong><br>Before installing any narrowing or raised measure, review the Emergency Response Compatibility table and coordinate with your fire department.</div>
@@ -3014,7 +3014,7 @@ body { background: var(--tg-bg); }
         <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.35);margin-bottom:3px" id="m-cat"></div>
         <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--blue)" id="m-name"></div>
       </div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close" onclick="closeModal()"></button>
     </div>
     <div class="modal-body" id="m-body"></div>
   </div>
@@ -3043,7 +3043,7 @@ var CFG = {
 };
 
 /* ════════════════════════════════════════════════════════════
-   MEASURE DATABASE — 26 measures (FHWA/ITE/Caltrans aligned)
+   MEASURE DATABASE: 26 measures (FHWA/ITE/Caltrans aligned)
    Thresholds based on standard traffic calming guidelines.
    Adjust implementation thresholds to match your jurisdiction.
    Fields: id, name, tier (I/II/III), category, type,
@@ -3052,18 +3052,18 @@ var CFG = {
    approval, funcClass[], evRoute, busRoute,
    whenApplicable[], whenNotApplicable[], emgFire, emgBus, emgNotes,
    vz[], vzPriority, tags[], effects[], draws[]
-   NOTE: Thresholds are representative — verify with your agency's adopted program.
+   NOTE: Thresholds are representative: verify with your agency's adopted program.
 ════════════════════════════════════════════════════════════ */
 var MEASURES = [
-  // ══ TIER III — VERTICAL DEFLECTION ══
-  // Tier III measures are the most significant — typically require governing body approval
+  // ══ TIER III: VERTICAL DEFLECTION ══
+  // Tier III measures are the most significant: typically require governing body approval
   // and/or community petition. Some jurisdictions require community self-funding.
   { id:'speed-hump', name:'Speed Hump', tier:'III', cat:'Vertical Deflection', type:'vertical',
-    desc:'3.5–4.0-inch raised parabolic device extending across the travel lane perpendicular to traffic. Produces vertical deflection to reduce vehicular speeds. Tier III — typically requires senior approval. Note: some jurisdictions require residents to self-fund this measure.',
+    desc:'3.5–4.0-inch raised parabolic device extending across the travel lane perpendicular to traffic. Produces vertical deflection to reduce vehicular speeds. Tier III: typically requires senior approval. Note: some jurisdictions require residents to self-fund this measure.',
     speedRed:'20–25%', crashRed:'13%', volRed:'0–20%', costLow:7000, costHigh:10000, costUnit:'each',
-    maxADT:3000, maxSpeed:35, approval:'Tier III — senior approval typically required (varies by jurisdiction)',
+    maxADT:3000, maxSpeed:35, approval:'Tier III: senior approval typically required (varies by jurisdiction)',
     funcClass:['local'], evRoute:'no', maxWidth:null, busRoute:'no',
-    emgFire:'⚠ May slow emergency response', emgBus:'✗ Not on bus routes', emgNotes:'May slow emergency response vehicles. Coordinate with Fire Dept. if on response route. Speed cutouts (cushions) preferred near emergency routes.',
+    emgFire:'May slow emergency response', emgBus:'Not on bus routes', emgNotes:'May slow emergency response vehicles. Coordinate with Fire Dept. if on response route. Speed cutouts (cushions) preferred near emergency routes.',
     vz:[1,1,0,0,1], vzPriority:'High',
     tags:['speed','residential','vertical','tier3'],
     whenApplicable:[
@@ -3082,17 +3082,17 @@ var MEASURES = [
       'ADT above 3,000',
       'Speed limit above 35 mph'
     ],
-    effects:['Reduces 85th %ile speed by 20–25% between humps','Most recognizable traffic calming device — quick motorist response','Discourages cut-through traffic','Cutout options available to accommodate emergency vehicles'],
+    effects:['Reduces 85th %ile speed by 20–25% between humps','Most recognizable traffic calming device: quick motorist response','Discourages cut-through traffic','Cutout options available to accommodate emergency vehicles'],
     draws:['May slow emergency response vehicles','Speed reduction limited to within a few hundred feet of treatment','Potential vehicle damage at high speeds','May increase noise with braking/acceleration','Some jurisdictions require community self-funding for this measure','Requires periodic maintenance'] },
 
   { id:'speed-table', name:'Speed Table / Raised Crosswalk', tier:'II', cat:'Vertical Deflection', type:'vertical',
-    desc:'Flat-topped raised crosswalk that slows vehicles with vertical deflection and emphasizes pedestrian right-of-way. May contain special paving or textures. Tier II — typically requires departmental review and approval.',
+    desc:'Flat-topped raised crosswalk that slows vehicles with vertical deflection and emphasizes pedestrian right-of-way. May contain special paving or textures. Tier II: typically requires departmental review and approval.',
     speedRed:'15–20%', crashRed:'20–44%', volRed:'0–15%', costLow:10000, costHigh:20000, costUnit:'each',
-    maxADT:5000, maxSpeed:35, minStreetWidth:15, approval:'Tier II — departmental approval typically required (varies by jurisdiction)',
+    maxADT:5000, maxSpeed:35, minStreetWidth:15, approval:'Tier II: departmental approval typically required (varies by jurisdiction)',
     funcClass:['local'], evRoute:'review', maxWidth:null, busRoute:'review',
     whenApplicable:['ADT below 5,000','Posted speed at or below 35 mph','Street width at or above 15 feet','School zones, residential streets, mid-block crossings','High pedestrian activity areas'],
-    whenNotApplicable:['Collector or arterial streets','Streets with poor drainage — drainage impacts require engineering','Not for locations requiring emergency vehicle clearance without coordination','Not where advance warning signs cannot be installed'],
-    emgFire:'⚠ Moderate', emgBus:'⚠ Caution', emgNotes:'More comfortable than humps for emergency vehicles. Coordinate with transit agency if on bus route.',
+    whenNotApplicable:['Collector or arterial streets','Streets with poor drainage: drainage impacts require engineering','Not for locations requiring emergency vehicle clearance without coordination','Not where advance warning signs cannot be installed'],
+    emgFire:'Moderate', emgBus:'Caution', emgNotes:'More comfortable than humps for emergency vehicles. Coordinate with transit agency if on bus route.',
     vz:[1,1,1,0,1], vzPriority:'High',
     tags:['speed','pedestrian','vertical','crosswalk'],
     effects:['Slows speeds while maintaining crosswalk function','Better emergency vehicle comfort than humps','Allows decorative treatment','Pedestrian priority emphasis'],
@@ -3103,7 +3103,7 @@ var MEASURES = [
     speedRed:'15–25%', crashRed:'13%', volRed:'0–15%', costLow:3000, costHigh:10000, costUnit:'each',
     maxADT:2000, maxSpeed:30, approval:'City discretion',
     funcClass:['local','collector'], evRoute:'review', maxWidth:44, busRoute:'ok',
-    emgFire:'✓ Good', emgBus:'✓ Straddleable', emgNotes:'Specifically designed to allow emergency vehicles to straddle. Fire dept. preferred alternative to speed humps.',
+    emgFire:'Good', emgBus:'Straddleable', emgNotes:'Specifically designed to allow emergency vehicles to straddle. Fire dept. preferred alternative to speed humps.',
     vz:[1,1,0,0,1], vzPriority:'High',
     tags:['speed','emergency-friendly','vertical'],
     effects:['Emergency vehicles can straddle cushion gaps','Slows passenger cars effectively','Good for bus routes'],
@@ -3114,7 +3114,7 @@ var MEASURES = [
     speedRed:'20–30%', crashRed:'20–30%', volRed:'5–15%', costLow:50000, costHigh:200000, costUnit:'per intersection',
     maxADT:5000, maxSpeed:25, approval:'60% residents + City + Fire',
     funcClass:['local','collector'], evRoute:'no', maxWidth:null, busRoute:'review',
-    emgFire:'✗ Review required', emgBus:'⚠ Caution', emgNotes:'Full review by fire dept. required. May create drainage challenges. Not recommended for high-volume streets.',
+    emgFire:'Review required', emgBus:'Caution', emgNotes:'Full review by fire dept. required. May create drainage challenges. Not recommended for high-volume streets.',
     vz:[1,1,1,0,1], vzPriority:'Medium',
     tags:['speed','pedestrian','downtown','vertical'],
     effects:['Strong pedestrian priority signal','Reduces vehicle speeds significantly','Allows decorative paving'],
@@ -3122,16 +3122,16 @@ var MEASURES = [
 
   // HORIZONTAL DEFLECTION
   { id:'chicane', name:'Chicane', tier:'II', cat:'Horizontal Deflection', type:'horizontal',
-    desc:'Curb or striped extensions into the roadway forming S-shaped curves. Staggered chokers on both sides create a meandering street. Can incorporate benches, bike parking, landscaping. Tier II — typically requires engineering review.',
+    desc:'Curb or striped extensions into the roadway forming S-shaped curves. Staggered chokers on both sides create a meandering street. Can incorporate benches, bike parking, landscaping. Tier II: typically requires engineering review.',
     speedRed:'15–25%', crashRed:'36%', volRed:'0–15%', costLow:15000, costHigh:60000, costUnit:'per set',
-    maxADT:5000, maxSpeed:35, minStreetWidth:15, approval:'Tier II — engineering review and departmental approval typically required',
+    maxADT:5000, maxSpeed:35, minStreetWidth:15, approval:'Tier II: engineering review and departmental approval typically required',
     funcClass:['local'], evRoute:'review', maxWidth:null, busRoute:'review',
     whenApplicable:['ADT below 5,000','Posted speed at or below 35 mph','Street width at or above 15 feet','Wide streets with persistent speeding concerns'],
     whenNotApplicable:['Emergency access routes','Areas with high on-street parking demand','High bicycle traffic areas','Collector or arterial streets','Not suitable for areas with limited drainage capacity'],
-    emgFire:'⚠ Review required', emgBus:'⚠ Check width', emgNotes:'Ensure minimum 12 ft clear width for emergency vehicles. Fire dept. review typically required.',
+    emgFire:'Review required', emgBus:'Check width', emgNotes:'Ensure minimum 12 ft clear width for emergency vehicles. Fire dept. review typically required.',
     vz:[1,1,0,0,0], vzPriority:'High',
     tags:['speed','horizontal','residential'],
-    effects:['36% crash reduction (UK studies)','Effective at mid-block speed reduction','Landscaping opportunity','No vertical impact — good for bus routes if wide enough'],
+    effects:['36% crash reduction (UK studies)','Effective at mid-block speed reduction','Landscaping opportunity','No vertical impact: good for bus routes if wide enough'],
     draws:['ROW may be required','Not for curves or hills','May impact on-street parking','Higher cost than vertical measures'] },
 
   { id:'lateral-shift', name:'Lateral Shift', cat:'Horizontal Deflection', type:'horizontal',
@@ -3139,20 +3139,20 @@ var MEASURES = [
     speedRed:'10–20%', crashRed:'15–25%', volRed:'0–10%', costLow:10000, costHigh:40000, costUnit:'each',
     maxADT:5000, maxSpeed:35, approval:'City discretion',
     funcClass:['local','collector','minor-art'], evRoute:'review', maxWidth:null, busRoute:'review',
-    emgFire:'⚠ Review', emgBus:'⚠ Check', emgNotes:'Minimum 12 ft clear width required for emergency vehicle access.',
+    emgFire:'Review', emgBus:'Check', emgNotes:'Minimum 12 ft clear width required for emergency vehicle access.',
     vz:[1,1,0,0,0], vzPriority:'Medium',
     tags:['speed','horizontal','midblock'],
     effects:['Reduces midblock speed','Traffic volume reduction','Can be combined with parking design'],
     draws:['May be negated if no median island','ROW implications','Less effective than chicane'] },
 
   { id:'traffic-circle', name:'Traffic Circle (Permanent)', tier:'III', cat:'Horizontal Deflection', type:'horizontal',
-    desc:'Permanent traffic circle installed at small intersections to reduce speeding and cut-through traffic. Smaller than full roundabouts. Can be concrete or landscaped. Tier III — significant capital project; your jurisdiction may require governing body approval.',
+    desc:'Permanent traffic circle installed at small intersections to reduce speeding and cut-through traffic. Smaller than full roundabouts. Can be concrete or landscaped. Tier III: significant capital project; your jurisdiction may require governing body approval.',
     speedRed:'20–30%', crashRed:'20–40%', volRed:'10–25%', costLow:25000, costHigh:75000, costUnit:'each',
-    maxADT:5000, maxSpeed:35, approval:'Tier III — significant capital project; governing body approval may be required by your jurisdiction',
+    maxADT:5000, maxSpeed:35, approval:'Tier III: significant capital project; governing body approval may be required by your jurisdiction',
     funcClass:['local','collector'], evRoute:'review', maxWidth:null, busRoute:'review',
     whenApplicable:['ADT below 5,000','Posted speed at or below 35 mph','Residential and collector streets','Locations with speeding concerns and high accident rates','After Tier I/II measures insufficient'],
     whenNotApplicable:['High-volume roadways (ADT >5,000)','Streets with heavy truck traffic','Significant horizontal or vertical curvature','Locations where emergency vehicles cannot navigate center island'],
-    emgFire:'⚠ Review', emgBus:'⚠ Check turning radius', emgNotes:'Traversable center island preferred. Emergency vehicles must be able to navigate. Turning radius analysis required for trucks.',
+    emgFire:'Review', emgBus:'Check turning radius', emgNotes:'Traversable center island preferred. Emergency vehicles must be able to navigate. Turning radius analysis required for trucks.',
     vz:[1,1,0,0,0], vzPriority:'High',
     tags:['intersection','horizontal','speed','volume'],
     effects:['Significant crash reduction','Reduces opposing traffic conflict','Discourages cut-through traffic','Can be landscaped'],
@@ -3163,7 +3163,7 @@ var MEASURES = [
     speedRed:'15–20 mph absolute', crashRed:'75–80% fatal/injury', volRed:'N/A', costLow:250000, costHigh:1000000, costUnit:'each',
     maxADT:25000, maxSpeed:45, approval:'Full engineering study + City',
     funcClass:['collector','minor-art','principal-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ Good with training', emgBus:'✓ Yes with design', emgNotes:'Emergency vehicles trained to navigate. Requires proper turning radii. Generally fire dept. neutral if well-designed.',
+    emgFire:'Good with training', emgBus:'Yes with design', emgNotes:'Emergency vehicles trained to navigate. Requires proper turning radii. Generally fire dept. neutral if well-designed.',
     vz:[1,1,0,0,1], vzPriority:'High',
     tags:['intersection','arterial','collector','horizontal'],
     effects:['75–80% reduction in fatal/serious crashes (FHWA)','Reduces speeds by 15–20 mph','Improves traffic flow over signals','No pedestrian-vehicle conflicts at signal change'],
@@ -3175,7 +3175,7 @@ var MEASURES = [
     speedRed:'10–15%', crashRed:'15–20%', volRed:'0%', costLow:10000, costHigh:80000, costUnit:'per corner',
     maxADT:10000, maxSpeed:35, approval:'City discretion',
     funcClass:['local','collector','minor-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'⚠ Review', emgBus:'✓ Usually OK', emgNotes:'Verify fire hose lays and truck turning movements. Usually compatible if planned with emergency vehicle templates.',
+    emgFire:'Review', emgBus:'Usually OK', emgNotes:'Verify fire hose lays and truck turning movements. Usually compatible if planned with emergency vehicle templates.',
     vz:[1,1,1,0,0], vzPriority:'High',
     tags:['pedestrian','narrowing','intersection','crosswalk'],
     effects:['Shortens pedestrian crossing distance','Forces turning vehicles to slow','Increases pedestrian visibility','Reduces conflicts at crossings'],
@@ -3186,7 +3186,7 @@ var MEASURES = [
     speedRed:'15–20%', crashRed:'20%', volRed:'10–20%', costLow:20000, costHigh:60000, costUnit:'per pair',
     maxADT:3000, maxSpeed:30, approval:'60% residents + City',
     funcClass:['local'], evRoute:'no', maxWidth:40, busRoute:'no',
-    emgFire:'✗ Review required', emgBus:'✗ Not recommended', emgNotes:'Emergency vehicles may have difficulty. Not appropriate on response routes or bus routes. Fire dept. sign-off required.',
+    emgFire:'Review required', emgBus:'Not recommended', emgNotes:'Emergency vehicles may have difficulty. Not appropriate on response routes or bus routes. Fire dept. sign-off required.',
     vz:[1,1,0,0,0], vzPriority:'Medium',
     tags:['speed','narrowing','volume','residential'],
     effects:['Reduces traffic speed and volume effectively','Discourages cut-through traffic','Landscaping opportunity'],
@@ -3197,7 +3197,7 @@ var MEASURES = [
     speedRed:'2–7 mph', crashRed:'19–47%', volRed:'0–5%', costLow:50000, costHigh:500000, costUnit:'per mile',
     maxADT:20000, maxSpeed:45, approval:'Traffic study + City + State on state routes',
     funcClass:['collector','minor-art','principal-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ No impact', emgBus:'✓ Compatible', emgNotes:'Generally no emergency response impact. May improve response if reducing stops. Coordinate with transit for bus stops.',
+    emgFire:'No impact', emgBus:'Compatible', emgNotes:'Generally no emergency response impact. May improve response if reducing stops. Coordinate with transit for bus stops.',
     vz:[1,1,1,0,0], vzPriority:'High',
     tags:['collector','arterial','bicycle','pedestrian','narrowing'],
     effects:['19–47% crash reduction (FHWA)','Adds bike lanes','Reduces pedestrian crossing distance','Creates TWLTL for turning movements'],
@@ -3206,11 +3206,11 @@ var MEASURES = [
   { id:'median-island', name:'Median Island / Pedestrian Refuge', cat:'Road Narrowing', type:'narrowing',
     desc:'Landscaped or raised island in roadway centerline. Creates two-stage pedestrian crossing, reduces lane widths, and controls turning movements.',
     speedRed:'5–15%', crashRed:'25–40%', volRed:'5–15%', costLow:20000, costHigh:150000, costUnit:'per installation',
-    maxADT:10000, maxSpeed:35, approval:'Tier I — typically at staff discretion; no governing body approval required',
+    maxADT:10000, maxSpeed:35, approval:'Tier I: typically at staff discretion; no governing body approval required',
     funcClass:['local','collector'], evRoute:'ok', maxWidth:null, busRoute:'ok',
     whenApplicable:['ADT below 10,000','Posted speed at or below 35 mph','School zones','Mid-block and intersection crossings','High pedestrian activity areas'],
-    whenNotApplicable:['Low pedestrian activity areas — risk of false security','Not appropriate as sole treatment on arterial streets'],
-    emgFire:'✓ Usually OK', emgBus:'✓ With design', emgNotes:'Emergency vehicles can negotiate with breaks in median. Coordinate to ensure emergency vehicle breaks are appropriately placed.',
+    whenNotApplicable:['Low pedestrian activity areas: risk of false security','Not appropriate as sole treatment on arterial streets'],
+    emgFire:'Usually OK', emgBus:'With design', emgNotes:'Emergency vehicles can negotiate with breaks in median. Coordinate to ensure emergency vehicle breaks are appropriately placed.',
     vz:[1,1,1,0,0], vzPriority:'High',
     tags:['pedestrian','speed','narrowing','arterial','collector'],
     effects:['Reduces crossing distance and vehicle conflicts','Significant crash reduction','Controls U-turns','Landscaping opportunity'],
@@ -3221,7 +3221,7 @@ var MEASURES = [
     speedRed:'5–10%', crashRed:'10–15%', volRed:'0%', costLow:1000, costHigh:10000, costUnit:'per block',
     maxADT:5000, maxSpeed:35, approval:'City discretion',
     funcClass:['local','collector','minor-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ No impact', emgBus:'⚠ Check clearance', emgNotes:'Generally compatible. Ensure adequate clearance for bus operations if on bus route.',
+    emgFire:'No impact', emgBus:'Check clearance', emgNotes:'Generally compatible. Ensure adequate clearance for bus operations if on bus route.',
     vz:[1,1,0,0,0], vzPriority:'Medium',
     tags:['speed','narrowing','residential','commercial'],
     effects:['Effective perceived narrowing','Adds parking supply','Low cost','Creates buffer between travel lane and sidewalk'],
@@ -3233,7 +3233,7 @@ var MEASURES = [
     speedRed:'0–10%', crashRed:'30–50%', volRed:'40–70%', costLow:25000, costHigh:100000, costUnit:'each',
     maxADT:3000, maxSpeed:30, approval:'60% residents + City + Fire',
     funcClass:['local'], evRoute:'no', maxWidth:null, busRoute:'no',
-    emgFire:'✗ Major review', emgBus:'✗ Not compatible', emgNotes:'Major emergency access concern. Fire dept. and EMS must review and approve before installation. Often requires alternative route analysis.',
+    emgFire:'Major review', emgBus:'Not compatible', emgNotes:'Major emergency access concern. Fire dept. and EMS must review and approve before installation. Often requires alternative route analysis.',
     vz:[1,0,0,0,0], vzPriority:'Medium',
     tags:['volume','cut-through','residential'],
     effects:['Dramatically reduces cut-through traffic','Major volume reduction 40–70%','Improves residential livability'],
@@ -3244,7 +3244,7 @@ var MEASURES = [
     speedRed:'0–5%', crashRed:'20–40%', volRed:'30–60%', costLow:15000, costHigh:50000, costUnit:'each',
     maxADT:3000, maxSpeed:30, approval:'60% residents + City + Fire',
     funcClass:['local'], evRoute:'no', maxWidth:null, busRoute:'no',
-    emgFire:'⚠ Review required', emgBus:'✗ Incompatible', emgNotes:'Emergency vehicles must be able to navigate. One-way flow for emergency access. Review with fire and EMS before installation.',
+    emgFire:'Review required', emgBus:'Incompatible', emgNotes:'Emergency vehicles must be able to navigate. One-way flow for emergency access. Review with fire and EMS before installation.',
     vz:[1,0,0,0,0], vzPriority:'Medium',
     tags:['volume','cut-through','residential'],
     effects:['Reduces one-direction through traffic significantly','Less disruptive than full closure','Less emergency impact than diagonal diverter'],
@@ -3255,7 +3255,7 @@ var MEASURES = [
     speedRed:'N/A', crashRed:'50–80%', volRed:'50–80%', costLow:25000, costHigh:100000, costUnit:'each',
     maxADT:3000, maxSpeed:30, approval:'60% residents + City + Fire + ADA',
     funcClass:['local'], evRoute:'no', maxWidth:null, busRoute:'no',
-    emgFire:'✗ Major concern', emgBus:'✗ Not compatible', emgNotes:'Must maintain emergency access via turnaround. ADA compliant pedestrian/bicycle access must be maintained. Full fire/EMS/police review required.',
+    emgFire:'Major concern', emgBus:'Not compatible', emgNotes:'Must maintain emergency access via turnaround. ADA compliant pedestrian/bicycle access must be maintained. Full fire/EMS/police review required.',
     vz:[1,0,0,0,0], vzPriority:'Low',
     tags:['volume','cut-through','residential'],
     effects:['Eliminates through traffic completely','Major crash reduction','Creates pedestrian-friendly street segment','Landscaping and placemaking opportunity'],
@@ -3267,7 +3267,7 @@ var MEASURES = [
     speedRed:'10–20%', crashRed:'5–10%', volRed:'0%', costLow:4000, costHigh:15000, costUnit:'each',
     maxADT:20000, maxSpeed:45, approval:'City discretion',
     funcClass:['local','collector','minor-art','principal-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ No impact', emgBus:'✓ Compatible', emgNotes:'No emergency response impact. Fully compatible with all vehicle types.',
+    emgFire:'No impact', emgBus:'Compatible', emgNotes:'No emergency response impact. Fully compatible with all vehicle types.',
     vz:[0,1,1,0,0], vzPriority:'Medium',
     tags:['speed','behavioral','education','low-cost'],
     effects:['Persistent effect documented 2+ years','Suitable for all road classifications','Solar power option available','Heightens community awareness'],
@@ -3278,7 +3278,7 @@ var MEASURES = [
     speedRed:'5–10%', crashRed:'25–35%', volRed:'0%', costLow:1500, costHigh:8000, costUnit:'each',
     maxADT:15000, maxSpeed:40, approval:'City discretion',
     funcClass:['local','collector','minor-art','principal-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ No impact', emgBus:'✓ Compatible', emgNotes:'No emergency response impact.',
+    emgFire:'No impact', emgBus:'Compatible', emgNotes:'No emergency response impact.',
     vz:[1,0,1,0,0], vzPriority:'Medium',
     tags:['pedestrian','behavioral','crosswalk','low-cost'],
     effects:['25–35% pedestrian crash reduction','Improves night visibility','Fast and low-cost installation','Raises motorist awareness of crossing zone'],
@@ -3289,7 +3289,7 @@ var MEASURES = [
     speedRed:'2–5%', crashRed:'5–10%', volRed:'0%', costLow:250, costHigh:2000, costUnit:'per sign',
     maxADT:50000, maxSpeed:65, approval:'City discretion (MUTCD compliance)',
     funcClass:['local','collector','minor-art','principal-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ No impact', emgBus:'✓ Compatible', emgNotes:'No emergency impact.',
+    emgFire:'No impact', emgBus:'Compatible', emgNotes:'No emergency impact.',
     vz:[0,1,1,0,0], vzPriority:'Low',
     tags:['behavioral','education','low-cost','speed','pedestrian'],
     effects:['Immediate installation','Suitable for all road types','Can restrict turns or cut-through movements','Lowest cost intervention'],
@@ -3300,7 +3300,7 @@ var MEASURES = [
     speedRed:'3–8%', crashRed:'5–10%', volRed:'0%', costLow:500, costHigh:5000, costUnit:'per treatment',
     maxADT:50000, maxSpeed:65, approval:'City discretion (MUTCD compliance)',
     funcClass:['local','collector','minor-art','principal-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ No impact', emgBus:'✓ Compatible', emgNotes:'No emergency impact.',
+    emgFire:'No impact', emgBus:'Compatible', emgNotes:'No emergency impact.',
     vz:[1,1,0,0,0], vzPriority:'Low',
     tags:['behavioral','low-cost','speed','all-types'],
     effects:['Low cost','Improves lane clarity and night visibility','Can create perceived narrowing','Works on all road classifications'],
@@ -3311,7 +3311,7 @@ var MEASURES = [
     speedRed:'5–15%', crashRed:'10–20%', volRed:'0%', costLow:10000, costHigh:75000, costUnit:'each entry',
     maxADT:20000, maxSpeed:45, approval:'City discretion',
     funcClass:['local','collector','minor-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ No impact', emgBus:'✓ Compatible', emgNotes:'No significant emergency impact. Speed table component may require coordination.',
+    emgFire:'No impact', emgBus:'Compatible', emgNotes:'No significant emergency impact. Speed table component may require coordination.',
     vz:[1,1,1,0,0], vzPriority:'Medium',
     tags:['behavioral','speed','entry','neighborhood','placemaking'],
     effects:['Signals transition to lower-speed zone','Effective at neighborhood entries','Combines multiple treatments for greater effect','Placemaking and aesthetic benefit'],
@@ -3322,7 +3322,7 @@ var MEASURES = [
     speedRed:'5–10%', crashRed:'5%', volRed:'0%', costLow:500, costHigh:5000, costUnit:'annual program',
     maxADT:5000, maxSpeed:35, approval:'City discretion / community-led',
     funcClass:['local'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ No impact', emgBus:'✓ Compatible', emgNotes:'No emergency impact.',
+    emgFire:'No impact', emgBus:'Compatible', emgNotes:'No emergency impact.',
     vz:[0,1,1,0,0], vzPriority:'Low',
     tags:['behavioral','education','community','low-cost'],
     effects:['Creates community ownership','Low cost','Reduces need for enforcement','Improves neighborhood livability sentiment'],
@@ -3333,7 +3333,7 @@ var MEASURES = [
     speedRed:'15–25% (short-term)', crashRed:'10–15%', volRed:'5–10%', costLow:0, costHigh:20000, costUnit:'per year (staff time)',
     maxADT:50000, maxSpeed:65, approval:'Police Department coordination',
     funcClass:['local','collector','minor-art','principal-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ Positive', emgBus:'✓ Compatible', emgNotes:'Positive impact on safety for all users.',
+    emgFire:'Positive', emgBus:'Compatible', emgNotes:'Positive impact on safety for all users.',
     vz:[0,1,1,0,0], vzPriority:'Medium',
     tags:['enforcement','behavioral','speed'],
     effects:['Immediate speed reduction near patrol','Deters speeding over time with visibility','Builds police-community relationship','Effective with physical measures'],
@@ -3344,7 +3344,7 @@ var MEASURES = [
     speedRed:'2–5%', crashRed:'3–5%', volRed:'0%', costLow:500, costHigh:10000, costUnit:'annual program',
     maxADT:50000, maxSpeed:65, approval:'City staff',
     funcClass:['local','collector','minor-art','principal-art'], evRoute:'ok', maxWidth:null, busRoute:'ok',
-    emgFire:'✓ No impact', emgBus:'✓ Compatible', emgNotes:'No emergency impact.',
+    emgFire:'No impact', emgBus:'Compatible', emgNotes:'No emergency impact.',
     vz:[0,0,1,0,0], vzPriority:'Low',
     tags:['education','behavioral','community','school'],
     effects:['Builds long-term safety culture','Supports petition and community process','Required component of comprehensive program','Applicable to all ages and road users'],
@@ -3357,9 +3357,9 @@ var MEASURES = [
 var REQUESTS = [];
 
 /* ════════════════════════════════════════════════════════════
-   SCORING CONFIG — FHWA/ITE aligned criteria
+   SCORING CONFIG: FHWA/ITE aligned criteria
 ════════════════════════════════════════════════════════════ */
-/* ══ SCORING — Standard 100-Point Prioritization Criteria ══
+/* ══ SCORING: Standard 100-Point Prioritization Criteria ══
    Based on common neighborhood traffic calming program practices.
    Weights: Speed=25, Crash=30, Volume=8, Cut-Through=7,
    Schools=10, Ped Generators=10, Additional=10           */
@@ -3375,7 +3375,7 @@ var SCORE_CRITERIA = [
   { id:'volume', name:'Traffic Volume (ADT)',
     sub:'4 pts for 1,000–2,000 ADT · 8 pts for >2,000 ADT · max 8 pts',
     type:'select',
-    options:['0 — Below 1,000 ADT or unknown','4 — 1,000–2,000 ADT','8 — Greater than 2,000 ADT'],
+    options:['0: Below 1,000 ADT or unknown','4: 1,000–2,000 ADT','8: Greater than 2,000 ADT'],
     max:8,
     calc: function(v){ return parseInt(v)||0; } },
   { id:'cut', name:'Cut-through Traffic',
@@ -3391,7 +3391,7 @@ var SCORE_CRITERIA = [
     type:'checkbox', label:'Within 1,000 ft of BART, bus station, shopping center, or civic facility', max:10,
     calc: function(v){ return v?10:0; } },
   { id:'add', name:'Additional Concerns',
-    sub:'2 pts each · max 10 pts — check all that apply',
+    sub:'2 pts each · max 10 pts: check all that apply',
     type:'checkgroup',
     items:[
       'Visibility restrictions from roadway geometry',
@@ -3526,9 +3526,9 @@ function onCalcChange(prefix) {
   if (bannerEl) {
     bannerEl.className = 'tier-banner ' + (tier==='I'?'t1':tier==='II'?'t2':'t3');
     if (textEl) {
-      if (tier==='I') textEl.innerHTML = '<strong>Tier I — Standard Evaluation</strong><br><span style="font-size:11px;font-weight:400">Low-cost measures · City discretion · No petition required initially</span>';
-      else if (tier==='II') textEl.innerHTML = '<strong>Tier II — Engineering Analysis Required</strong><br><span style="font-size:11px;font-weight:400">'+CFG.t23Petition+'% petition within '+CFG.t1Radius+' ft · Data collection · Expert consultation</span>';
-      else textEl.innerHTML = '<strong>Tier III — Capital Improvement</strong><br><span style="font-size:11px;font-weight:400">'+CFG.t3Approval+'% resident approval · Governing body approval may be required by your jurisdiction · Fire Dept. review · Identified funding</span>';
+      if (tier==='I') textEl.innerHTML = '<strong>Tier I: Standard Evaluation</strong><br><span style="font-size:11px;font-weight:400">Low-cost measures · City discretion · No petition required initially</span>';
+      else if (tier==='II') textEl.innerHTML = '<strong>Tier II: Engineering Analysis Required</strong><br><span style="font-size:11px;font-weight:400">'+CFG.t23Petition+'% petition within '+CFG.t1Radius+' ft · Data collection · Expert consultation</span>';
+      else textEl.innerHTML = '<strong>Tier III: Capital Improvement</strong><br><span style="font-size:11px;font-weight:400">'+CFG.t3Approval+'% resident approval · Governing body approval may be required by your jurisdiction · Fire Dept. review · Identified funding</span>';
     }
   }
 
@@ -3671,7 +3671,7 @@ function showDetail(id) {
   if (!r) return;
   var steps = STEPS_DEF.map(function(s,i){
     var cls = i < r.step ? 'done' : i===r.step ? 'current' : 'pending';
-    var ico = i < r.step ? '✓' : (i+1);
+    var ico = i < r.step ? '' : (i+1);
     return (i>0?'<div class="step-arrow">›</div>':'')+
       '<div class="step '+cls+'">'
       +'<div class="step-circle">'+ico+'</div>'
@@ -3699,10 +3699,10 @@ function showDetail(id) {
     +'<div class="grid2" style="gap:18px">'
       +'<div><div class="card" style="margin-bottom:14px"><div class="card-hdr"><div class="card-title">Location Data</div></div><div class="card-body">'
         +'<div class="ir"><span class="ir-l">Street Type</span><span class="ir-v">'+(r.stype||'Residential')+'</span></div>'
-        +'<div class="ir"><span class="ir-l">Neighborhood</span><span class="ir-v">'+(r.hood||'—')+'</span></div>'
-        +'<div class="ir"><span class="ir-l">Requestor</span><span class="ir-v">'+(r.requestor||'—')+'</span></div>'
-        +'<div class="ir"><span class="ir-l">Contact</span><span class="ir-v">'+(r.contact||'—')+'</span></div>'
-        +'<div class="ir"><span class="ir-l">Submitted</span><span class="ir-v">'+(r.date||'—')+'</span></div>'
+        +'<div class="ir"><span class="ir-l">Neighborhood</span><span class="ir-v">'+(r.hood||': ')+'</span></div>'
+        +'<div class="ir"><span class="ir-l">Requestor</span><span class="ir-v">'+(r.requestor||': ')+'</span></div>'
+        +'<div class="ir"><span class="ir-l">Contact</span><span class="ir-v">'+(r.contact||': ')+'</span></div>'
+        +'<div class="ir"><span class="ir-l">Submitted</span><span class="ir-v">'+(r.date||': ')+'</span></div>'
         +'<div class="ir"><span class="ir-l">Status</span><span class="ir-v">'+r.status+'</span></div>'
       +'</div></div>'
       +'<div class="card" style="margin-bottom:14px"><div class="card-hdr"><div class="card-title">Action Log</div>'
@@ -3710,8 +3710,8 @@ function showDetail(id) {
         +'<div style="padding:4px 16px 12px">'+logs+'</div></div>'
       +'<div style="display:flex;flex-direction:column;gap:8px">'
         +'<button class="btn btn-primary" onclick="nav(\'selector\')">-&gt; Find Matching Measures</button>'
-        +'<button class="btn btn-ghost" onclick="nav(\'compat\')">🚒 Emergency Compatibility</button>'
-        +'<button class="btn btn-ghost" onclick="nav(\'beforeafter\')">📊 Log Before/After Data</button>'
+        +'<button class="btn btn-ghost" onclick="nav(\'compat\')">Emergency Compatibility</button>'
+        +'<button class="btn btn-ghost" onclick="nav(\'beforeafter\')">Log Before/After Data</button>'
         +'<button class="btn btn-secondary" onclick="advanceStep(\''+r.id+'\')">Advance Workflow Step -&gt;</button>'
       +'</div></div>'
       +'<div><div style="background:var(--blue);border-radius:var(--radius-lg);padding:16px 18px;color:white">'
@@ -3719,7 +3719,7 @@ function showDetail(id) {
         +'<div style="font-family:\'DM Serif Display\',serif;font-size:52px;line-height:1;color:var(--amber2)">'+r.score+'</div>'
         +'<div style="font-size:11px;opacity:.7;margin-bottom:14px">/ 100 points · Tier '+r.tier+'</div>'
         +'<div class="meter" style="background:rgba(255,255,255,.2);margin-bottom:8px"><div class="meter-fill" style="width:'+r.score+'%;background:var(--amber2)"></div></div>'
-        +'<div style="font-size:11px;opacity:.6">'+((r.score>=60)?'Highest priority — capital improvement required':r.score>=35?'Medium priority — engineering analysis needed':'Standard priority — Tier I measures first')+'</div>'
+        +'<div style="font-size:11px;opacity:.6">'+((r.score>=60)?'Highest priority: capital improvement required':r.score>=35?'Medium priority: engineering analysis needed':'Standard priority: Tier I measures first')+'</div>'
       +'</div>'
       +'<div class="card" style="margin-top:14px"><div class="card-hdr"><div class="card-title">Description</div></div>'
         +'<div class="card-body" style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6">'+(r.desc||'No description provided.')+'</div></div>'
@@ -3789,16 +3789,16 @@ function openMeasure(id) {
   document.getElementById('m-name').textContent = m.name;
   var tierColor = m.tier==='I'?'#38A169':m.tier==='II'?'#DD6B20':m.tier==='III'?'#E53E3E':'#718096';
   var tierBadge = m.tier ? '<span style="background:'+tierColor+';color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:5px;letter-spacing:.5px;margin-right:8px">TIER '+m.tier+'</span>' : '';
-  var tierApproval = m.tier==='I' ? 'Staff discretion — typically no governing body approval required' : m.tier==='II' ? 'Departmental review — engineering analysis required' : m.tier==='III' ? 'Senior approval — governing body approval may be required by your jurisdiction' : m.approval;
+  var tierApproval = m.tier==='I' ? 'Staff discretion: typically no governing body approval required' : m.tier==='II' ? 'Departmental review: engineering analysis required' : m.tier==='III' ? 'Senior approval: governing body approval may be required by your jurisdiction' : m.approval;
   var whenApplHtml = (m.whenApplicable && m.whenApplicable.length) ?
     '<div style="background:rgba(56,161,105,0.08);border:1px solid rgba(56,161,105,0.25);border-radius:8px;padding:12px 14px;margin-bottom:12px">'+
-    '<div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#68D391;margin-bottom:8px">✓ When Applicable — Standard Implementation Criteria</div>'+
-    '<ul style="list-style:none;display:flex;flex-direction:column;gap:4px">'+m.whenApplicable.map(function(e){return '<li style="font-size:12px;color:#E2E8F0;padding-left:16px;position:relative;line-height:1.5"><span style="position:absolute;left:0;color:#68D391;font-weight:700">✓</span>'+e+'</li>';}).join('')+
+    '<div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#68D391;margin-bottom:8px">When Applicable: Standard Implementation Criteria</div>'+
+    '<ul style="list-style:none;display:flex;flex-direction:column;gap:4px">'+m.whenApplicable.map(function(e){return '<li style="font-size:12px;color:#E2E8F0;padding-left:16px;position:relative;line-height:1.5"><span style="position:absolute;left:0;color:#68D391;font-weight:700"></span>'+e+'</li>';}).join('')+
     '</ul></div>' : '';
   var whenNotHtml = (m.whenNotApplicable && m.whenNotApplicable.length) ?
     '<div style="background:rgba(229,62,62,0.08);border:1px solid rgba(229,62,62,0.22);border-radius:8px;padding:12px 14px;margin-bottom:12px">'+
-    '<div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#FC8181;margin-bottom:8px">✗ When NOT Applicable — Standard Restrictions</div>'+
-    '<ul style="list-style:none;display:flex;flex-direction:column;gap:4px">'+m.whenNotApplicable.map(function(e){return '<li style="font-size:12px;color:#E2E8F0;padding-left:16px;position:relative;line-height:1.5"><span style="position:absolute;left:0;color:#FC8181;font-weight:700">✗</span>'+e+'</li>';}).join('')+
+    '<div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#FC8181;margin-bottom:8px">When NOT Applicable: Standard Restrictions</div>'+
+    '<ul style="list-style:none;display:flex;flex-direction:column;gap:4px">'+m.whenNotApplicable.map(function(e){return '<li style="font-size:12px;color:#E2E8F0;padding-left:16px;position:relative;line-height:1.5"><span style="position:absolute;left:0;color:#FC8181;font-weight:700"></span>'+e+'</li>';}).join('')+
     '</ul></div>' : '';
   document.getElementById('m-body').innerHTML =
     '<div style="margin-bottom:12px">'+tierBadge+'<span style="font-size:11px;color:rgba(255,255,255,0.4)">Approval: '+tierApproval+'</span></div>'+
@@ -3820,7 +3820,7 @@ function openMeasure(id) {
         '<ul style="list-style:none;display:flex;flex-direction:column;gap:5px">'+m.draws.map(function(d){return '<li style="font-size:12px;color:#E2E8F0;padding-left:14px;position:relative;line-height:1.5"><span style="position:absolute;left:0;color:var(--amber);font-weight:700">−</span>'+d+'</li>';}).join('')+'</ul></div>'+
     '</div>'+
     '<div style="background:#0A1628;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:12px 14px">'+
-      '<div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,0.35);margin-bottom:5px">🚒 Emergency Response</div>'+
+      '<div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,0.35);margin-bottom:5px">Emergency Response</div>'+
       '<div style="font-size:12.5px;color:#E2E8F0"><strong>Fire Access:</strong> '+m.emgFire+' &nbsp;|&nbsp; <strong>Bus/Transit:</strong> '+m.emgBus+'</div>'+
       '<div style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px">'+m.emgNotes+'</div>'+
     '</div>';
@@ -3840,20 +3840,20 @@ function renderCompat() {
   var el = document.getElementById('compat-body');
   if (!el) return;
   el.innerHTML = MEASURES.map(function(m){
-    var fireOK = m.emgFire.indexOf('✓')===0;
-    var fireCaution = m.emgFire.indexOf('⚠')===0;
-    var fireIcon = fireOK?'<span class="compat-ok">✓</span>':fireCaution?'<span class="compat-warn">⚠</span>':'<span class="compat-bad">✗</span>';
-    var busOK = m.emgBus.indexOf('✓')===0;
-    var busCaution = m.emgBus.indexOf('⚠')===0;
-    var busIcon = busOK?'<span class="compat-ok">✓</span>':busCaution?'<span class="compat-warn">⚠</span>':'<span class="compat-bad">✗</span>';
-    var reviewReq = m.emgFire.indexOf('✗')===0 || m.emgFire.indexOf('Major')!==-1;
+    var fireOK = m.emgFire.indexOf('')===0;
+    var fireCaution = m.emgFire.indexOf('')===0;
+    var fireIcon = fireOK?'<span class="compat-ok"></span>':fireCaution?'<span class="compat-warn"></span>':'<span class="compat-bad"></span>';
+    var busOK = m.emgBus.indexOf('')===0;
+    var busCaution = m.emgBus.indexOf('')===0;
+    var busIcon = busOK?'<span class="compat-ok"></span>':busCaution?'<span class="compat-warn"></span>':'<span class="compat-bad"></span>';
+    var reviewReq = m.emgFire.indexOf('')===0 || m.emgFire.indexOf('Major')!==-1;
     return '<tr onclick="openMeasure(\''+m.id+'\')">'+
       '<td style="font-weight:700;color:#fff">'+m.name+'</td>'+
       '<td><span class="badge b-gray">'+m.cat+'</span></td>'+
-      '<td class="compat-icon">'+fireIcon+' <span style="font-size:12px">'+m.emgFire.replace(/[✓⚠✗]/,'').trim()+'</span></td>'+
-      '<td class="compat-icon" style="font-size:12px">'+m.emgFire.replace(/[✓⚠✗]/,'').trim()+'</td>'+
-      '<td class="compat-icon">'+busIcon+' <span style="font-size:12px">'+m.emgBus.replace(/[✓⚠✗]/,'').trim()+'</span></td>'+
-      '<td>'+(reviewReq?'<span class="badge b-t3">Required</span>':m.emgFire.indexOf('⚠')===0?'<span class="badge b-t2">Recommended</span>':'<span class="badge b-done">Not required</span>')+'</td>'+
+      '<td class="compat-icon">'+fireIcon+' <span style="font-size:12px">'+m.emgFire.replace(/[]/,'').trim()+'</span></td>'+
+      '<td class="compat-icon" style="font-size:12px">'+m.emgFire.replace(/[]/,'').trim()+'</td>'+
+      '<td class="compat-icon">'+busIcon+' <span style="font-size:12px">'+m.emgBus.replace(/[]/,'').trim()+'</span></td>'+
+      '<td>'+(reviewReq?'<span class="badge b-t3">Required</span>':m.emgFire.indexOf('')===0?'<span class="badge b-t2">Recommended</span>':'<span class="badge b-done">Not required</span>')+'</td>'+
       '<td style="font-size:11.5px;color:rgba(255,255,255,0.35);max-width:200px">'+m.emgNotes.substring(0,80)+'…</td>'+
     '</tr>';
   }).join('');
@@ -3916,9 +3916,9 @@ function renderBASaved() {
   if (!BA_RECORDS.length) { el.innerHTML = '<div style="padding:20px;text-align:center;color:rgba(255,255,255,0.35)">No records saved yet.</div>'; return; }
   el.innerHTML = '<table class="tbl"><thead><tr><th>ID</th><th>Location</th><th>Measure</th><th>Date</th><th>Speed Δ</th><th>Volume Δ</th><th>Crash Δ</th></tr></thead><tbody>'+
     BA_RECORDS.map(function(r){
-      var sRed = r.speedPre > 0 ? ((r.speedPre-r.speedPost)/r.speedPre*100).toFixed(0) : '—';
-      var vRed = r.volPre > 0 ? ((r.volPre-r.volPost)/r.volPre*100).toFixed(0) : '—';
-      var cRed = r.crashPre > 0 ? ((r.crashPre-r.crashPost)/r.crashPre*100).toFixed(0) : '—';
+      var sRed = r.speedPre > 0 ? ((r.speedPre-r.speedPost)/r.speedPre*100).toFixed(0) : ': ';
+      var vRed = r.volPre > 0 ? ((r.volPre-r.volPost)/r.volPre*100).toFixed(0) : ': ';
+      var cRed = r.crashPre > 0 ? ((r.crashPre-r.crashPost)/r.crashPre*100).toFixed(0) : ': ';
       return '<tr><td style="font-family:\'DM Mono\',monospace;font-size:11px">'+r.id+'</td><td style="font-weight:700">'+r.loc+'</td><td>'+r.measure+'</td><td>'+r.date+'</td>'+
         '<td><span style="color:var(--green);font-weight:700">'+sRed+'%</span></td>'+
         '<td><span style="color:var(--blue);font-weight:700">'+vRed+'%</span></td>'+
@@ -3933,7 +3933,7 @@ function clearBA() { ['ba-loc','ba-measure','ba-date','ba-postdate','ba-months',
 function renderVZ() {
   var el = document.getElementById('vz-body');
   if (!el) return;
-  var pillars = ['🛣️','🚗','🚶','🚕','🏥'];
+  var pillars = ['','','','',''];
   el.innerHTML = MEASURES.map(function(m){
     var dots = pillars.map(function(p,i){
       return '<td style="text-align:center">'+(m.vz[i]?'<span style="font-size:18px">'+p+'</span>':'<span style="color:var(--g200);font-size:16px">○</span>')+'</td>';
@@ -3948,35 +3948,35 @@ function renderVZ() {
    GRANT FUNDING
 ════════════════════════════════════════════════════════════ */
 var GRANTS = [
-  { icon:'🏛️', name:'Highway Safety Improvement Program (HSIP)', agency:'FHWA / Caltrans — Cycle 13 Closed Nov 2, 2026 · Awards Spring 2027', amt:'$100K–$10M+',
+  { icon:'', name:'Highway Safety Improvement Program (HSIP)', agency:'FHWA / Caltrans: Cycle 13 Closed Nov 2, 2026 · Awards Spring 2027', amt:'$100K–$10M+',
     desc:'The primary federal funding source for traffic safety improvements. Traffic calming and systemic pedestrian countermeasures on public roads are eligible. CA Cycle 13 received 441 applications ($670M requested); awards expected March–April 2027.',
     tags:['Infrastructure','Biennial (CA)','All States','Crash-Based'],
     link:'https://dot.ca.gov/programs/local-assistance/fed-and-state-programs/highway-safety-improvement-program' },
-  { icon:'🚦', name:'Safe Streets and Roads for All (SS4A)', agency:'USDOT — FY26 $1.013B Awarded Oct 30, 2026 · Reauthorization Pending', amt:'$2.5M–$25M',
+  { icon:'', name:'Safe Streets and Roads for All (SS4A)', agency:'USDOT: FY26 $1.013B Awarded Oct 30, 2026 · Reauthorization Pending', amt:'$2.5M–$25M',
     desc:'Competitive implementation and planning/demo grants for traffic calming, Safe System corridors, and post-crash care. Requires an adopted Safety Action Plan. USDOT awarded $4.93B across 2,659 grants (FY22–26); watch Congress for FY27 reauthorization.',
     tags:['Competitive','Implementation','Planning','Vision Zero'],
     link:'https://www.transportation.gov/grants/SS4A' },
-  { icon:'🚶', name:'Active Transportation Program (ATP) — California', agency:'Caltrans / CTC — Cycle 8 SW/SUR Adopted Dec 3, 2026 · MPO Jun 2027', amt:'$250K–$50M+',
+  { icon:'', name:'Active Transportation Program (ATP): California', agency:'Caltrans / CTC: Cycle 8 SW/SUR Adopted Dec 3, 2026 · MPO Jun 2027', amt:'$250K–$50M+',
     desc:'California-specific ($619.3M in Cycle 8). Funds bicycle, pedestrian, and traffic calming infrastructure improving safety and connectivity (nearly 10 mi of traffic calming/road diets funded Dec 3, 2026 at 94 SW / 93 SUR cutoffs; $247.7M MPO adopts June 2027).',
     tags:['California','Bicycle','Pedestrian','Equity','Competitive'],
     link:'https://catc.ca.gov/programs/active-transportation-program' },
-  { icon:'🌿', name:'BUILD Grants (formerly RAISE) — FY2027 OPEN', agency:'USDOT — FY2027 NOFO Open Now · Due Feb 28, 2027', amt:'$1M–$25M',
+  { icon:'', name:'BUILD Grants (formerly RAISE): FY2027 OPEN', agency:'USDOT: FY2027 NOFO Open Now · Due Feb 28, 2027', amt:'$1M–$25M',
     desc:'Open now (NOFO released Nov 30, 2026; due Feb 28, 2027). Multimodal capital ($5M–$25M urban; $1M–$25M rural) and planning grants with significant local or regional impact. Traffic calming as part of a complete streets corridor revitalization is competitive.',
     tags:['Open Now','Due Feb 28, 2027','Corridor','Capital & Planning'],
     link:'https://www.transportation.gov/BUILDgrants' },
-  { icon:'🏙️', name:'Community Development Block Grant (CDBG)', agency:'HUD', amt:'$50K–$2M',
+  { icon:'', name:'Community Development Block Grant (CDBG)', agency:'HUD', amt:'$50K–$2M',
     desc:'Flexible entitlement funding to eligible cities and counties. Traffic calming in low- and moderate-income neighborhoods is explicitly eligible. 70% of funds must benefit LMI persons. Annual allocation.',
     tags:['Equity','Flexible','Entitlement','LMI Communities'],
     link:'https://hud.gov/program_offices/comm_planning/cdbg' },
-  { icon:'🚌', name:'Surface Transportation Block Grant (STBG / OBAG 4)', agency:'FHWA via State/MPO (MTC Adoption Jan 2027)', amt:'$100K–$50M+',
+  { icon:'', name:'Surface Transportation Block Grant (STBG / OBAG 4)', agency:'FHWA via State/MPO (MTC Adoption Jan 2027)', amt:'$100K–$50M+',
     desc:'Flexible federal formula funds for transportation improvements including traffic calming on any public road. In the Bay Area, MTC programs STBG/CMAQ via OBAG 4 ($820M; Commission adoption Jan 2027; $45M TOC Incentive open through July 1, 2027).',
     tags:['Infrastructure','Formula','All Roads','Capital'],
     link:'https://www.fhwa.dot.gov/specialfunding/stp/' },
-  { icon:'🎯', name:'TDA Article 3 / Local Safety & Sales Tax Programs', agency:'City / County CMA / MPO (Calls Winter/Spring 2027)', amt:'$50K–$5M',
+  { icon:'', name:'TDA Article 3 / Local Safety & Sales Tax Programs', agency:'City / County CMA / MPO (Calls Winter/Spring 2027)', amt:'$50K–$5M',
     desc:'Bay Area CMAs distribute ~$12M/yr in TDA Article 3 bike/ped funds with no local match each Winter/Spring, alongside county sales tax measures (Measure J, BB, B, Prop L, Measure A/W) that fund local traffic calming without federal strings.',
     tags:['Regional','No Match (TDA 3)','Local','Flexible'],
     link:'https://mtc.ca.gov/funding/funding-opportunities' },
-  { icon:'🏫', name:'Office of Traffic Safety (OTS) — FFY2028 OPEN', agency:'CA OTS / NHTSA — Open Dec 1, 2026 · Due Jan 31, 2027', amt:'$50K–$1M+',
+  { icon:'', name:'Office of Traffic Safety (OTS): FFY2028 OPEN', agency:'CA OTS / NHTSA: Open Dec 1, 2026 · Due Jan 31, 2027', amt:'$50K–$1M+',
     desc:'Open now in GEMS through Jan 31, 2027 (~$120M/yr statewide, 100% federal, no match). Funds pedestrian and bicycle safety education/assessments (§405h), speed management/enforcement, school safety programs, and EMS post-crash care.',
     tags:['Open Now','Due Jan 31, 2027','No Match','Ped/Bike & Speed'],
     link:'https://www.ots.ca.gov/grants/' },
@@ -4005,60 +4005,60 @@ var WIZ_STEP = 0;
 var WIZ_QUESTIONS = [
   { id:'problem', q:'What is the primary safety concern?', sub:'Select the main problem you need to address.',
     opts:[
-      {icon:'🚗', val:'speed', title:'Excessive Vehicle Speed', sub:'Vehicles traveling too fast for the road context'},
+      {icon:'', val:'speed', title:'Excessive Vehicle Speed', sub:'Vehicles traveling too fast for the road context'},
       {icon:'↕️', val:'volume', title:'Cut-through / Excessive Traffic Volume', sub:'Too many vehicles using residential streets as shortcuts'},
-      {icon:'🚶', val:'pedestrian', title:'Pedestrian Safety at Crossings', sub:'Drivers not yielding, poor visibility, or dangerous crossing conditions'},
-      {icon:'🚲', val:'bicycle', title:'Bicycle Safety', sub:'Conflicts between cyclists and vehicles'},
+      {icon:'', val:'pedestrian', title:'Pedestrian Safety at Crossings', sub:'Drivers not yielding, poor visibility, or dangerous crossing conditions'},
+      {icon:'', val:'bicycle', title:'Bicycle Safety', sub:'Conflicts between cyclists and vehicles'},
     ]},
-  { id:'funcClass', q:'What is the roadway\'s functional classification?', sub:'Functional class is the strongest constraint on which measures are appropriate — speed humps and closures are for local roads only, while arterials require different treatments.',
+  { id:'funcClass', q:'What is the roadway\'s functional classification?', sub:'Functional class is the strongest constraint on which measures are appropriate: speed humps and closures are for local roads only, while arterials require different treatments.',
     opts:[
-      {icon:'🏘️', val:'local', title:'Local Road (Residential Street)', sub:'Primarily access to driveways; typically ≤ 40 ft curb-to-curb; low through-traffic'},
-      {icon:'🛣️', val:'collector', title:'Collector', sub:'Connects local streets to arterials; moderate volume; often transit routes'},
-      {icon:'🏙️', val:'minor-art', title:'Minor Arterial', sub:'Serves through-traffic between communities; moderate to high volume'},
-      {icon:'🌆', val:'principal-art', title:'Principal Arterial', sub:'Major traffic corridor; high volume; typically state highway'},
+      {icon:'', val:'local', title:'Local Road (Residential Street)', sub:'Primarily access to driveways; typically ≤ 40 ft curb-to-curb; low through-traffic'},
+      {icon:'', val:'collector', title:'Collector', sub:'Connects local streets to arterials; moderate volume; often transit routes'},
+      {icon:'', val:'minor-art', title:'Minor Arterial', sub:'Serves through-traffic between communities; moderate to high volume'},
+      {icon:'', val:'principal-art', title:'Principal Arterial', sub:'Major traffic corridor; high volume; typically state highway'},
     ]},
   { id:'location', q:'Where on the roadway is the concern located?', sub:'Location within the roadway (mid-block vs intersection) drives measure selection.',
     opts:[
-      {icon:'🛤️', val:'midblock', title:'Mid-block Segment', sub:'Between intersections on a longer street'},
-      {icon:'🔀', val:'intersection', title:'Intersection', sub:'Conflict point between two or more streets'},
-      {icon:'🏫', val:'school', title:'School Zone or Gateway', sub:'Near school, park, or neighborhood entry'},
-      {icon:'🏬', val:'mixed', title:'Mixed / Corridor-wide', sub:'Concern spans a full corridor, not a specific point'},
+      {icon:'', val:'midblock', title:'Mid-block Segment', sub:'Between intersections on a longer street'},
+      {icon:'', val:'intersection', title:'Intersection', sub:'Conflict point between two or more streets'},
+      {icon:'', val:'school', title:'School Zone or Gateway', sub:'Near school, park, or neighborhood entry'},
+      {icon:'', val:'mixed', title:'Mixed / Corridor-wide', sub:'Concern spans a full corridor, not a specific point'},
     ]},
-  { id:'adt', q:'What is the approximate daily traffic volume?', sub:'Average Daily Traffic (ADT) determines which measures are eligible — speed humps cap at ~3,500 ADT, road diets at ~20,000 ADT.',
+  { id:'adt', q:'What is the approximate daily traffic volume?', sub:'Average Daily Traffic (ADT) determines which measures are eligible: speed humps cap at ~3,500 ADT, road diets at ~20,000 ADT.',
     opts:[
-      {icon:'🟢', val:'low', title:'Low — Under 1,500 vehicles/day', sub:'Quiet residential street'},
-      {icon:'🟡', val:'medium', title:'Medium — 1,500–3,500 vehicles/day', sub:'Busier residential or low-volume collector'},
-      {icon:'🟠', val:'mediumhigh', title:'Medium-High — 3,500–9,000 vehicles/day', sub:'Collector street'},
-      {icon:'🔴', val:'high', title:'High — 9,000–20,000 vehicles/day', sub:'Minor arterial'},
-      {icon:'⬛', val:'arterial', title:'Very High — 20,000+ vehicles/day', sub:'Major arterial / state highway'},
+      {icon:'', val:'low', title:'Low: Under 1,500 vehicles/day', sub:'Quiet residential street'},
+      {icon:'', val:'medium', title:'Medium: 1,500–3,500 vehicles/day', sub:'Busier residential or low-volume collector'},
+      {icon:'', val:'mediumhigh', title:'Medium-High: 3,500–9,000 vehicles/day', sub:'Collector street'},
+      {icon:'', val:'high', title:'High: 9,000–20,000 vehicles/day', sub:'Minor arterial'},
+      {icon:'⬛', val:'arterial', title:'Very High: 20,000+ vehicles/day', sub:'Major arterial / state highway'},
     ]},
-  { id:'width', q:'How wide is the street (curb-to-curb)?', sub:'Street width matters — speed humps and chokers are typically reserved for streets narrower than ~40 feet, where they are effective and don\'t restrict emergency vehicles.',
+  { id:'width', q:'How wide is the street (curb-to-curb)?', sub:'Street width matters: speed humps and chokers are typically reserved for streets narrower than ~40 feet, where they are effective and don\'t restrict emergency vehicles.',
     opts:[
-      {icon:'📏', val:'narrow', title:'Narrow — Under 36 feet', sub:'Typical residential street (2 lanes + optional parking)'},
-      {icon:'📐', val:'medium', title:'Medium — 36 to 44 feet', sub:'Wider residential or typical collector'},
-      {icon:'📊', val:'wide', title:'Wide — Over 44 feet', sub:'Arterial cross-section; multiple through lanes'},
-      {icon:'❓', val:'unknown', title:'Unknown / Need to Measure', sub:'Will verify during field review'},
+      {icon:'', val:'narrow', title:'Narrow: Under 36 feet', sub:'Typical residential street (2 lanes + optional parking)'},
+      {icon:'', val:'medium', title:'Medium: 36 to 44 feet', sub:'Wider residential or typical collector'},
+      {icon:'', val:'wide', title:'Wide: Over 44 feet', sub:'Arterial cross-section; multiple through lanes'},
+      {icon:'', val:'unknown', title:'Unknown / Need to Measure', sub:'Will verify during field review'},
     ]},
   { id:'speed', q:'How severe is the speed problem?', sub:'85th percentile speed relative to the posted limit.',
     opts:[
-      {icon:'🟢', val:'slight', title:'Slight — 1–5 mph over limit', sub:'Minor perception; data may not confirm'},
-      {icon:'🟡', val:'moderate', title:'Moderate — 5–10 mph over limit', sub:'Measurable speed problem'},
-      {icon:'🔴', val:'significant', title:'Significant — 10–15 mph over limit', sub:'Clear safety concern'},
-      {icon:'⬛', val:'severe', title:'Severe — 15+ mph over limit', sub:'Major concern; crash history likely'},
+      {icon:'', val:'slight', title:'Slight: 1–5 mph over limit', sub:'Minor perception; data may not confirm'},
+      {icon:'', val:'moderate', title:'Moderate: 5–10 mph over limit', sub:'Measurable speed problem'},
+      {icon:'', val:'significant', title:'Significant: 10–15 mph over limit', sub:'Clear safety concern'},
+      {icon:'⬛', val:'severe', title:'Severe: 15+ mph over limit', sub:'Major concern; crash history likely'},
     ]},
   { id:'emergency', q:'Is this a primary emergency response route?', sub:'Per Caltrans guidance, speed humps, closures, and most vertical deflection measures should NOT be installed on primary emergency response routes. Coordination with Fire/EMS is required.',
     opts:[
-      {icon:'🟢', val:'none', title:'Not on emergency route', sub:'Standard residential street'},
-      {icon:'🟡', val:'secondary', title:'Secondary emergency route', sub:'Used occasionally — coordination recommended'},
-      {icon:'🔴', val:'primary', title:'PRIMARY emergency route', sub:'Fire station or hospital access — vertical measures not appropriate'},
-      {icon:'🔵', val:'unknown', title:'Unknown — need to verify', sub:'Will coordinate with fire department'},
+      {icon:'', val:'none', title:'Not on emergency route', sub:'Standard residential street'},
+      {icon:'', val:'secondary', title:'Secondary emergency route', sub:'Used occasionally: coordination recommended'},
+      {icon:'', val:'primary', title:'PRIMARY emergency route', sub:'Fire station or hospital access: vertical measures not appropriate'},
+      {icon:'', val:'unknown', title:'Unknown: need to verify', sub:'Will coordinate with fire department'},
     ]},
   { id:'budget', q:'What is the approximate budget available?', sub:'Helps narrow to financially feasible options.',
     opts:[
-      {icon:'💚', val:'minimal', title:'Minimal — Under $10,000', sub:'Markings, signs, portable speed feedback'},
-      {icon:'💛', val:'small', title:'Small — $10,000–$50,000', sub:'Crosswalks, gateways, traffic circles'},
-      {icon:'🟠', val:'medium', title:'Medium — $50,000–$200,000', sub:'Bulbouts, raised crosswalks, chicanes, road diet'},
-      {icon:'🔴', val:'large', title:'Large — $200,000+', sub:'Roundabouts, full reconstruction'},
+      {icon:'', val:'minimal', title:'Minimal: Under $10,000', sub:'Markings, signs, portable speed feedback'},
+      {icon:'', val:'small', title:'Small: $10,000–$50,000', sub:'Crosswalks, gateways, traffic circles'},
+      {icon:'', val:'medium', title:'Medium: $50,000–$200,000', sub:'Bulbouts, raised crosswalks, chicanes, road diet'},
+      {icon:'', val:'large', title:'Large: $200,000+', sub:'Roundabouts, full reconstruction'},
     ]},
 ];
 
@@ -4108,7 +4108,7 @@ function renderWizard() {
       '<div class="wiz-res-hdr">'+
         '<div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-bottom:4px">Recommended Measures</div>'+
         '<div style="font-family:\'DM Serif Display\',serif;font-size:22px">'+(empty?'No measures fit all constraints':recs.length+' measures match your situation')+'</div>'+
-        '<div style="font-size:12px;opacity:.75;margin-top:4px">'+(empty?'Review the excluded list below for why each option was ruled out — you may need to adjust project scope':'Ranked by suitability · Click any measure for full details')+'</div>'+
+        '<div style="font-size:12px;opacity:.75;margin-top:4px">'+(empty?'Review the excluded list below for why each option was ruled out: you may need to adjust project scope':'Ranked by suitability · Click any measure for full details')+'</div>'+
       '</div>'+
       (empty ? '' : '<div class="wiz-res-list">'+recs.map(function(r,i){
         var rankCls = i===0?'r1':i===1?'r2':i===2?'r3':'';
@@ -4162,7 +4162,7 @@ function getWizRecs() {
     var score = 0; var whys = []; var eliminated = null;
 
     // ══════════ HARD ELIMINATORS ══════════
-    // These ZERO out a measure regardless of other factors — per Caltrans / FHWA / ITE policy.
+    // These ZERO out a measure regardless of other factors: per Caltrans / FHWA / ITE policy.
 
     // (1) Functional classification mismatch
     // Speed humps on arterials, road diets on locals, etc. are disqualifying.
@@ -4180,12 +4180,12 @@ function getWizRecs() {
       eliminated = 'Not appropriate on primary emergency response routes';
     }
 
-    // (4) Street width — speed humps and chokers on wide streets
+    // (4) Street width: speed humps and chokers on wide streets
     if (!eliminated && m.maxWidth && widthValue > m.maxWidth) {
       eliminated = 'Typically reserved for streets narrower than ' + m.maxWidth + ' feet';
     }
 
-    // If eliminated, return with score -1 — will be filtered out or shown as "not recommended"
+    // If eliminated, return with score -1: will be filtered out or shown as "not recommended"
     if (eliminated) {
       return { m: m, score: -1, why: eliminated, eliminated: true };
     }
@@ -4232,21 +4232,21 @@ function getWizRecs() {
       if (m.id === 'road-diet' || m.id === 'gateway' || m.id === 'enforcement') { score += 2; }
     }
 
-    // ADT fit — reward measures well-matched to the ADT range
+    // ADT fit: reward measures well-matched to the ADT range
     if (a.adt === 'low' && m.maxADT && m.maxADT <= 3000) { score += 2; }
     if (a.adt === 'medium' && m.maxADT && m.maxADT >= 2000 && m.maxADT <= 5000) { score += 2; }
     if (a.adt === 'mediumhigh' && m.maxADT && m.maxADT >= 5000 && m.maxADT <= 10000) { score += 2; }
     if (a.adt === 'high' && m.maxADT && m.maxADT >= 10000) { score += 2; }
     if (a.adt === 'arterial' && (!m.maxADT || m.maxADT >= 20000)) { score += 2; }
 
-    // Speed severity — vertical & horizontal deflection more valuable for worse speeding
+    // Speed severity: vertical & horizontal deflection more valuable for worse speeding
     if (a.speed === 'severe' || a.speed === 'significant') {
       if (m.type === 'vertical' || m.type === 'horizontal' || m.type === 'narrowing') { score += 2; }
       if (m.type === 'behavioral') { score -= 1; }
     }
-    if (a.speed === 'slight' && m.type === 'behavioral') { score += 2; whys.push('Matches mild speed concern — start with behavioral'); }
+    if (a.speed === 'slight' && m.type === 'behavioral') { score += 2; whys.push('Matches mild speed concern: start with behavioral'); }
 
-    // Emergency — even if not eliminated, prefer EV-friendly measures on secondary routes
+    // Emergency: even if not eliminated, prefer EV-friendly measures on secondary routes
     if (a.emergency === 'secondary') {
       if (m.evRoute === 'ok') { score += 1; }
       if (m.evRoute === 'review') { score -= 1; }
@@ -4281,9 +4281,9 @@ var STEP_INFO = {
   report: {cat:'Step 1', name:'Report the Concern', body:'<p>A resident, city staff member, or elected official identifies and reports a traffic concern. The initial report should document: the location, the nature of the concern (speeding, pedestrian safety, etc.), peak times, and contact information.</p><p style="margin-top:12px">Use the <strong>Submit Request</strong> form to log the concern in the system. The request will be assigned an ID and placed in the evaluation queue.</p>'},
   eval: {cat:'Step 2', name:'City Evaluates', body:'<p>Engineering staff review the complaint to determine: (1) Is it a valid traffic engineering concern? (2) Does the location meet minimum criteria for a Tier I investigation? (3) What data needs to be collected?</p><p style="margin-top:12px">If the concern does not meet minimum criteria, residents are notified with an explanation. If valid, the process advances to the petition stage.</p>'},
   petition: {cat:'Step 3', name:'Community Petition', body:'<p>A petition signed by a required percentage of residents within a specified distance must be submitted. A common threshold is <strong>60\u201367% of residents within a defined catchment area</strong>. Check your jurisdiction\'s adopted program for the specific percentage and area requirements.</p><p style="margin-top:12px">The petition confirms the concern is shared by the community, not just one individual, before expensive engineering analysis begins. Your agency can customize these thresholds in Agency Setup.</p>'},
-  t1: {cat:'Steps 4–5', name:'Tier I Solutions', body:'<p>Low-cost, immediately deployable measures that require only staff discretion — no governing body approval in most jurisdictions. Examples: speed feedback signs, high-visibility crosswalks, signage, pavement markings, increased enforcement.</p><p style="margin-top:12px">After installation, community feedback is collected (typically 3–6 months). If Tier I is sufficient, the case is closed. If the concern persists, residents may petition for Tier II/III analysis.</p>'},
+  t1: {cat:'Steps 4–5', name:'Tier I Solutions', body:'<p>Low-cost, immediately deployable measures that require only staff discretion: no governing body approval in most jurisdictions. Examples: speed feedback signs, high-visibility crosswalks, signage, pavement markings, increased enforcement.</p><p style="margin-top:12px">After installation, community feedback is collected (typically 3–6 months). If Tier I is sufficient, the case is closed. If the concern persists, residents may petition for Tier II/III analysis.</p>'},
   feedback: {cat:'Step 5', name:'Community Feedback', body:'<p>3–6 months after Tier I installation, staff or residents assess whether the measures have been effective. This can be done through: before/after speed studies, resident surveys, crash data review, or community meetings.</p><p style="margin-top:12px">Use the <strong>Before/After Tracker</strong> to document speed and crash data changes. If effective, the case is resolved. If not, escalate to Tier II/III.</p>'},
-  t23: {cat:'Steps 6+', name:'Tier II / III Measures', body:'<p>More extensive engineering solutions that require: additional data collection, engineering analysis, community outreach, petition, and in some cases a resident vote (typically 60% approval).</p><p style="margin-top:12px">Tier III measures are the most expensive and impactful — raised intersections, roundabouts, chokers, closures. These require identified funding before design begins and must be cleared by fire and EMS before installation.</p>'},
+  t23: {cat:'Steps 6+', name:'Tier II / III Measures', body:'<p>More extensive engineering solutions that require: additional data collection, engineering analysis, community outreach, petition, and in some cases a resident vote (typically 60% approval).</p><p style="margin-top:12px">Tier III measures are the most expensive and impactful: raised intersections, roundabouts, chokers, closures. These require identified funding before design begins and must be cleared by fire and EMS before installation.</p>'},
   fire: {cat:'Pre-Construction', name:'Emergency Response Review', body:'<p>Before installing any measure that narrows, raises, or closes a roadway, coordinate with: Fire Department, EMS/Ambulance, Police Department, Transit Agency (if on bus route).</p><p style="margin-top:12px">Use the <strong>Emergency Compatibility</strong> table to identify which measures need review. Get formal sign-off in writing before proceeding to design and construction.</p>'},
   design: {cat:'Design Phase', name:'Engineering Design & Funding', body:'<p>Once community support is confirmed and emergency compatibility is verified, proceed to: engineering design (typically 30–100% PS&E), cost estimating, and funding identification.</p><p style="margin-top:12px">Grant funding may be available through HSIP, SS4A, CDBG, or local programs. Check the <strong>Grant Funding</strong> section for current opportunities.</p>'},
   build: {cat:'Construction', name:'Implementation', body:'<p>Construction and installation of the approved traffic calming measure. Tier I measures may take days to weeks. Tier II/III may take months to years depending on funding, design, and construction scheduling.</p><p style="margin-top:12px">Notify residents of construction timing. Install temporary measures or signage during construction if needed to maintain safety during the work period.</p>'},
@@ -4323,7 +4323,7 @@ function saveSetup() {
   if (hdr) hdr.textContent = CFG.agency;
   var dash = document.getElementById('dash-sub');
   if (dash) dash.textContent = CFG.agency + ' · ' + CFG.progName;
-  alert('Settings saved for ' + CFG.agency + ' ✓');
+  alert('Settings saved for ' + CFG.agency + ' ');
   nav('dashboard');
 }
 function loadDemoData() {
@@ -4332,27 +4332,27 @@ function loadDemoData() {
   document.getElementById('cfg-progname').value = 'Neighborhood Traffic Calming Program';
   document.getElementById('cfg-state').value = '';
   document.getElementById('cfg-pop').value = '48000';
-  document.getElementById('cfg-fire').value = 'Fire Marshal, Station 3 — 555-0200';
-  document.getElementById('cfg-ems').value = 'Traffic Division, MPD — 555-0300';
+  document.getElementById('cfg-fire').value = 'Fire Marshal, Station 3: 555-0200';
+  document.getElementById('cfg-ems').value = 'Traffic Division, MPD: 555-0300';
   saveSetup();
   // Load demo requests
   REQUESTS = [
     {id:'TC-0001',location:'Elm Street (Oak Ave – Maple St)',concern:'Speeding, cut-through traffic',score:72,tier:'III',status:'Active',
      hood:'Elmwood',stype:'residential',requestor:'Coalition of Elm St residents',contact:'elmwood@maplewood.gov',
      desc:'Consistent speeding observed mornings and evenings. 85th %ile measured at 43 mph (25 mph limit). Significant cut-through between Oak Ave and Maple St to avoid downtown signal.',
-     step:5,date:'Jan 15, 2026',log:[{d:'Jan 15',t:'Request submitted by 47 residents'},{d:'Feb 1',t:'Field review: 85th %ile speed 43 mph confirmed'},{d:'Feb 28',t:'67% petition received — 32 of 44 residents'},{d:'Mar 10',t:'Tier I: portable speed feedback sign deployed'},{d:'Apr 1',t:'Speed feedback insufficient — petition for Tier III filed (72%)'},{d:'Apr 8',t:'Engineering analysis initiated — road diet / traffic circle options'}]},
+     step:5,date:'Jan 15, 2026',log:[{d:'Jan 15',t:'Request submitted by 47 residents'},{d:'Feb 1',t:'Field review: 85th %ile speed 43 mph confirmed'},{d:'Feb 28',t:'67% petition received: 32 of 44 residents'},{d:'Mar 10',t:'Tier I: portable speed feedback sign deployed'},{d:'Apr 1',t:'Speed feedback insufficient: petition for Tier III filed (72%)'},{d:'Apr 8',t:'Engineering analysis initiated: road diet / traffic circle options'}]},
     {id:'TC-0002',location:'Park Ave & 5th Street (intersection)',concern:'Pedestrian safety, sight distance',score:54,tier:'II',status:'Active',
      hood:'Civic Center Area',stype:'residential',requestor:'Jane Morton',contact:'jmorton@email.com',
      desc:'Pedestrians frequently struck or narrowly missed. No high-visibility crosswalk. Poor sight distance due to parking too close to intersection.',
-     step:3,date:'Feb 3, 2026',log:[{d:'Feb 3',t:'Request received'},{d:'Feb 15',t:'Field review confirmed — sight distance and crosswalk deficiency'},{d:'Mar 1',t:'Tier I: HV crosswalk markings + advance yield signs installed'},{d:'Mar 28',t:'Community feedback: improvement noted but concern persists on school days'}]},
+     step:3,date:'Feb 3, 2026',log:[{d:'Feb 3',t:'Request received'},{d:'Feb 15',t:'Field review confirmed: sight distance and crosswalk deficiency'},{d:'Mar 1',t:'Tier I: HV crosswalk markings + advance yield signs installed'},{d:'Mar 28',t:'Community feedback: improvement noted but concern persists on school days'}]},
     {id:'TC-0003',location:'Cedar Drive School Zone',concern:'School zone speed, children safety',score:47,tier:'I',status:'New',
-     hood:'Maplewood Heights',stype:'residential',requestor:'Principal D. Hughes — Cedar Elementary',contact:'dhughes@maplewood.edu',
+     hood:'Maplewood Heights',stype:'residential',requestor:'Principal D. Hughes: Cedar Elementary',contact:'dhughes@maplewood.edu',
      desc:'Vehicles regularly exceed 25 mph school zone speed limit during drop-off and pickup. Near miss incident with 2nd grader on March 21.',
      step:1,date:'Mar 22, 2026',log:[{d:'Mar 22',t:'Request submitted by school principal after near-miss incident'},{d:'Mar 29',t:'Field review scheduled for April 5'}]},
     {id:'TC-0004',location:'Riverside Blvd (1.2 mile segment)',concern:'Cut-through traffic volume',score:38,tier:'I',status:'Active',
      hood:'Riverside',stype:'residential',requestor:'Riverside Neighborhood Association',contact:'riverside-na@email.com',
-     desc:'Major cut-through route avoiding downtown during rush hours. ADT measured at 3,800 — unusually high for residential street.',
-     step:2,date:'Jan 8, 2026',log:[{d:'Jan 8',t:'Request received from neighborhood association'},{d:'Jan 20',t:'67% petition submitted — 58 of 79 eligible residents signed'},{d:'Feb 5',t:'Volume/speed study underway'}]},
+     desc:'Major cut-through route avoiding downtown during rush hours. ADT measured at 3,800: unusually high for residential street.',
+     step:2,date:'Jan 8, 2026',log:[{d:'Jan 8',t:'Request received from neighborhood association'},{d:'Jan 20',t:'67% petition submitted: 58 of 79 eligible residents signed'},{d:'Feb 5',t:'Volume/speed study underway'}]},
   ];
   renderDashboard();
   nav('dashboard');
@@ -4383,7 +4383,7 @@ var CALTRANS_MEASURES = [
     funcClass:'Collectors and Local Roads',
     maxSpeed:'Approach 45–70 MPH / Curve 15–50 MPH', adt:'Any',
     shs:true, proven:false, caution:true,
-    keyNotes:'Do NOT use on long tangents or roads with mainly local/familiar drivers — desensitization reduces effect. Implement within re-paving projects when possible. Per CA MUTCD Section 3B.22.',
+    keyNotes:'Do NOT use on long tangents or roads with mainly local/familiar drivers: desensitization reduces effect. Implement within re-paving projects when possible. Per CA MUTCD Section 3B.22.',
     viz:'srm'
   },
   {
@@ -4405,7 +4405,7 @@ var CALTRANS_MEASURES = [
     funcClass:'Minor Arterials, Collectors, Local Roads',
     maxSpeed:'Varies by treatment', adt:'Especially >10,000 ADT multilane',
     shs:true, proven:true, caution:false,
-    keyNotes:'Refer to FHWA Table 1 for countermeasure selection by roadway configuration. Inlayed thermoplastic more reflective than paint. Avoid silhouette effect — place lighting in advance of crossing.',
+    keyNotes:'Refer to FHWA Table 1 for countermeasure selection by roadway configuration. Inlayed thermoplastic more reflective than paint. Avoid silhouette effect: place lighting in advance of crossing.',
     viz:'cwe'
   },
   {
@@ -4447,7 +4447,7 @@ var CALTRANS_MEASURES = [
     id:'ct-full', cat:'B', catName:'Physical Intersection Modifications',
     name:'Full Closure',
     desc:'Complete closure of a street at an intersection to eliminate cut-through traffic and reduce conflict points. Designed with cut-outs to accommodate bicycle, pedestrian, and wheelchair access.',
-    speedRed:'Speeds reduced to zero', volRed:'High (varies)', emergImp:'Removes access — use with caution', mobImp:'Significant',
+    speedRed:'Speeds reduced to zero', volRed:'High (varies)', emergImp:'Removes access: use with caution', mobImp:'Significant',
     funcClass:'Local Roads only',
     maxSpeed:'N/A', adt:'Urban/Suburban near alt routes',
     shs:false, proven:false, caution:true,
@@ -4473,7 +4473,7 @@ var CALTRANS_MEASURES = [
     funcClass:'Minor Arterials, Collectors, Local Roads',
     maxSpeed:'≤ 25 MPH minor / No max major', adt:'All ADTs',
     shs:true, proven:false, caution:true,
-    keyNotes:'Mid-block locations have higher violation rates — extending length reduces violations. Grade <6%. Low-lying shrubbery only if landscaped. Consider mountable curb for emergency access.',
+    keyNotes:'Mid-block locations have higher violation rates: extending length reduces violations. Grade <6%. Low-lying shrubbery only if landscaped. Consider mountable curb for emergency access.',
     viz:'semi'
   },
   {
@@ -4504,7 +4504,7 @@ var CALTRANS_MEASURES = [
     id:'ct-diet', cat:'C', catName:'Roadway Narrowing',
     name:'Road Diet',
     desc:'Reduces travel lanes and/or lane widths, reclaiming space for bike lanes, sidewalks, transit, landscaping, turn lanes, or parking. Most common: 4-lane undivided → 2-lane + TWLTL + bike lanes.',
-    speedRed:'1–2 MPH (85th %ile)', volRed:'Depends on capacity match', emergImp:'Nominal — verify response times', mobImp:'Requires transportation analysis',
+    speedRed:'1–2 MPH (85th %ile)', volRed:'Depends on capacity match', emergImp:'Nominal: verify response times', mobImp:'Requires transportation analysis',
     funcClass:'Principal/Minor Arterials, Collectors, Local Roads',
     maxSpeed:'Most urban speed limits', adt:'≤ 20,000 ADT or <1,000 peak hr',
     shs:true, proven:true, caution:false,
@@ -4548,7 +4548,7 @@ var CALTRANS_MEASURES = [
     id:'ct-med', cat:'C', catName:'Roadway Narrowing',
     name:'Raised Median Island / Traffic Island',
     desc:'Channelizes traffic while serving as a traffic-calming element and pedestrian refuge. Landscaping adds livability. Commonly paired with pedestrian refuge islands.',
-    speedRed:'1–8 MPH (85th %ile)', volRed:'Negligible', emergImp:'Nominal — verify evacuation per DIB 93', mobImp:'Nominal',
+    speedRed:'1–8 MPH (85th %ile)', volRed:'Negligible', emergImp:'Nominal: verify evacuation per DIB 93', mobImp:'Nominal',
     funcClass:'Minor Arterials, Collectors, Local Roads',
     maxSpeed:'≤ 35 MPH', adt:'Varies',
     shs:true, proven:false, caution:false,
@@ -4572,7 +4572,7 @@ var CALTRANS_MEASURES = [
     id:'ct-cush', cat:'D', catName:'Vertical Roadway Elements',
     name:'Speed Cushion',
     desc:'Multiple raised mounds across the roadbed with lateral gaps (cutouts) allowing wide-track emergency vehicles, transit, and trucks to pass through without vertical deflection. Often preferred over speed humps on primary EV routes.',
-    speedRed:'15–20 MPH at cushion (slightly higher avg. than hump)', volRed:'Minimal single / ~20% in series', emergImp:'Negligible — EVs pass at or near speed limit', mobImp:'Moderate',
+    speedRed:'15–20 MPH at cushion (slightly higher avg. than hump)', volRed:'Minimal single / ~20% in series', emergImp:'Negligible: EVs pass at or near speed limit', mobImp:'Moderate',
     funcClass:'Local Roads',
     maxSpeed:'≤ 30 MPH (ITE)', adt:'≤ 3,500 ADT',
     shs:false, proven:false, caution:true,
@@ -4582,7 +4582,7 @@ var CALTRANS_MEASURES = [
   {
     id:'ct-tab', cat:'D', catName:'Vertical Roadway Elements',
     name:'Speed Table / Raised Crosswalk',
-    desc:'6\' ramp-up, 10\' flat, 6\' ramp-down (22\' total), 3–4" high. Flat section can host a marked crosswalk — enhancing visibility while reducing speed at the crossing.',
+    desc:'6\' ramp-up, 10\' flat, 6\' ramp-down (22\' total), 3–4" high. Flat section can host a marked crosswalk: enhancing visibility while reducing speed at the crossing.',
     speedRed:'7–8 MPH (85th %ile)', volRed:'Low (more with complementary measures)', emergImp:'Generally not for primary EV routes', mobImp:'Moderate',
     funcClass:'Collectors and Local Roads',
     maxSpeed:'≤ 30 MPH', adt:'≤ 9,000 ADT',
@@ -4594,7 +4594,7 @@ var CALTRANS_MEASURES = [
     id:'ct-ost', cat:'D', catName:'Vertical Roadway Elements',
     name:'Offset Speed Table',
     desc:'Speed table split along the centerline with longitudinal separation (min 40\', typical 50\') between halves. Allows emergency vehicles to weave through with minimal delay.',
-    speedRed:'7–8 MPH (85th %ile)', volRed:'Low', emergImp:'Minimal — specifically designed for EV bypass', mobImp:'Nominal',
+    speedRed:'7–8 MPH (85th %ile)', volRed:'Low', emergImp:'Minimal: specifically designed for EV bypass', mobImp:'Nominal',
     funcClass:'Local Roads',
     maxSpeed:'≤ 30 MPH', adt:'≤ 9,000 ADT',
     shs:false, proven:false, caution:false,
@@ -4604,19 +4604,19 @@ var CALTRANS_MEASURES = [
   {
     id:'ct-trs', cat:'D', catName:'Vertical Roadway Elements',
     name:'Transverse Rumble Strips',
-    desc:'Raised or grooved patterns across the travel lane providing audible and tactile warning of an upcoming decision point — stop conditions, speed reductions, curves, work zones.',
+    desc:'Raised or grooved patterns across the travel lane providing audible and tactile warning of an upcoming decision point: stop conditions, speed reductions, curves, work zones.',
     speedRed:'1–2 MPH on rural highways', volRed:'Low', emergImp:'None', mobImp:'Nominal',
     funcClass:'Principal/Minor Arterials, Collectors, Local Roads',
     maxSpeed:'All', adt:'All',
     shs:true, proven:false, caution:true,
-    keyNotes:'Noise impacts for adjacent land uses — evaluate carefully. Raised ≤ 0.5" tall; grooved typically 0.5" deep. Consider center gap for motorcyclists/cyclists. Raised types wear down rapidly and need frequent repair.',
+    keyNotes:'Noise impacts for adjacent land uses: evaluate carefully. Raised ≤ 0.5" tall; grooved typically 0.5" deep. Consider center gap for motorcyclists/cyclists. Raised types wear down rapidly and need frequent repair.',
     viz:'trs'
   },
   {
     id:'ct-rint', cat:'D', catName:'Vertical Roadway Elements',
     name:'Raised Intersection',
     desc:'Entirety of an intersection is raised 3–4" above roadway grade with 6\' ramp transitions. Alternative paving (colored asphalt, pavers, concrete) marks the elevated area.',
-    speedRed:'Reduces on all approaches', volRed:'Low', emergImp:'4–6 sec delay — not for primary EV routes', mobImp:'Moderate',
+    speedRed:'Reduces on all approaches', volRed:'Low', emergImp:'4–6 sec delay: not for primary EV routes', mobImp:'Moderate',
     funcClass:'Collectors and Local Roads',
     maxSpeed:'< 35 MPH', adt:'Varies',
     shs:false, proven:false, caution:true,
@@ -4644,7 +4644,7 @@ var CALTRANS_MEASURES = [
     funcClass:'Low-volume Collectors and Local Roads',
     maxSpeed:'≤ 35 MPH', adt:'Varies',
     shs:true, proven:false, caution:false,
-    keyNotes:'One-way 1-lane or two-way 2-lane only. Max grade varies (6–10% by source). Balanced directional volumes needed — otherwise drivers cross centerline. Driveway access maintained. Reflective pavement markers recommended.',
+    keyNotes:'One-way 1-lane or two-way 2-lane only. Max grade varies (6–10% by source). Balanced directional volumes needed: otherwise drivers cross centerline. Driveway access maintained. Reflective pavement markers recommended.',
     viz:'chic'
   },
 
@@ -4663,12 +4663,12 @@ var CALTRANS_MEASURES = [
   {
     id:'ct-irl', cat:'F', catName:'Others',
     name:'In-Roadway Light (IRWL)',
-    desc:'Actuated flashing lights embedded in the roadway surface drawing attention to crosswalks and pedestrian crossings — especially at night when pedestrian collision rates are higher.',
+    desc:'Actuated flashing lights embedded in the roadway surface drawing attention to crosswalks and pedestrian crossings: especially at night when pedestrian collision rates are higher.',
     speedRed:'N/A (awareness ↑)', volRed:'Low', emergImp:'None', mobImp:'Nominal',
     funcClass:'Minor Arterials, Collectors, Local Roads',
     maxSpeed:'Varies', adt:'5,000–30,000 ADT (MDOT)',
     shs:true, proven:false, caution:true,
-    keyNotes:'Only at marked crosswalks. Do NOT place in center of bike lanes or Class III bikeway path. Consider pairing with PHB — IRWLs may only be visible to the first vehicle in line. Proprietary systems can be hard to repair. CA MUTCD Ch. 4N.',
+    keyNotes:'Only at marked crosswalks. Do NOT place in center of bike lanes or Class III bikeway path. Consider pairing with PHB: IRWLs may only be visible to the first vehicle in line. Proprietary systems can be hard to repair. CA MUTCD Ch. 4N.',
     viz:'irl'
   }
 ];
@@ -4777,17 +4777,17 @@ function ctImg(mid) {
   }
   // Placeholder for measures where the guide only has a photo (Google Earth etc.) and no schematic
   return '<div class="ct-viz-placeholder">'+
-    '<div class="ct-viz-plh-icon">📐</div>'+
+    '<div class="ct-viz-plh-icon"></div>'+
     '<div class="ct-viz-plh-text">Schematic not reproducible<br/><span>See Caltrans Guide, p.&nbsp;'+(page||'–')+'</span></div>'+
   '</div>' + pageBadge;
 }
 
 /* ═══════ RENDER FUNCTION ═══════ */
 var CT_CATEGORY_META = {
-  'A':{name:'Signings and Markings', sub:'Lowest-cost, quickest-deploy measures — best as supplements or in conjunction with other treatments'},
+  'A':{name:'Signings and Markings', sub:'Lowest-cost, quickest-deploy measures: best as supplements or in conjunction with other treatments'},
   'B':{name:'Physical Intersection Modifications', sub:'Geometric redesigns that reduce conflict points and turning speeds at intersections'},
   'C':{name:'Roadway Narrowing', sub:'Physical or perceived narrowing to promote slower speeds and reallocate space for other modes'},
-  'D':{name:'Vertical Roadway Elements', sub:'Vertical deflection devices — high effectiveness but with emergency-response and mobility trade-offs'},
+  'D':{name:'Vertical Roadway Elements', sub:'Vertical deflection devices: high effectiveness but with emergency-response and mobility trade-offs'},
   'E':{name:'Physical Roadway Segment Modifications', sub:'Horizontal deflection along a corridor to break up long tangent sections'},
   'F':{name:'Others', sub:'Landscape and illumination treatments with indirect but meaningful safety benefits'}
 };
@@ -4803,7 +4803,7 @@ function renderCaltrans(typeFilter, searchStr){
     return true;
   });
   if (!filtered.length){
-    el.innerHTML = '<div style="text-align:center;padding:60px 20px;color:rgba(255,255,255,0.35);"><div style="font-size:32px;margin-bottom:12px">🔍</div><div style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.6);margin-bottom:4px">No measures match your filters</div><div style="font-size:12.5px">Try a different category or clear the search.</div></div>';
+    el.innerHTML = '<div style="text-align:center;padding:60px 20px;color:rgba(255,255,255,0.35);"><div style="font-size:32px;margin-bottom:12px"></div><div style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.6);margin-bottom:4px">No measures match your filters</div><div style="font-size:12.5px">Try a different category or clear the search.</div></div>';
     return;
   }
   // Group by category
@@ -4814,10 +4814,10 @@ function renderCaltrans(typeFilter, searchStr){
     var meta = CT_CATEGORY_META[catKey];
     var cards = groups[catKey].map(function(m){
       var badges = '';
-      if (m.proven) badges += '<span class="ct-tag proven">★ FHWA Proven SCM</span>';
+      if (m.proven) badges += '<span class="ct-tag proven">FHWA Proven SCM</span>';
       if (m.shs) badges += '<span class="ct-tag shs">SHS eligible</span>';
       if (!m.shs) badges += '<span class="ct-tag caution">Local roads only</span>';
-      if (m.caution) badges += '<span class="ct-tag caution">⚠ EV review</span>';
+      if (m.caution) badges += '<span class="ct-tag caution">EV review</span>';
       var emergClass = (m.emergImp.indexOf('None')>-1||m.emergImp.indexOf('Nominal')>-1||m.emergImp.indexOf('Minimal')>-1||m.emergImp.indexOf('Negligible')>-1) ? 'good' :
                        (m.emergImp.indexOf('Removes')>-1||m.emergImp.indexOf('restrict')>-1||m.emergImp.indexOf('Not recomm')>-1||m.emergImp.indexOf('not for')>-1||m.emergImp.indexOf('not be used')>-1) ? 'bad' : 'warn';
       return '<div class="ct-card">'+
@@ -4864,7 +4864,7 @@ function filterCaltrans(type, btn){
 }
 
 /* ════════════════════════════════════════════════════════════
-   EXCEL EXPORT — Full recommendation report
+   EXCEL EXPORT: Full recommendation report
 ════════════════════════════════════════════════════════════ */
 function exportRequestsExcel() {
   if (!REQUESTS.length) { alert('No requests to export. Add some requests first or load demo data.'); return; }
@@ -4892,7 +4892,7 @@ function exportRequestsExcel() {
   var sorted = REQUESTS.slice().sort(function(a,b){ return (b.score||0)-(a.score||0); });
   var prioData = [['Rank','Request ID','Location','Score (of 100)','Tier','Status','Recommended Action']];
   sorted.forEach(function(r, i){
-    var action = r.tier==='I' ? 'Implement Tier I — Staff Discretion' : r.tier==='II' ? 'Tier II — Engineering Analysis Required' : 'Tier III — Governing Body Approval May Be Required';
+    var action = r.tier==='I' ? 'Implement Tier I: Staff Discretion' : r.tier==='II' ? 'Tier II: Engineering Analysis Required' : 'Tier III: Governing Body Approval May Be Required';
     prioData.push([i+1, r.id, r.location, r.score||0, 'Tier '+(r.tier||'?'), r.status||'', action]);
   });
   var ws3 = XLSX.utils.aoa_to_sheet(prioData);
@@ -4931,7 +4931,7 @@ function exportRequestsExcel() {
 
   // Sheet 5: Concord NTCP Scoring Reference
   var scoreRef = [
-    ['NEIGHBORHOOD TRAFFIC CALMING — SCORING CRITERIA (100-pt Standard)','',''],
+    ['NEIGHBORHOOD TRAFFIC CALMING: SCORING CRITERIA (100-pt Standard)','',''],
     ['','',''],
     ['Criteria','Point Definition','Max Points'],
     ['85th Percentile Speed','2 pts per MPH above posted limit (must be ≥5 MPH over to qualify)','25'],
@@ -4944,9 +4944,9 @@ function exportRequestsExcel() {
     ['TOTAL','','100'],
     ['','',''],
     ['TIER THRESHOLDS','',''],
-    ['Tier I','Low score — Staff discretion; typically no governing body approval required',''],
-    ['Tier II','Medium score — Engineering analysis & departmental review required',''],
-    ['Tier III','High score — Capital project; governing body approval may be required by your jurisdiction',''],
+    ['Tier I','Low score: Staff discretion; typically no governing body approval required',''],
+    ['Tier II','Medium score: Engineering analysis & departmental review required',''],
+    ['Tier III','High score: Capital project; governing body approval may be required by your jurisdiction',''],
     ['','',''],
     ['ELIGIBILITY REQUIREMENTS (§3.1)','',''],
     ['Road Segments (REQUIRED)','Must be local or collector road; posted ≤35 mph',''],
@@ -4971,7 +4971,7 @@ function exportSelectorExcel(recs) {
   var a = WIZ_ANSWERS;
   // Summary sheet
   var sumData = [
-    ['TRAFFICCALM PRO — MEASURE SELECTOR RESULTS'],['Generated:', new Date().toLocaleString()],['Agency:', CFG.agency||''],['',''],
+    ['TRAFFICCALM PRO: MEASURE SELECTOR RESULTS'],['Generated:', new Date().toLocaleString()],['Agency:', CFG.agency||''],['',''],
     ['YOUR INPUTS',''],
     ['Problem Type:', a.problem||''],['Location Type:', a.location||''],
     ['Functional Class:', a.funcClass||''],['ADT Range:', a.adt||''],
