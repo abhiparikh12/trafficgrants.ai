@@ -966,6 +966,9 @@ a.il:hover { color:var(--navy); border-bottom-color:var(--navy); }
 }
 
 </style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -975,10 +978,11 @@ a.il:hover { color:var(--navy); border-bottom-color:var(--navy); }
     <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
       TrafficGrants<span class="dot"></span><span class="ai">ai</span>
     </a>
-    <nav class="site-nav" aria-label="Primary">
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" class="site-nav" aria-label="Primary">
       <a href="about.html">About</a>
-      <a href="index.html#active-grants">Active Grants</a>
-      <a href="transportation-funding.html" class="active">Transportation Funding</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html" class="active">Funding guide</a>
       <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
       <div class="has-dropdown">
         <button type="button" class="dropdown-toggle" aria-haspopup="true">Tools</button>
@@ -987,8 +991,9 @@ a.il:hover { color:var(--navy); border-bottom-color:var(--navy); }
           <li><a href="traffic-calming-program-tool.html" role="menuitem">Traffic Calming</a></li>
         </ul>
       </div>
+      <a href="OBAG4_Application_Workbench.html">OBAG 4</a>
       <div class="has-dropdown">
-        <button type="button" class="dropdown-toggle" aria-haspopup="true">Grant Intelligence</button>
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">Grant intelligence</button>
         <ul class="dropdown-menu" role="menu">
           <li><a href="ATP_Application_Pathway.html" role="menuitem">ATP Application Pathway</a></li>
           <li><a href="atp-intelligence-module.html" role="menuitem">ATP Intelligence Module</a></li>
@@ -1027,7 +1032,7 @@ a.il:hover { color:var(--navy); border-bottom-color:var(--navy); }
 </section>
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="index.html">Home</a><span class="sep">/</span><span class="current">Transportation Funding</span>
+  <a href="index.html">Home</a><span class="sep">/</span><span class="current">Funding guide</span>
 </nav>
 
 <!-- TAB BAR -->
@@ -1134,7 +1139,7 @@ a.il:hover { color:var(--navy); border-bottom-color:var(--navy); }
     <div class="card"><div class="cs sf"></div><div class="cb">
       <div class="csrc cf">USDOT · Direct to City · IIJA 5-Yr Program</div>
       <div class="ct"><a href="https://www.transportation.gov/grants/SS4A" target="_blank">Safe Streets &amp; Roads for All (SS4A)</a></div>
-      <div class="cd">Planning ($100K–$5M) and Implementation ($2M–$25M) grants tied to a Comprehensive Safety Action Plan (CSAP). USDOT awards directly: no state intermediary. Must list project in the <a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP</a> post-award. On Oct 30, 2026, USDOT announced $1.013B across 297 FY2026 awards (100 Implementation [$683.7M] + 197 Planning/Demo [$329.3M]; 12 in CA for $31.7M), completing $4.93B across 2,661 awards (FY22–26). Future rounds await Congressional reauthorization.</div>
+      <div class="cd">Planning ($100K–$5M) and Implementation ($2M–$25M) grants tied to a Comprehensive Safety Action Plan (CSAP). USDOT awards directly: no state intermediary. Must list project in the <a href="https://mtc.ca.gov/funding/transportation-improvement-program-tip" target="_blank">FTIP</a> post-award. On Oct 30, 2026, USDOT announced $1.013B across 297 FY2026 awards (100 Implementation [$683.7M] + 197 Planning/Demo [$329.3M]; 12 in CA for $31.7M), completing $4.93B across 2,659 awards (FY22–26). Future rounds await Congressional reauthorization.</div>
     </div><div class="cft"><span class="tag tf">Competitive · Direct</span><span class="tag tn">$4.93B (FY22–26)</span><span class="tag tn">80/20</span><span class="tag tw">FY26 Awarded Oct 30 · Reauth Pending</span></div></div>
 
     <div class="card"><div class="cs sf"></div><div class="cb">
@@ -1262,7 +1267,7 @@ a.il:hover { color:var(--navy); border-bottom-color:var(--navy); }
     <div class="card"><div class="cs ss"></div><div class="cb">
       <div class="csrc cs2">CalSTA · Competitive · Cap-and-Trade + SB 1</div>
       <div class="ct"><a href="https://calsta.ca.gov/subject-areas/grants/transit-and-intercity-rail-capital-program" target="_blank">Transit &amp; Intercity Rail Capital Program (TIRCP)</a></div>
-      <div class="cd">~$700M+/yr for capital projects modernizing California rail, bus, and ferry transit to reduce GHG and VMT, administered by <a href="https://calsta.ca.gov" target="_blank">CalSTA</a>. Cycle 8 awards were announced November 10, 2026 (including ~$870M in Bay Area transit investments). City path: partner with <a href="https://www.bart.gov" target="_blank">BART</a>, <a href="https://countyconnection.com" target="_blank">County Connection</a>, or regional rail/bus operators on station access, BRT, and last-mile improvements.</div>
+      <div class="cd">~$700M+/yr for capital projects modernizing California rail, bus, and ferry transit to reduce GHG and VMT, administered by <a href="https://calsta.ca.gov" target="_blank">CalSTA</a>. Cycle 8 awards were announced November 10, 2026 ($549.40M in Cycle 8 awards plus $650M in multi-year funding across 19 projects). City path: partner with <a href="https://www.bart.gov" target="_blank">BART</a>, <a href="https://countyconnection.com" target="_blank">County Connection</a>, or regional rail/bus operators on station access, BRT, and last-mile improvements.</div>
     </div><div class="cft"><span class="tag ts">State + Cap+Trade</span><span class="tag tn">~$700M+/yr</span><span class="tag tw">Cy8 Awarded Nov 10, 2026</span></div></div>
 
     <div class="card"><div class="cs ss"></div><div class="cb">
@@ -1648,7 +1653,7 @@ a.il:hover { color:var(--navy); border-bottom-color:var(--navy); }
   <div class="related-grid">
     <a class="related-card" href="index.html#active-grants">
       <div class="related-card-eyebrow">Open & upcoming opportunities</div>
-      <div class="related-card-title">Active Grants</div>
+      <div class="related-card-title">Find grants</div>
       <div class="related-card-desc">Currently-open and upcoming federal, state, regional, and county grants for California local agencies.</div>
       <div class="related-card-arrow">Open →</div>
     </a>
@@ -1674,8 +1679,8 @@ a.il:hover { color:var(--navy); border-bottom-color:var(--navy); }
     <div class="site-footer-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="index.html#active-grants">Active Grants</a>
-      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html">Funding guide</a>
       <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
 </div>
     <div>© <span id="year"></span> TrafficGrants.ai · Independent grant intelligence for California transportation agencies</div>
@@ -1703,5 +1708,6 @@ function tog(head){
 </script>
 
 <script src="site-blanket-disclosure.js" defer></script>
+<script>(()=>{const b=document.getElementById('menuButton'),n=document.getElementById('mainNav');if(!b||!n)return;function toggle(on){n.classList.toggle('expanded',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'Close':'Menu'}b.onclick=()=>toggle(!n.classList.contains('expanded'));document.addEventListener('click',e=>{if(!e.target.closest('.site-header')||e.target.closest('a'))toggle(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('expanded')){toggle(false);b.focus()}})})();</script>
 </body>
 </html>

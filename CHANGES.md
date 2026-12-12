@@ -1,6 +1,22 @@
-# CHANGES.md — what was fixed in this update
+# CHANGES.md — TrafficGrants.ai Changelog
 
-## Summary
+## December 12, 2026 — Visual Redesign, 50-Program Directory & CSV Award Explorers
+
+- **Unified California Civic-Infrastructure Design System (`theme.css` + `bay.svg`)**:
+  - Redesigned all 12 pages with a high-contrast Pacific Harbor Teal (`#0b3339` / `#10434a`), California Amber Gold (`#f4b752` / `#ffca70`), International Bridge Coral (`#e45a33`), and Cool Alabaster Paper (`#f3f6f5` / `#ffffff`) palette paired with `DM Sans` and tabular `JetBrains Mono`.
+  - Created custom multi-layered California Bay suspension bridge, regional rail, zero-emission transit coach, and protected Class IV bikeway artwork (`bay.svg`).
+  - Added unified responsive mobile drawer navigation (`#menuButton` / `#mainNav`) and harmonized `#tg-intel-gate-overlay` across every page.
+- **Interactive 50-Program Grant Directory (`programs.js` + `desk.js` + `directory.html`)**:
+  - Expanded verified grant database to **50 programs** (`13` Open, `3` Upcoming, `1` Milestone, `6` Awards Out, `11` Closed, `16` Formula/Reference), including **MTC P-TAP 27** (due Dec 18, 2026), **CA State Parks SPP Round 5** (due Dec 17, 2026), **FHWA Congestion Relief Program** (extended to Jan 19, 2027), **FTA Accelerating Innovative Mobility** (due Feb 9, 2027), **FHWA Great American Digital Corridors** (due Jan 25, 2027), and **NHTSA ITSE** (due Mar 1 / Sep 1, 2027).
+  - Added explicit **Local Agency Open** filtering and applicant-eligibility scope tags (flagging State-DMV-only or pre-selected federal cooperative agreements), `America/Los_Angeles` automatic deadline expiration, days-left urgency badges, `localStorage` saved-grant shortlist (`tg-favorites`), one-click CSV view export, and an executive printable table (`directory.html`).
+- **Grant Intelligence Module Upgrades (`awards.js`)**:
+  - `atp-intelligence-module.html`: Added interactive **Cycle 8 Adopted Projects Explorer & CSV Download** covering all 25 adopted Statewide & Small Urban/Rural awards summing to exact **`$371,592,000`** (CTC Res. G-26-75, Dec 3, 2026).
+  - `ss4a-intelligence-module.html`: Reconciled 5-year USDOT cumulative count to **`2,659` awards** (`511` FY22 + `620` FY23 + `710` FY24 + `521` FY25 + `297` FY26) and added interactive **FY2026 California Awards Explorer & CSV Download** (`12` awards, **`$31,669,256`**).
+  - Reconciled **CalSTA TIRCP Cycle 8** (Nov 10, 2026) to **`$549,399,000`** in Cycle 8 awards plus **`$650,000,000`** in multi-year funding agreements across 19 projects.
+
+---
+
+## Prior Structural Unification Summary
 
 This package brings every public TrafficGrants.ai page in line with one
 unified design: same top navigation, same brand colors, same typography,

@@ -1216,6 +1216,9 @@ html[data-tg-intel-gate] body {
 }
 </style>
 <script src="intel-gate.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -1225,10 +1228,11 @@ html[data-tg-intel-gate] body {
     <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
       TrafficGrants<span class="dot"></span><span class="ai">ai</span>
     </a>
-    <nav class="site-nav" aria-label="Primary">
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" class="site-nav" aria-label="Primary">
       <a href="about.html">About</a>
-      <a href="index.html#active-grants">Active Grants</a>
-      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html">Funding guide</a>
       <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
       <div class="has-dropdown">
         <button type="button" class="dropdown-toggle" aria-haspopup="true">Tools</button>
@@ -1237,8 +1241,9 @@ html[data-tg-intel-gate] body {
           <li><a href="traffic-calming-program-tool.html" role="menuitem">Traffic Calming</a></li>
         </ul>
       </div>
+      <a href="OBAG4_Application_Workbench.html">OBAG 4</a>
       <div class="has-dropdown">
-        <button type="button" class="dropdown-toggle active" aria-haspopup="true">Grant Intelligence</button>
+        <button type="button" class="dropdown-toggle active" aria-haspopup="true">Grant intelligence</button>
         <ul class="dropdown-menu" role="menu">
           <li><a href="ATP_Application_Pathway.html" role="menuitem">ATP Application Pathway</a></li>
           <li><a href="atp-intelligence-module.html" role="menuitem">ATP Intelligence Module</a></li>
@@ -1255,10 +1260,10 @@ html[data-tg-intel-gate] body {
 <section class="page-hero">
   <div class="page-hero-eyebrow">Safe Streets and Roads for All</div>
   <h1 class="page-hero-title">SS4A Intelligence Module.</h1>
-  <p class="page-hero-sub">All five years of IIJA federal Safe Streets and Roads for All awards (FY22 to FY26, including the October 30, 2026 FY26 announcement) analyzed: who won across 2,661 awards, California's 272-grant deep dive, the FY26 shift toward post-crash trauma care and public safety infrastructure, and reauthorization strategy.</p>
+  <p class="page-hero-sub">All five years of IIJA federal Safe Streets and Roads for All awards (FY22 to FY26, including the October 30, 2026 FY26 announcement) analyzed: who won across 2,659 awards, California's 272-grant deep dive, the FY26 shift toward post-crash trauma care and public safety infrastructure, and reauthorization strategy.</p>
   <div class="page-hero-stats">
     <div class="page-hero-stat">
-      <div class="val">2,661</div>
+      <div class="val">2,659</div>
       <div class="lbl">Total Awards FY22 to 26</div>
     </div>
     <div class="page-hero-stat">
@@ -1284,6 +1289,43 @@ html[data-tg-intel-gate] body {
   <a href="index.html">Home</a><span class="sep">/</span><span>Grant Intelligence</span><span class="sep">/</span><span class="current">SS4A Intelligence</span>
 </nav>
 
+
+<section class="awardpanel" id="SS4A-FY2026-California-Awards">
+  <div class="awardpanel-head">
+    <div>
+      <small>USDOT Announcement · October 30, 2026</small>
+      <h2>FY2026 California SS4A Awards Explorer &amp; CSV</h2>
+    </div>
+    <p style="margin:0;font-size:13px;">
+      <a href="https://www.transportation.gov/grants/ss4a/2026-awards" target="_blank" rel="noopener">USDOT FY26 Overview ↗</a> &nbsp;·&nbsp;
+      <a href="https://www.transportation.gov/grants/ss4a/2026-full-award-list" target="_blank" rel="noopener">National Award List ↗</a>
+    </p>
+  </div>
+  <p>Explore all 12 California FY2026 selections ($31,669,256 total: 1 Implementation Grant to Indian Wells for $5.68M and 11 Planning &amp; Demonstration awards totaling $25.98M, heavily concentrated in first-responder &amp; post-crash care pilots).</p>
+  <details open>
+    <summary>Interactive California award table &amp; CSV export</summary>
+    <div class="awardtools">
+      <input type="search" placeholder="Search recipient, county, or project scope..." aria-label="Search California FY26 SS4A awards">
+      <select aria-label="Filter by SS4A grant type">
+        <option value="">All grant types (12)</option>
+        <option value="Implementation">Implementation (1)</option>
+        <option value="Planning & Demo">Planning &amp; Demo (11)</option>
+      </select>
+      <button type="button">Download CSV ↓</button>
+    </div>
+    <output aria-live="polite"></output>
+    <div class="sheet">
+      <table>
+        <thead>
+          <tr><th>Recipient</th><th>Grant Type</th><th>County / Region</th><th>Project Description</th><th>Federal Award</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+  <script type="application/json">[["City of Indian Wells", "Implementation", "Riverside Co.", "Indian Wells Safety Action Implementation Project (Hwy 111 / Fred Waring Dr)", 5684784], ["City of Huntington Beach Fire Dept", "Planning & Demo", "Orange Co.", "Optimizing First Responder Health & Response Capability in Post-Crash Trauma Care", 4495280], ["Habematolel Pomo of Upper Lake", "Planning & Demo", "Lake Co. (Tribal)", "Multi-Jurisdiction CSAP + Public Safety Infrastructure & Post-Crash Care Demos", 4000000], ["City of Santa Cruz", "Planning & Demo", "Santa Cruz Co.", "Santa Cruz Fire Department Medical Response Vehicle Pilot", 3837779], ["University of California, Riverside", "Planning & Demo", "Riverside Co.", "Next-Gen AI-Driven Post-Crash Care Platform with Drones as First Responders", 3800000], ["Contra Costa Transportation Authority", "Planning & Demo", "Contra Costa Co.", "Connected Emergency Response and Road Safety for Contra Costa County", 2800000], ["University of California, San Diego", "Planning & Demo", "San Diego Co.", "Multi-Agency Public Safety Demo to Reduce Roadside Collisions Involving Responders", 2499824], ["Alameda County Transportation Commission", "Planning & Demo", "Alameda Co.", "Alameda County Comprehensive Safety Action Plan & Quick-Build Safety Demos", 1760000], ["City of Moreno Valley", "Planning & Demo", "Riverside Co.", "Emergency Vehicle Preemption & Post-Crash Response Time Demonstration", 1200000], ["City of South Gate", "Planning & Demo", "Los Angeles Co.", "South Gate Vision Zero Action Plan Update & High-Injury Corridor Pilot", 800000], ["San Benito County COG", "Planning & Demo", "San Benito Co.", "San Benito Regional Roadway Safety Action Plan & Speed Safety Demo", 471589], ["City of Needles", "Planning & Demo", "San Bernardino Co.", "Rural Route 66 / I-40 Corridor Safety Action Plan", 320000]]</script>
+</section>
+
 <!-- TAB BAR -->
 <nav class="tab-bar" aria-label="Module sections">
   <button class="tab-btn active" onclick="switchTab('overview')">Program Overview</button>
@@ -1308,7 +1350,7 @@ html[data-tg-intel-gate] body {
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px;">
     <div class="metric-box gold">
-      <div class="val">$802M</div><div class="lbl">FY22 Total</div><div class="sub">513 awards · avg $1.57M</div>
+      <div class="val">$802M</div><div class="lbl">FY22 Total</div><div class="sub">511 awards · avg $1.57M</div>
     </div>
     <div class="metric-box blue">
       <div class="val">$896M</div><div class="lbl">FY23 Total</div><div class="sub">620 awards · avg $1.44M</div>
@@ -1330,7 +1372,7 @@ html[data-tg-intel-gate] body {
       <div class="chart-wrap"><canvas id="chartFYTrend"></canvas></div>
     </div>
     <div class="card">
-      <div class="card-header"><span class="icon"></span> Grant Type Mix: Five Years Combined (2,661 Awards)</div>
+      <div class="card-header"><span class="icon"></span> Grant Type Mix: Five Years Combined (2,659 Awards)</div>
       <div class="chart-wrap"><canvas id="chartGrantTypePie"></canvas></div>
     </div>
   </div>
@@ -1881,7 +1923,7 @@ html[data-tg-intel-gate] body {
   <div class="related-grid">
     <a class="related-card" href="index.html#active-grants">
       <div class="related-card-eyebrow">Open &amp; upcoming opportunities</div>
-      <div class="related-card-title">Active Grants</div>
+      <div class="related-card-title">Find grants</div>
       <div class="related-card-desc">Currently-open and upcoming federal, state, regional, and county grants for California local agencies.</div>
       <div class="related-card-arrow">Open →</div>
     </a>
@@ -1907,8 +1949,8 @@ html[data-tg-intel-gate] body {
     <div class="site-footer-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="index.html#active-grants">Active Grants</a>
-      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html">Funding guide</a>
       <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
 </div>
     <div>© <span id="year"></span> TrafficGrants.ai · Independent grant intelligence for California transportation agencies</div>
@@ -1929,16 +1971,14 @@ function switchTab(id){
 
 <script>
 
-Chart.defaults.color = '#94a3b8';
-Chart.defaults.borderColor = '#2a3f60';
-Chart.defaults.font.family = 'DM Sans';
+if (window.Chart) { Chart.defaults.color = '#3c565c'; Chart.defaults.borderColor = '#e3ece9'; Chart.defaults.font.family = 'DM Sans'; }
 
-const GOLD='#FFC72C', BLUE='#005EB8', GREEN='#38A169', RED='#E53E3E', PURPLE='#805AD5', CYAN='#3182CE', ORANGE='#DD6B20';
+const GOLD='#f4b752', BLUE='#10434a', GREEN='#148679', RED='#e45a33', PURPLE='#2b7a78', CYAN='#1e7e9c', ORANGE='#d97706';
 
 // ── OVERVIEW CHARTS (FY22–FY26) ──
 
 // FY Trend
-new Chart(document.getElementById('chartFYTrend'), {
+window.Chart && new Chart(document.getElementById('chartFYTrend'), {
   type:'bar',
   data:{
     labels:['FY22','FY23','FY24','FY25','FY26'],
@@ -1950,18 +1990,18 @@ new Chart(document.getElementById('chartFYTrend'), {
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'Federal Funding ($M)'}}}}
 });
 
-// Grant type pie (5-year cumulative = 2,661 awards; 2 non-categorized misc adjustments in early rounds)
-new Chart(document.getElementById('chartGrantTypePie'), {
+// Grant type pie (5-year cumulative = 2,659 awards; 2 non-categorized misc adjustments in early rounds)
+window.Chart && new Chart(document.getElementById('chartGrantTypePie'), {
   type:'doughnut',
   data:{
-    labels:['Planning & Demo (1,863)','Action Plan — FY22 (450)','Implementation (322)','Supplemental Planning (24)'],
-    datasets:[{data:[1863,450,322,24],backgroundColor:[BLUE,GOLD,GREEN,PURPLE],borderWidth:0,hoverOffset:8}]
+    labels:['Planning & Demo (1,863)','Action Plan — FY22 (474)','Implementation (322)'],
+    datasets:[{data:[1863,474,322],backgroundColor:[BLUE,GOLD,GREEN],borderWidth:0,hoverOffset:8}]
   },
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},padding:12}}}}
 });
 
 // Rural/Urban (5-year cumulative including FY26 52% rural awards / $425M+ rural & Tribal)
-new Chart(document.getElementById('chartRuralUrban'), {
+window.Chart && new Chart(document.getElementById('chartRuralUrban'), {
   type:'bar',
   data:{
     labels:['Rural Awards (5-Yr)','Urban Awards (5-Yr)','FY26 Rural/Tribal ($M)','FY26 Urban ($M)'],
@@ -1971,17 +2011,17 @@ new Chart(document.getElementById('chartRuralUrban'), {
 });
 
 // Applicant type (5-year cumulative)
-new Chart(document.getElementById('chartApplicantType'), {
+window.Chart && new Chart(document.getElementById('chartApplicantType'), {
   type:'doughnut',
   data:{
-    labels:['City/Township (1,545)','County (502)','Regional Org / COG (142)','MPO / CTA (122)','Transit / Fire / EMS (126)','Tribal Gov (101)','Multi-Juris / Univ (123)'],
-    datasets:[{data:[1545,502,142,122,126,101,123],backgroundColor:[BLUE,GOLD,GREEN,PURPLE,ORANGE,RED,CYAN],borderWidth:0}]
+    labels:['City/Township (1,543)','County (502)','Regional Org / COG (142)','MPO / CTA (122)','Transit / Fire / EMS (126)','Tribal Gov (101)','Multi-Juris / Univ (123)'],
+    datasets:[{data:[1543,502,142,122,126,101,123],backgroundColor:[BLUE,GOLD,GREEN,PURPLE,ORANGE,RED,CYAN],borderWidth:0}]
   },
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:8}}}}
 });
 
 // Impl size
-new Chart(document.getElementById('chartImplSize'), {
+window.Chart && new Chart(document.getElementById('chartImplSize'), {
   type:'bar',
   data:{
     labels:['<$2.5M','$2.5-5M','$5-10M','$10-15M','$15-20M','$20-25M','>$25M'],
@@ -2023,7 +2063,7 @@ const stateData = [
   {s:'MD',total:77.1,n:41},{s:'CO',total:73.2,n:54}
 ];
 
-new Chart(document.getElementById('chartStateRanking'), {
+window.Chart && new Chart(document.getElementById('chartStateRanking'), {
   type:'bar',
   data:{
     labels:stateData.map(d=>d.s),
@@ -2095,7 +2135,7 @@ ca26Data.forEach(r => {
 });
 ca26Tbl.innerHTML += '</tbody>';
 
-new Chart(document.getElementById('chartCAByYear'), {
+window.Chart && new Chart(document.getElementById('chartCAByYear'), {
   type:'bar',
   data:{
     labels:['FY22 (50)','FY23 (74)','FY24 (83)','FY25 (53)','FY26 (12)'],
@@ -2226,5 +2266,7 @@ function switchTab(id) {
 </script>
 
 <script src="site-blanket-disclosure.js" defer></script>
+<script src="awards.js" defer></script>
+<script>(()=>{const b=document.getElementById('menuButton'),n=document.getElementById('mainNav');if(!b||!n)return;function toggle(on){n.classList.toggle('expanded',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'Close':'Menu'}b.onclick=()=>toggle(!n.classList.contains('expanded'));document.addEventListener('click',e=>{if(!e.target.closest('.site-header')||e.target.closest('a'))toggle(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('expanded')){toggle(false);b.focus()}})})();</script>
 </body>
 </html>

@@ -1142,6 +1142,9 @@ html[data-tg-intel-gate] body {
 }
 </style>
 <script src="intel-gate.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -1151,10 +1154,11 @@ html[data-tg-intel-gate] body {
     <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
       TrafficGrants<span class="dot"></span><span class="ai">ai</span>
     </a>
-    <nav class="site-nav" aria-label="Primary">
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" class="site-nav" aria-label="Primary">
       <a href="about.html">About</a>
-      <a href="index.html#active-grants">Active Grants</a>
-      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html">Funding guide</a>
       <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
       <div class="has-dropdown">
         <button type="button" class="dropdown-toggle" aria-haspopup="true">Tools</button>
@@ -1163,8 +1167,9 @@ html[data-tg-intel-gate] body {
           <li><a href="traffic-calming-program-tool.html" role="menuitem">Traffic Calming</a></li>
         </ul>
       </div>
+      <a href="OBAG4_Application_Workbench.html">OBAG 4</a>
       <div class="has-dropdown">
-        <button type="button" class="dropdown-toggle active" aria-haspopup="true">Grant Intelligence</button>
+        <button type="button" class="dropdown-toggle active" aria-haspopup="true">Grant intelligence</button>
         <ul class="dropdown-menu" role="menu">
           <li><a href="ATP_Application_Pathway.html" role="menuitem">ATP Application Pathway</a></li>
           <li><a href="atp-intelligence-module.html" class="active" role="menuitem">ATP Intelligence Module</a></li>
@@ -1204,6 +1209,44 @@ html[data-tg-intel-gate] body {
       <div class="lbl">Cy8 SW/SUR Adopted</div>
     </div>
   </div>
+</section>
+
+
+<section class="awardpanel" id="ATP-Cycle8-Adopted-Awards">
+  <div class="awardpanel-head">
+    <div>
+      <small>CTC Resolution G-26-75 · Adopted December 3, 2026</small>
+      <h2>Cycle 8 Adopted Projects Explorer &amp; CSV</h2>
+    </div>
+    <p style="margin:0;font-size:13px;">
+      <a href="https://catc.ca.gov/-/media/ctc-media/documents/ctc-meetings/2026/2026-12/19-4-4-a11y.pdf" target="_blank" rel="noopener">Official CTC Resolution PDF ↗</a> &nbsp;·&nbsp;
+      <a href="https://catc.ca.gov/-/media/ctc-media/documents/programs/atp/cycle8/2027-atp-all-scores-log-11-20-2026-by-score-a11y.pdf" target="_blank" rel="noopener">All 316 Application Scores PDF ↗</a>
+    </p>
+  </div>
+  <p>Search or filter all 25 adopted Statewide and Small Urban/Rural projects ($371,592,000 total; City of Soledad's $12,216,000 Statewide and $19,248,000 Small Urban/Rural awards are combined below). The remaining $247,728,000 MPO component is scheduled for CTC adoption in June 2027.</p>
+  <details open>
+    <summary>Interactive award table &amp; CSV export</summary>
+    <div class="awardtools">
+      <input type="search" placeholder="Search agency, project title, SRTS, or score..." aria-label="Search ATP Cycle 8 awards">
+      <select aria-label="Filter by ATP component">
+        <option value="">All components (25)</option>
+        <option value="Statewide">Statewide</option>
+        <option value="SW + SUR">SW + SUR (Dual Award)</option>
+        <option value="Small Urban/Rural">Small Urban/Rural</option>
+      </select>
+      <button type="button">Download CSV ↓</button>
+    </div>
+    <output aria-live="polite"></output>
+    <div class="sheet">
+      <table>
+        <thead>
+          <tr><th>Recipient</th><th>Component</th><th>Type</th><th>Project Title</th><th>Tags</th><th>Score</th><th>Adopted Award</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+  <script type="application/json">[["City of Avenal", "Statewide", "Small Infra", "Oasis on Skyline: Avenal's Safer Connected Corridor", "DAC", "100", 3500000], ["City of Davis", "Statewide", "Large Infra", "Interstate 80 and Richards Interchange Improvements", "DAC, SRTS", "98", 7500000], ["City of Watsonville", "Statewide", "Large Infra + NI", "Closing the Gaps: Watsonville's Regional Bicycle & Ped Network", "DAC, SRTS", "98", 13868000], ["Inyo County", "Statewide", "Large Infra", "Bishop Paiute Community Safety and Connectivity", "DAC, SRTS", "98", 22021000], ["Sacramento County", "Statewide", "Large Infra", "Watt Avenue Undercrossing Multimodal Improvements (PAED)", "DAC", "97", 1000000], ["City of Corcoran", "Statewide", "Small Infra + NI", "Walk and Roll Corcoran", "DAC", "97", 3500000], ["Tulare County", "Statewide", "Large Infra", "Cutler-Orosi Bicycle and Pedestrian Connectivity Improvements", "DAC", "97", 18346000], ["Merced County", "Statewide", "Small Infra", "Bryant Middle School Access Shared-Use Path", "DAC, SRTS", "97", 3499000], ["City of Tustin", "Statewide", "Small Infra + NI", "Tustin Safe Routes to School at Beswick and Sycamore", "DAC, SRTS", "97", 3302000], ["Tulare County", "Statewide", "Medium Infra", "Strathmore Connectivity and Safety Improvement", "DAC, SRTS", "96.5", 7999000], ["City of Oroville", "Statewide", "Large Infra", "Washington Ave & Table Mountain Blvd Complete Streets", "DAC, SRTS", "96", 51659000], ["Oakland DOT (OakDOT)", "Statewide", "Large Infra", "West Grand Avenue Corridor Improvements", "DAC", "96", 26829000], ["City of Bakersfield", "Statewide", "Large Infra", "Niles Street and Monterey Street Complete Streets", "DAC, SRTS", "96", 28179000], ["Alameda CTC", "Statewide", "Large Infra", "Reconnecting Hayward Communities: Street Safety Improvements", "DAC, SRTS", "95.5", 22295000], ["LA County Public Works", "Statewide", "Medium Infra", "Connections to Atlantic Avenue", "DAC", "95", 7783000], ["City of Sacramento", "Statewide", "Large Infra", "Envision Broadway in Oak Park", "DAC", "94.5", 15000000], ["San Francisco CTA", "Statewide", "Large Infra", "Yerba Buena Island Multi-Use Pathway Final Segment", "DAC, SRTS", "94", 28000000], ["Yolo County", "Statewide", "Large Infra", "Grant Ave / SR-128 & Russell Blvd Bike and Ped Improvements", "DAC, SRTS", "94", 16418000], ["Tolowa Dee-ni' Nation", "Statewide", "Medium Infra", "Ocean View Drive Connected Communities Shared-Use Path", "DAC, Tribal", "94", 6878000], ["City of Calipatria", "Statewide", "Small Infra", "East Bonita St & South Commercial Ave Pedestrian Improvement", "DAC", "94", 2083000], ["Town of Paradise", "Statewide", "Medium Infra", "Oliver Curve Community Pathway", "DAC, SRTS", "94", 7785000], ["City of Soledad", "SW + SUR", "Large Infra + NI", "Safe Streets for Soledad ($12,216,000 SW + $19,248,000 SUR)", "DAC, SRTS", "94", 31464000], ["Nevada County", "Small Urban/Rural", "Medium Infra", "Rough and Ready Highway Multimodal", "DAC", "93", 4424000], ["Tulare County", "Small Urban/Rural", "Large Infra", "Earlimart Multi-Modal and Safety Enhancement", "DAC, SRTS", "93", 13176000], ["TAMC (Monterey Co.)", "Small Urban/Rural", "Large Infra + NI", "Gateway for Monterey Bay (partial funding)", "DAC, SRTS", "93", 25084000]]</script>
 </section>
 
 <!-- TAB BAR -->
@@ -1943,8 +1986,8 @@ html[data-tg-intel-gate] body {
     <div class="site-footer-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="index.html#active-grants">Active Grants</a>
-      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html">Funding guide</a>
       <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
 </div>
     <div>© <span id="year"></span> TrafficGrants.ai · Independent grant intelligence for California transportation agencies</div>
@@ -1965,16 +2008,14 @@ function switchTab(name, btn){
 
 <script>
 
-Chart.defaults.color = '#94a3b8';
-Chart.defaults.borderColor = '#2a3f60';
-Chart.defaults.font.family = 'DM Sans';
+if (window.Chart) { Chart.defaults.color = '#3c565c'; Chart.defaults.borderColor = '#e3ece9'; Chart.defaults.font.family = 'DM Sans'; }
 
-const GOLD='#FFC72C', BLUE='#005EB8', GREEN='#38A169', RED='#E53E3E',
-      PURPLE='#805AD5', CYAN='#3182CE', ORANGE='#DD6B20', TEAL='#4FD1C5';
+const GOLD='#f4b752', BLUE='#10434a', GREEN='#148679', RED='#e45a33',
+      PURPLE='#2b7a78', CYAN='#1e7e9c', ORANGE='#d97706', TEAL='#0f6d63';
 
 // ── TAB 1: OVERVIEW CHARTS ──
 
-new Chart(document.getElementById('chartCycleFunding'), {
+window.Chart && new Chart(document.getElementById('chartCycleFunding'), {
   type:'bar',
   data:{
     labels:['Cy1\n2014','Cy2\n2016','Cy3\n2017','Cy3 Aug\n2018','Cy4\n2019','Cy5\n2021','Cy6\n2023','Cy7\n2025','Cy8\n2027'],
@@ -1988,16 +2029,16 @@ new Chart(document.getElementById('chartCycleFunding'), {
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`$${c.parsed.y.toLocaleString()}M`}}},scales:{y:{title:{display:true,text:'Total ATP Funding ($M)'}}}}
 });
 
-new Chart(document.getElementById('chartComponents'), {
+window.Chart && new Chart(document.getElementById('chartComponents'), {
   type:'doughnut',
   data:{
-    labels:['Statewide Component — $309.66M (50%)','MPO Component — $247.73M (40%)','Small Urban & Rural — $61.93M (10%)'],
+    labels:['Statewide · $309.7M (50%)','MPO · $247.7M (40%)','Small Urban/Rural · $61.9M (10%)'],
     datasets:[{data:[50,40,10],backgroundColor:[GOLD,BLUE,GREEN],borderWidth:0,hoverOffset:8}]
   },
-  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},padding:12}}}}
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},padding:8,boxWidth:12}}}}
 });
 
-new Chart(document.getElementById('chartApplicants'), {
+window.Chart && new Chart(document.getElementById('chartApplicants'), {
   type:'doughnut',
   data:{
     labels:['Cities & Counties','School Districts','Transit Agencies','Tribal Governments','Regional/MPO Agencies','Nonprofits (Recreational Trails)','Natural Resources/Public Land'],
@@ -2006,7 +2047,7 @@ new Chart(document.getElementById('chartApplicants'), {
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:8}}}}
 });
 
-new Chart(document.getElementById('chartProjectTypes'), {
+window.Chart && new Chart(document.getElementById('chartProjectTypes'), {
   type:'doughnut',
   data:{
     labels:['Infrastructure Only','Infrastructure + Non-Infrastructure','Non-Infrastructure Only','Plans (≤2% cap)'],
@@ -2038,31 +2079,31 @@ cyclesData.forEach(r => {
 cTbl.innerHTML += '</tbody>';
 
 const cy8Data = [
-  ['City of Avenal','Statewide','Small Infra',"Oasis on Skyline: Avenal's Safer Connected Corridor",'$3.50M','DAC','100'],
-  ['City of Davis','Statewide','Large Infra','Interstate 80 and Richards Interchange Improvements','$7.50M','DAC, SRTS','98'],
-  ['City of Watsonville','Statewide','Large Infra + NI',"Closing the Gaps: Watsonville's Regional Bicycle & Ped Network",'$13.87M','DAC, SRTS','98'],
-  ['Inyo County','Statewide','Large Infra','Bishop Paiute Community Safety and Connectivity','$22.02M','DAC, SRTS','98'],
-  ['Sacramento County','Statewide','Large Infra','Watt Avenue Undercrossing Multimodal Improvements (PAED)','$1.00M','DAC','97'],
-  ['City of Corcoran','Statewide','Small Infra + NI','Walk and Roll Corcoran','$3.50M','DAC','97'],
-  ['Tulare County','Statewide','Large Infra','Cutler-Orosi Bicycle and Pedestrian Connectivity Improvements','$18.35M','DAC','97'],
-  ['Merced County','Statewide','Small Infra','Bryant Middle School Access Shared-Use Path','$3.50M','DAC, SRTS','97'],
-  ['City of Tustin','Statewide','Small Infra + NI','Tustin Safe Routes to School at Beswick and Sycamore','$3.30M','DAC, SRTS','97'],
-  ['Tulare County','Statewide','Medium Infra','Strathmore Connectivity and Safety Improvement','$8.00M','DAC, SRTS','96.5'],
-  ['City of Oroville','Statewide','Large Infra','Washington Ave & Table Mountain Blvd Complete Streets','$51.66M','DAC, SRTS','96'],
-  ['Oakland DOT (OakDOT)','Statewide','Large Infra','West Grand Avenue Corridor Improvements','$26.83M','DAC','96'],
-  ['City of Bakersfield','Statewide','Large Infra','Niles Street and Monterey Street Complete Streets','$28.18M','DAC, SRTS','96'],
-  ['Alameda CTC','Statewide','Large Infra','Reconnecting Hayward Communities: Street Safety Improvements','$22.30M','DAC, SRTS','95.5'],
-  ['LA County Public Works','Statewide','Medium Infra','Connections to Atlantic Avenue','$7.78M','DAC','95'],
-  ['City of Sacramento','Statewide','Large Infra','Envision Broadway in Oak Park','$15.00M','DAC','94.5'],
-  ['San Francisco CTA','Statewide','Large Infra','Yerba Buena Island Multi-Use Pathway Final Segment','$28.00M','DAC, SRTS','94'],
-  ['Yolo County','Statewide','Large Infra','Grant Ave / SR-128 & Russell Blvd Bike and Ped Improvements','$16.42M','DAC, SRTS','94'],
-  ["Tolowa Dee-ni' Nation",'Statewide','Medium Infra','Ocean View Drive Connected Communities Shared-Use Path','$6.88M','DAC, Tribal','94'],
-  ['City of Calipatria','Statewide','Small Infra','East Bonita St & South Commercial Ave Pedestrian Improvement','$2.08M','DAC','94'],
-  ['Town of Paradise','Statewide','Medium Infra','Oliver Curve Community Pathway','$7.79M','DAC, SRTS','94'],
-  ['City of Soledad','SW + SUR','Large Infra + NI','Safe Streets for Soledad ($12.22M SW + $19.25M SUR)','$31.46M','DAC, SRTS','94'],
-  ['Nevada County','Small Urban/Rural','Medium Infra','Rough and Ready Highway Multimodal','$4.42M','DAC','93'],
-  ['Tulare County','Small Urban/Rural','Large Infra','Earlimart Multi-Modal and Safety Enhancement','$13.18M','DAC, SRTS','93'],
-  ['TAMC (Monterey Co.)','Small Urban/Rural','Large Infra + NI','Gateway for Monterey Bay (partial funding)','$25.08M','DAC, SRTS','93'],
+  ["City of Avenal","Statewide","Small Infra","Oasis on Skyline: Avenal's Safer Connected Corridor","$3,500,000","DAC","100"],
+  ["City of Davis","Statewide","Large Infra","Interstate 80 and Richards Interchange Improvements","$7,500,000","DAC, SRTS","98"],
+  ["City of Watsonville","Statewide","Large Infra + NI","Closing the Gaps: Watsonville's Regional Bicycle & Ped Network","$13,868,000","DAC, SRTS","98"],
+  ["Inyo County","Statewide","Large Infra","Bishop Paiute Community Safety and Connectivity","$22,021,000","DAC, SRTS","98"],
+  ["Sacramento County","Statewide","Large Infra","Watt Avenue Undercrossing Multimodal Improvements (PAED)","$1,000,000","DAC","97"],
+  ["City of Corcoran","Statewide","Small Infra + NI","Walk and Roll Corcoran","$3,500,000","DAC","97"],
+  ["Tulare County","Statewide","Large Infra","Cutler-Orosi Bicycle and Pedestrian Connectivity Improvements","$18,346,000","DAC","97"],
+  ["Merced County","Statewide","Small Infra","Bryant Middle School Access Shared-Use Path","$3,499,000","DAC, SRTS","97"],
+  ["City of Tustin","Statewide","Small Infra + NI","Tustin Safe Routes to School at Beswick and Sycamore","$3,302,000","DAC, SRTS","97"],
+  ["Tulare County","Statewide","Medium Infra","Strathmore Connectivity and Safety Improvement","$7,999,000","DAC, SRTS","96.5"],
+  ["City of Oroville","Statewide","Large Infra","Washington Ave & Table Mountain Blvd Complete Streets","$51,659,000","DAC, SRTS","96"],
+  ["Oakland DOT (OakDOT)","Statewide","Large Infra","West Grand Avenue Corridor Improvements","$26,829,000","DAC","96"],
+  ["City of Bakersfield","Statewide","Large Infra","Niles Street and Monterey Street Complete Streets","$28,179,000","DAC, SRTS","96"],
+  ["Alameda CTC","Statewide","Large Infra","Reconnecting Hayward Communities: Street Safety Improvements","$22,295,000","DAC, SRTS","95.5"],
+  ["LA County Public Works","Statewide","Medium Infra","Connections to Atlantic Avenue","$7,783,000","DAC","95"],
+  ["City of Sacramento","Statewide","Large Infra","Envision Broadway in Oak Park","$15,000,000","DAC","94.5"],
+  ["San Francisco CTA","Statewide","Large Infra","Yerba Buena Island Multi-Use Pathway Final Segment","$28,000,000","DAC, SRTS","94"],
+  ["Yolo County","Statewide","Large Infra","Grant Ave / SR-128 & Russell Blvd Bike and Ped Improvements","$16,418,000","DAC, SRTS","94"],
+  ["Tolowa Dee-ni' Nation","Statewide","Medium Infra","Ocean View Drive Connected Communities Shared-Use Path","$6,878,000","DAC, Tribal","94"],
+  ["City of Calipatria","Statewide","Small Infra","East Bonita St & South Commercial Ave Pedestrian Improvement","$2,083,000","DAC","94"],
+  ["Town of Paradise","Statewide","Medium Infra","Oliver Curve Community Pathway","$7,785,000","DAC, SRTS","94"],
+  ["City of Soledad","SW + SUR","Large Infra + NI","Safe Streets for Soledad ($12,216,000 SW + $19,248,000 SUR)","$31,464,000","DAC, SRTS","94"],
+  ["Nevada County","Small Urban/Rural","Medium Infra","Rough and Ready Highway Multimodal","$4,424,000","DAC","93"],
+  ["Tulare County","Small Urban/Rural","Large Infra","Earlimart Multi-Modal and Safety Enhancement","$13,176,000","DAC, SRTS","93"],
+  ["TAMC (Monterey Co.)","Small Urban/Rural","Large Infra + NI","Gateway for Monterey Bay (partial funding)","$25,084,000","DAC, SRTS","93"],
 ];
 
 const cy8Tbl = document.getElementById('tableCy8');
@@ -2145,7 +2186,7 @@ cy6Notable.forEach(r => {
 });
 cy6Tbl.innerHTML += '</tbody>';
 
-new Chart(document.getElementById('chartScoreThreshold'), {
+window.Chart && new Chart(document.getElementById('chartScoreThreshold'), {
   type:'line',
   data:{
     labels:['Cycle 4\n(2019)','Cycle 5\n(2021)','Cycle 6\n(2023)','Cycle 7\n(2025)','Cycle 8\n(2027)'],
@@ -2163,7 +2204,7 @@ new Chart(document.getElementById('chartScoreThreshold'), {
 
 // ── TAB 3: SCORE DISTRIBUTION CHART ──
 
-new Chart(document.getElementById('chartScoreDist'), {
+window.Chart && new Chart(document.getElementById('chartScoreDist'), {
   type:'bar',
   data:{
     labels:['<70','70–74','75–79','80–84','85–88','89–92','93–94.5','95–97.5','98–100'],
@@ -2249,5 +2290,7 @@ function switchTab(name, btn) {
 </script>
 
 <script src="site-blanket-disclosure.js" defer></script>
+<script src="awards.js" defer></script>
+<script>(()=>{const b=document.getElementById('menuButton'),n=document.getElementById('mainNav');if(!b||!n)return;function toggle(on){n.classList.toggle('expanded',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'Close':'Menu'}b.onclick=()=>toggle(!n.classList.contains('expanded'));document.addEventListener('click',e=>{if(!e.target.closest('.site-header')||e.target.closest('a'))toggle(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('expanded')){toggle(false);b.focus()}})})();</script>
 </body>
 </html>

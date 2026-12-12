@@ -908,6 +908,9 @@ html[data-tg-intel-gate] body {
 }
 </style>
 <script src="intel-gate.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -917,10 +920,11 @@ html[data-tg-intel-gate] body {
     <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
       TrafficGrants<span class="dot"></span><span class="ai">ai</span>
     </a>
-    <nav class="site-nav" aria-label="Primary">
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" class="site-nav" aria-label="Primary">
       <a href="about.html">About</a>
-      <a href="index.html#active-grants">Active Grants</a>
-      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html">Funding guide</a>
       <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
       <div class="has-dropdown">
         <button type="button" class="dropdown-toggle" aria-haspopup="true">Tools</button>
@@ -929,8 +933,9 @@ html[data-tg-intel-gate] body {
           <li><a href="traffic-calming-program-tool.html" role="menuitem">Traffic Calming</a></li>
         </ul>
       </div>
+      <a href="OBAG4_Application_Workbench.html">OBAG 4</a>
       <div class="has-dropdown">
-        <button type="button" class="dropdown-toggle active" aria-haspopup="true">Grant Intelligence</button>
+        <button type="button" class="dropdown-toggle active" aria-haspopup="true">Grant intelligence</button>
         <ul class="dropdown-menu" role="menu">
           <li><a href="ATP_Application_Pathway.html" role="menuitem">ATP Application Pathway</a></li>
           <li><a href="atp-intelligence-module.html" role="menuitem">ATP Intelligence Module</a></li>
@@ -1125,7 +1130,7 @@ html[data-tg-intel-gate] body {
     </a>
     <a class="related-card" href="index.html#active-grants">
       <div class="related-card-eyebrow">Open & upcoming opportunities</div>
-      <div class="related-card-title">Active Grants</div>
+      <div class="related-card-title">Find grants</div>
       <div class="related-card-desc">Currently-open and upcoming federal, state, regional, and county grants for California local agencies.</div>
       <div class="related-card-arrow">Open →</div>
     </a>
@@ -1139,8 +1144,8 @@ html[data-tg-intel-gate] body {
     <div class="site-footer-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="index.html#active-grants">Active Grants</a>
-      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html">Funding guide</a>
       <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
 </div>
     <div>© <span id="year"></span> TrafficGrants.ai · Independent grant intelligence for California transportation agencies</div>
@@ -1181,8 +1186,7 @@ function switchTab(id) {
 }
 
 // Chart defaults
-Chart.defaults.color = '#94a3b8';
-Chart.defaults.borderColor = '#2a3f60';
+if (window.Chart) { Chart.defaults.color = '#3c565c'; Chart.defaults.borderColor = '#e3ece9'; }
 Chart.defaults.font.family = "'DM Sans',sans-serif";
 
 // ========== TAB 1: OVERVIEW ==========
@@ -1630,5 +1634,6 @@ buildLeaderboard();
 </script>
 
 <script src="site-blanket-disclosure.js" defer></script>
+<script>(()=>{const b=document.getElementById('menuButton'),n=document.getElementById('mainNav');if(!b||!n)return;function toggle(on){n.classList.toggle('expanded',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'Close':'Menu'}b.onclick=()=>toggle(!n.classList.contains('expanded'));document.addEventListener('click',e=>{if(!e.target.closest('.site-header')||e.target.closest('a'))toggle(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('expanded')){toggle(false);b.focus()}})})();</script>
 </body>
 </html>

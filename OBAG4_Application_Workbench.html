@@ -275,16 +275,40 @@ input.f-input:focus, select.f-input:focus { outline:2px solid var(--gold); outli
 .site-footer .small { max-width:760px; }
 @media (max-width:720px){ .site-header-inner,.page-hero,.tab-bar,.tab-content,.site-footer-inner{padding-left:18px;padding-right:18px;} .tab-bar{top:57px;} }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="site-header-inner">
-    <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">TrafficGrants<span class="dot"></span><span class="ai">ai</span></a>
-    <nav class="site-nav">
-      <a href="index.html">Home</a>
-      <a href="OBAG4_Application_Workbench.html" class="active">OBAG 4</a>
+    <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
+      TrafficGrants<span class="dot"></span><span class="ai">ai</span>
+    </a>
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" class="site-nav" aria-label="Primary">
       <a href="about.html">About</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html">Funding guide</a>
+      <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">Tools</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="countermeasure-selectorv2.html" role="menuitem">Countermeasure Selector</a></li>
+          <li><a href="traffic-calming-program-tool.html" role="menuitem">Traffic Calming</a></li>
+        </ul>
+      </div>
+      <a href="OBAG4_Application_Workbench.html" class="active">OBAG 4</a>
+      <div class="has-dropdown">
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">Grant intelligence</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="ATP_Application_Pathway.html" role="menuitem">ATP Application Pathway</a></li>
+          <li><a href="atp-intelligence-module.html" role="menuitem">ATP Intelligence Module</a></li>
+          <li><a href="ss4a-intelligence-module.html" role="menuitem">SS4A Intelligence Module</a></li>
+          <li><a href="hsip-intelligence-module.html" role="menuitem">HSIP Intelligence Module</a></li>
+        </ul>
+      </div>
     </nav>
   </div>
 </header>
@@ -1294,5 +1318,6 @@ document.getElementById('tg-start').value = new Date().toISOString().slice(0,10)
 generateTimeline();
 </script>
 <script src="site-blanket-disclosure.js" defer></script>
+<script>(()=>{const b=document.getElementById('menuButton'),n=document.getElementById('mainNav');if(!b||!n)return;function toggle(on){n.classList.toggle('expanded',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'Close':'Menu'}b.onclick=()=>toggle(!n.classList.contains('expanded'));document.addEventListener('click',e=>{if(!e.target.closest('.site-header')||e.target.closest('a'))toggle(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('expanded')){toggle(false);b.focus()}})})();</script>
 </body>
 </html>

@@ -2401,6 +2401,9 @@ body { background: var(--tg-bg); }
   .site-nav > a:not(.active) { display: none; }
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <!-- ─── UNIFIED SITE HEADER (TrafficGrants.ai) ─── -->
@@ -2409,10 +2412,11 @@ body { background: var(--tg-bg); }
     <a href="index.html" class="site-logo" aria-label="TrafficGrants.ai home">
       TrafficGrants<span class="dot"></span><span class="ai">ai</span>
     </a>
-    <nav class="site-nav" aria-label="Primary">
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" class="site-nav" aria-label="Primary">
       <a href="about.html">About</a>
-      <a href="index.html#active-grants">Active Grants</a>
-      <a href="transportation-funding.html">Transportation Funding</a>
+      <a href="index.html#active-grants">Find grants</a>
+      <a href="transportation-funding.html">Funding guide</a>
       <a href="caltrans_local_assistance_compliance.html">Caltrans LAPM</a>
       <div class="has-dropdown">
         <button type="button" class="dropdown-toggle active" aria-haspopup="true">Tools</button>
@@ -2421,8 +2425,9 @@ body { background: var(--tg-bg); }
           <li><a href="traffic-calming-program-tool.html" class="active" role="menuitem">Traffic Calming</a></li>
         </ul>
       </div>
+      <a href="OBAG4_Application_Workbench.html">OBAG 4</a>
       <div class="has-dropdown">
-        <button type="button" class="dropdown-toggle" aria-haspopup="true">Grant Intelligence</button>
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">Grant intelligence</button>
         <ul class="dropdown-menu" role="menu">
           <li><a href="ATP_Application_Pathway.html" role="menuitem">ATP Application Pathway</a></li>
           <li><a href="atp-intelligence-module.html" role="menuitem">ATP Intelligence Module</a></li>
@@ -3948,7 +3953,7 @@ var GRANTS = [
     tags:['Infrastructure','Biennial (CA)','All States','Crash-Based'],
     link:'https://dot.ca.gov/programs/local-assistance/fed-and-state-programs/highway-safety-improvement-program' },
   { icon:'🚦', name:'Safe Streets and Roads for All (SS4A)', agency:'USDOT — FY26 $1.013B Awarded Oct 30, 2026 · Reauthorization Pending', amt:'$2.5M–$25M',
-    desc:'Competitive implementation and planning/demo grants for traffic calming, Safe System corridors, and post-crash care. Requires an adopted Safety Action Plan. USDOT awarded $4.93B across 2,661 grants (FY22–26); watch Congress for FY27 reauthorization.',
+    desc:'Competitive implementation and planning/demo grants for traffic calming, Safe System corridors, and post-crash care. Requires an adopted Safety Action Plan. USDOT awarded $4.93B across 2,659 grants (FY22–26); watch Congress for FY27 reauthorization.',
     tags:['Competitive','Implementation','Planning','Vision Zero'],
     link:'https://www.transportation.gov/grants/SS4A' },
   { icon:'🚶', name:'Active Transportation Program (ATP) — California', agency:'Caltrans / CTC — Cycle 8 SW/SUR Adopted Dec 3, 2026 · MPO Jun 2027', amt:'$250K–$50M+',
@@ -5029,5 +5034,6 @@ renderBASaved();
 renderDashboard();
 </script>
 <script src="site-blanket-disclosure.js" defer></script>
+<script>(()=>{const b=document.getElementById('menuButton'),n=document.getElementById('mainNav');if(!b||!n)return;function toggle(on){n.classList.toggle('expanded',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'Close':'Menu'}b.onclick=()=>toggle(!n.classList.contains('expanded'));document.addEventListener('click',e=>{if(!e.target.closest('.site-header')||e.target.closest('a'))toggle(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('expanded')){toggle(false);b.focus()}})})();</script>
 </body>
 </html>
