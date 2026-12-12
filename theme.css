@@ -1,46 +1,46 @@
 /* ==========================================================================
-   TrafficGrants.ai — Unified Civic-Infrastructure Design System (theme.css)
-   Crisp California Coastal Teal, Warm Amber Gold, International Bridge Coral,
-   and Cool Alabaster Paper. Designed for high-density grant & engineering UX.
+   TrafficGrants.ai — Unified Civic Blue & Light Design System (theme.css)
+   Classic California Navy (#003F7F), California Gold (#FFC72C), Warm Cream
+   Light Paper (#faf8f3), and Crisp White (#ffffff) Cards.
    ========================================================================== */
 
 :root {
-  /* Core Palette */
-  --tg-harbor-950: #072429;
-  --tg-harbor-900: #0b3339;
-  --tg-harbor-800: #10434a;
-  --tg-harbor-700: #155961;
-  --tg-teal-600:   #0f6d63;
-  --tg-teal-500:   #148679;
-  --tg-teal-100:   #dff1ec;
-  --tg-teal-50:    #eef7f4;
+  /* Core Blue & Light Palette */
+  --tg-harbor-950: #001f40;
+  --tg-harbor-900: #002d5c;
+  --tg-harbor-800: #003f7f;
+  --tg-harbor-700: #0a529c;
+  --tg-teal-600:   #005eb8;
+  --tg-teal-500:   #1971c2;
+  --tg-teal-100:   #e8f0fb;
+  --tg-teal-50:    #f2f6fc;
 
-  --tg-amber-500:  #f4b752;
-  --tg-amber-400:  #ffca70;
-  --tg-amber-100:  #fff2d6;
-  --tg-bridge:     #e45a33;
-  --tg-bridge-100: #fde8e1;
+  --tg-amber-500:  #ffc72c;
+  --tg-amber-400:  #ffd14d;
+  --tg-amber-100:  #fff4cf;
+  --tg-bridge:     #d9532f;
+  --tg-bridge-100: #fdebe6;
 
-  /* Neutrals & Surfaces */
-  --tg-bg:         #f3f6f5;
+  /* Light Surfaces & Dividers */
+  --tg-bg:         #faf8f3;
   --tg-paper:      #ffffff;
-  --tg-surface:    #f8faf9;
-  --tg-surface-2:  #edf3f1;
-  --tg-rule:       #d3dfdc;
-  --tg-rule-soft:  #e3ece9;
+  --tg-surface:    #fdfaf2;
+  --tg-surface-2:  #f2ede0;
+  --tg-rule:       #e5decb;
+  --tg-rule-soft:  #efe9da;
 
   /* Typography Ink */
-  --tg-ink:        #0f292e;
-  --tg-ink-soft:   #3c565c;
-  --tg-muted:      #5e777c;
+  --tg-ink:        #142037;
+  --tg-ink-soft:   #3b4a66;
+  --tg-muted:      #68768f;
 
-  /* Legacy Variable Bridges (for subpages & tools) */
+  /* Legacy Variable Bridges */
   --tg-navy:       var(--tg-harbor-800);
   --tg-gold:       var(--tg-amber-500);
   --navy:          var(--tg-harbor-800);
   --navy-dark:     var(--tg-harbor-900);
   --gold:          var(--tg-amber-500);
-  --gold-dark:     #9a5912;
+  --gold-dark:     #9a6f00;
   --gold-soft:     var(--tg-amber-100);
   --bg:            var(--tg-bg);
   --paper:         var(--tg-paper);
@@ -57,9 +57,9 @@
   --tg-radius-md:  12px;
   --tg-radius-lg:  18px;
   --tg-radius-xl:  22px;
-  --tg-shadow-sm:  0 1px 3px rgba(11, 51, 57, 0.05), 0 1px 2px rgba(11, 51, 57, 0.03);
-  --tg-shadow-md:  0 10px 26px -10px rgba(11, 51, 57, 0.12), 0 3px 8px -3px rgba(11, 51, 57, 0.06);
-  --tg-shadow-lg:  0 20px 44px -16px rgba(7, 36, 41, 0.18), 0 6px 14px -6px rgba(7, 36, 41, 0.08);
+  --tg-shadow-sm:  0 1px 3px rgba(20, 32, 55, 0.05), 0 1px 2px rgba(20, 32, 55, 0.03);
+  --tg-shadow-md:  0 10px 26px -10px rgba(20, 32, 55, 0.12), 0 3px 8px -3px rgba(20, 32, 55, 0.06);
+  --tg-shadow-lg:  0 20px 44px -16px rgba(0, 31, 64, 0.18), 0 6px 14px -6px rgba(0, 31, 64, 0.08);
 }
 
 @media screen {
@@ -73,33 +73,33 @@
   body {
     background-color: var(--tg-bg) !important;
     background-image:
-      radial-gradient(ellipse 1100px 520px at 85% -5%, rgba(20, 134, 121, 0.065), transparent 62%),
-      radial-gradient(ellipse 900px 460px at 5% 100%, rgba(244, 183, 82, 0.055), transparent 62%) !important;
+      radial-gradient(ellipse 1200px 560px at 85% -5%, rgba(0, 63, 127, 0.055), transparent 62%),
+      radial-gradient(ellipse 900px 460px at 5% 100%, rgba(255, 199, 44, 0.065), transparent 62%) !important;
     color: var(--tg-ink);
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
   :focus-visible {
-    outline: 2.5px solid var(--tg-bridge) !important;
+    outline: 2.5px solid var(--tg-teal-600) !important;
     outline-offset: 2px;
   }
 
-  /* ─── Unified Sticky Header & Mobile Navigation ─── */
+  /* ─── Unified Sticky Header & Classic TrafficGrants.ai Wordmark ─── */
   body .site-header {
     position: sticky;
     top: 0;
     z-index: 200;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: saturate(160%) blur(12px);
-    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    background: rgba(250, 248, 243, 0.94);
+    backdrop-filter: saturate(150%) blur(12px);
+    -webkit-backdrop-filter: saturate(150%) blur(12px);
     border-bottom: 1px solid var(--tg-rule);
-    box-shadow: 0 1px 0 rgba(11, 51, 57, 0.03);
+    box-shadow: 0 1px 0 rgba(20, 32, 55, 0.03);
   }
 
   .site-header .site-header-inner {
     max-width: 1280px;
     margin: 0 auto;
-    padding: 15px 32px;
+    padding: 16px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -108,52 +108,39 @@
 
   .site-header .site-logo {
     display: inline-flex;
-    align-items: center;
-    gap: 0;
-    font-family: 'DM Sans', -apple-system, sans-serif;
-    font-weight: 800;
-    font-size: 21px;
+    align-items: baseline;
+    gap: 2px;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 23px;
     line-height: 1;
-    letter-spacing: -0.045em;
-    color: var(--tg-harbor-900);
+    letter-spacing: -0.01em;
+    color: var(--tg-navy);
     text-decoration: none;
   }
 
   .site-header .site-logo::before {
-    content: '';
-    display: inline-block;
-    width: 26px;
-    height: 22px;
-    margin-right: 10px;
-    border-radius: 3px;
-    transform: skewX(-16deg);
-    background: linear-gradient(
-      90deg,
-      var(--tg-harbor-800) 0% 27%,
-      transparent 27% 37%,
-      var(--tg-teal-500) 37% 64%,
-      transparent 64% 74%,
-      var(--tg-bridge) 74% 100%
-    );
+    display: none;
+    content: none;
   }
 
   .site-header .site-logo .dot {
     display: inline-block;
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--tg-bridge);
-    margin: 0 2px 0 3px;
-    transform: translateY(2px);
+    background: var(--tg-gold);
+    margin: 0 2px 0 4px;
+    transform: translateY(-1px);
   }
 
   .site-header .site-logo .ai {
-    font-family: 'DM Sans', -apple-system, sans-serif;
-    font-style: normal;
-    font-weight: 800;
-    font-size: 21px;
-    color: var(--tg-teal-600);
-    letter-spacing: -0.045em;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 23px;
+    color: var(--tg-ink);
+    letter-spacing: -0.01em;
   }
 
   .site-header .site-nav {
@@ -168,7 +155,7 @@
     font-size: 13.5px;
     font-weight: 600;
     color: var(--tg-ink-soft);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
     white-space: nowrap;
     padding: 6px 2px;
     text-decoration: none;
@@ -179,12 +166,12 @@
   .site-header .dropdown-toggle:hover,
   .site-header .site-nav > a.active,
   .site-header .dropdown-toggle.active {
-    color: var(--tg-harbor-900);
+    color: var(--tg-navy);
   }
 
   .site-header .site-nav > a.active::after,
   .site-header .dropdown-toggle.active::after {
-    background: var(--tg-bridge);
+    background: var(--tg-gold);
   }
 
   .site-header .dropdown-menu {
@@ -206,7 +193,7 @@
 
   .site-header .dropdown-menu a:hover {
     background: var(--tg-teal-50);
-    color: var(--tg-teal-600);
+    color: var(--tg-navy);
   }
 
   #menuButton {
@@ -216,8 +203,8 @@
     font: 600 13px/1 'DM Sans', -apple-system, sans-serif;
     padding: 9px 14px;
     border-radius: var(--tg-radius-sm);
-    border: 1px solid var(--tg-harbor-800);
-    background: var(--tg-harbor-800);
+    border: 1px solid var(--tg-navy);
+    background: var(--tg-navy);
     color: #ffffff;
     cursor: pointer;
   }
@@ -226,8 +213,8 @@
   #tg-intel-gate-overlay {
     background-color: var(--tg-bg) !important;
     background-image:
-      radial-gradient(ellipse 1000px 500px at 80% 0%, rgba(20, 134, 121, 0.10), transparent 60%),
-      radial-gradient(ellipse 800px 450px at 10% 100%, rgba(244, 183, 82, 0.08), transparent 60%) !important;
+      radial-gradient(ellipse 1000px 500px at 80% 0%, rgba(0, 63, 127, 0.08), transparent 60%),
+      radial-gradient(ellipse 800px 450px at 10% 100%, rgba(255, 199, 44, 0.09), transparent 60%) !important;
     color: var(--tg-ink) !important;
   }
 
@@ -237,36 +224,27 @@
     box-shadow: var(--tg-shadow-lg) !important;
   }
 
-  #tg-intel-gate-overlay .tg-intel-gate-card::before,
-  #tg-intel-gate-overlay .tg-intel-gate-card::after {
-    display: none !important;
-  }
-
-  #tg-intel-gate-overlay .tg-intel-gate-logo,
-  #tg-intel-gate-overlay .tg-intel-gate-heading {
-    font-family: 'DM Sans', -apple-system, sans-serif !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.035em !important;
-    color: var(--tg-harbor-900) !important;
+  #tg-intel-gate-overlay .tg-intel-gate-logo {
+    font-family: 'DM Serif Display', Georgia, serif !important;
+    color: var(--tg-navy) !important;
   }
 
   #tg-intel-gate-overlay .tg-intel-gate-ai {
-    font-family: 'DM Sans', -apple-system, sans-serif !important;
-    font-style: normal !important;
-    font-weight: 800 !important;
-    color: var(--tg-teal-600) !important;
+    font-family: 'DM Serif Display', Georgia, serif !important;
+    font-style: italic !important;
+    color: var(--tg-ink) !important;
   }
 
   #tg-intel-gate-overlay .tg-intel-gate-dot {
-    background: var(--tg-bridge) !important;
+    background: var(--tg-gold) !important;
   }
 
   #tg-intel-gate-overlay .tg-intel-gate-eyebrow {
-    color: var(--tg-teal-600) !important;
+    color: var(--tg-navy) !important;
   }
 
   #tg-intel-gate-overlay .tg-intel-gate-eyebrow::before {
-    background: var(--tg-bridge) !important;
+    background: var(--tg-gold) !important;
   }
 
   #tg-intel-gate-overlay .tg-intel-gate-form input {
@@ -276,7 +254,7 @@
   }
 
   #tg-intel-gate-overlay .tg-intel-gate-btn {
-    background: var(--tg-harbor-800) !important;
+    background: var(--tg-navy) !important;
     border-radius: var(--tg-radius-sm) !important;
   }
 
@@ -287,8 +265,8 @@
   /* ─── Subpage Heroes, Cards, Tabs & Typography Harmonization ─── */
   body .page-hero {
     background:
-      radial-gradient(ellipse 680px 360px at 92% 18%, rgba(20, 134, 121, 0.34), transparent 60%),
-      linear-gradient(135deg, var(--tg-harbor-950) 0%, var(--tg-harbor-900) 58%, var(--tg-harbor-800) 100%) !important;
+      radial-gradient(ellipse 680px 360px at 92% 18%, rgba(0, 94, 184, 0.36), transparent 60%),
+      linear-gradient(135deg, var(--tg-harbor-950) 0%, var(--tg-harbor-900) 54%, var(--tg-harbor-800) 100%) !important;
     padding: 46px max(4vw, calc((100vw - 1220px) / 2)) !important;
     color: #ffffff;
     text-align: left;
@@ -313,7 +291,7 @@
   }
 
   body .page-hero .page-hero-sub {
-    color: #d7ece8 !important;
+    color: #dbe8f8 !important;
     font: 400 16px/1.6 'DM Sans', -apple-system, sans-serif;
     margin: 0;
     max-width: 840px;
@@ -325,7 +303,7 @@
   }
 
   body .page-hero .lbl {
-    color: #d4ebe6 !important;
+    color: #d4e3f5 !important;
   }
 
   body .page-hero .page-hero-stats {
@@ -339,7 +317,7 @@
   body .page-hero .page-hero-stat {
     background: none;
     border: none;
-    border-left: 2px solid rgba(147, 225, 207, 0.45);
+    border-left: 2px solid rgba(255, 199, 44, 0.55);
     padding: 2px 0 2px 15px;
     text-align: left;
   }
@@ -361,13 +339,13 @@
 
   body .tab-bar .tab-btn.active {
     background: var(--tg-teal-100);
-    color: var(--tg-harbor-900);
-    border-color: var(--tg-teal-600);
+    color: var(--tg-navy);
+    border-color: var(--tg-navy);
     font-weight: 700;
   }
 
   body .tcp-tool-toolbar {
-    background: var(--tg-harbor-900);
+    background: var(--tg-navy);
     color: #ffffff;
   }
 
@@ -397,8 +375,8 @@
   .cover {
     border-radius: var(--tg-radius-xl) var(--tg-radius-xl) 0 0;
     background:
-      radial-gradient(ellipse 540px 380px at 45% 0%, rgba(20, 134, 121, 0.28), transparent 68%),
-      linear-gradient(130deg, var(--tg-harbor-950) 0%, var(--tg-harbor-900) 55%, #0e3f46 100%);
+      radial-gradient(ellipse 540px 380px at 45% 0%, rgba(25, 113, 194, 0.34), transparent 68%),
+      linear-gradient(130deg, var(--tg-harbor-950) 0%, var(--tg-harbor-900) 52%, var(--tg-harbor-800) 100%);
     color: #ffffff;
     display: grid;
     grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
@@ -419,7 +397,7 @@
     font: 700 11.5px/1.4 'JetBrains Mono', monospace;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #92e3d0;
+    color: #9dc5f5;
     margin-bottom: 14px;
   }
 
@@ -431,7 +409,7 @@
   }
 
   .cover p {
-    color: #d3e9e5;
+    color: #d6e4f7;
     max-width: 490px;
     font-size: 16.5px;
     line-height: 1.58;
@@ -450,18 +428,18 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--tg-amber-400);
+    background: var(--tg-gold);
     color: var(--tg-harbor-950);
     font: 700 14px/1 'DM Sans', -apple-system, sans-serif;
     padding: 13px 20px;
     border-radius: 9px;
     text-decoration: none;
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    box-shadow: 0 4px 14px rgba(244, 183, 82, 0.25);
+    box-shadow: 0 4px 14px rgba(255, 199, 44, 0.28);
   }
 
   .btn-hero-primary:hover {
-    background: #ffd68a;
+    background: #ffd65c;
     color: var(--tg-harbor-950);
     transform: translateY(-1px);
   }
@@ -470,8 +448,8 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     color: #ffffff;
     font: 600 14px/1 'DM Sans', -apple-system, sans-serif;
     padding: 12px 18px;
@@ -481,8 +459,8 @@
   }
 
   .btn-hero-secondary:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.38);
+    background: rgba(255, 255, 255, 0.17);
+    border-color: rgba(255, 255, 255, 0.42);
     color: #ffffff;
   }
 
@@ -491,13 +469,13 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     padding-top: 20px;
-    border-top: 1px solid rgba(211, 233, 229, 0.16);
+    border-top: 1px solid rgba(214, 228, 247, 0.18);
   }
 
   .cover-metric strong {
     display: block;
     font: 700 21px/1.1 'JetBrains Mono', monospace;
-    color: var(--tg-amber-400);
+    color: var(--tg-gold);
     letter-spacing: -0.03em;
   }
 
@@ -508,13 +486,13 @@
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #bddad5;
+    color: #bfd6f2;
   }
 
   .cover-art {
     position: relative;
     min-height: 340px;
-    background: #0a2d33;
+    background: #002347;
     display: flex;
   }
 
@@ -527,7 +505,7 @@
 
   .bulletin {
     background: var(--tg-teal-100);
-    border: 1px solid #c3dfd8;
+    border: 1px solid #cbdcf5;
     border-top: 0;
     padding: 14px 26px;
     border-radius: 0 0 var(--tg-radius-xl) var(--tg-radius-xl);
@@ -547,7 +525,7 @@
     font: 700 11px/1 'JetBrains Mono', monospace;
     text-transform: uppercase;
     letter-spacing: 0.11em;
-    color: var(--tg-harbor-900);
+    color: var(--tg-navy);
   }
 
   .bulletin-label::before {
@@ -555,7 +533,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--tg-bridge);
+    background: var(--tg-gold);
+    box-shadow: 0 0 0 2px rgba(0, 63, 127, 0.18);
   }
 
   .bulletin-items {
@@ -566,7 +545,7 @@
   }
 
   .bulletin a {
-    color: var(--tg-harbor-900);
+    color: var(--tg-navy);
     font-weight: 700;
     text-decoration: none;
     display: inline-flex;
@@ -603,7 +582,7 @@
   .awardpanel h2 {
     font: 760 clamp(26px, 2.8vw, 36px)/1.15 'DM Sans', -apple-system, sans-serif;
     letter-spacing: -0.04em;
-    color: var(--tg-harbor-900);
+    color: var(--tg-ink);
     margin: 0;
   }
 
@@ -617,7 +596,7 @@
   }
 
   .heading-meta a {
-    color: var(--tg-teal-600);
+    color: var(--tg-navy);
     font-family: 'DM Sans', -apple-system, sans-serif;
     font-weight: 600;
     text-decoration: none;
@@ -639,7 +618,7 @@
   .desk select,
   .awardtools input,
   .awardtools select {
-    border: 1px solid #bdd0cc;
+    border: 1px solid #d5cebd;
     background: var(--tg-paper);
     border-radius: 10px;
     padding: 0 14px;
@@ -654,8 +633,8 @@
   .desk select:focus,
   .awardtools input:focus,
   .awardtools select:focus {
-    border-color: var(--tg-teal-600);
-    box-shadow: 0 0 0 3px rgba(15, 109, 99, 0.14);
+    border-color: var(--tg-navy);
+    box-shadow: 0 0 0 3px rgba(0, 63, 127, 0.12);
   }
 
   .find label {
@@ -694,8 +673,8 @@
     font: 600 13px/1 'DM Sans', -apple-system, sans-serif;
     padding: 9px 13px;
     background: var(--tg-paper);
-    border: 1px solid #c7d7d4;
-    color: var(--tg-harbor-800);
+    border: 1px solid #dad3c2;
+    color: var(--tg-ink);
     border-radius: 8px;
     cursor: pointer;
     display: inline-flex;
@@ -706,8 +685,9 @@
 
   .desk button:hover,
   .awardpanel button:hover {
-    border-color: var(--tg-teal-500);
+    border-color: var(--tg-navy);
     background: var(--tg-teal-50);
+    color: var(--tg-navy);
   }
 
   #filters button span {
@@ -719,14 +699,14 @@
   }
 
   .desk button[aria-pressed="true"] {
-    background: var(--tg-harbor-800);
-    border-color: var(--tg-harbor-800);
+    background: var(--tg-navy);
+    border-color: var(--tg-navy);
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(16, 67, 74, 0.22);
+    box-shadow: 0 2px 8px rgba(0, 63, 127, 0.22);
   }
 
   .desk button[aria-pressed="true"] span {
-    background: rgba(255, 255, 255, 0.18) !important;
+    background: rgba(255, 255, 255, 0.2) !important;
     color: #ffffff !important;
   }
 
@@ -754,7 +734,7 @@
     padding: 4px 2px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--tg-teal-600);
+    color: var(--tg-navy);
     box-shadow: none;
   }
 
@@ -784,7 +764,7 @@
   }
 
   .desk article:hover {
-    background: #fafcfb;
+    background: #fcfbf8;
   }
 
   .desk article + article {
@@ -807,29 +787,29 @@
     text-transform: uppercase;
     padding: 5px 9px;
     border-radius: 6px;
-    background: #edf2f2;
-    color: #41585e;
+    background: #eef1f5;
+    color: #46536b;
   }
 
   .flag.Open {
-    background: #d7f4e6;
-    color: #066346;
+    background: #e1effe;
+    color: #00468f;
   }
 
   .flag.Results {
-    background: #e1edff;
-    color: #195190;
+    background: #e8edff;
+    color: #27408b;
   }
 
   .flag.Upcoming,
   .flag.Milestone {
-    background: #ffedd0;
-    color: #8b4706;
+    background: #fff2cc;
+    color: #8a5a00;
   }
 
   .flag.Reference {
-    background: #e9f1ef;
-    color: #2c5c57;
+    background: #f2ede0;
+    color: #4a5568;
   }
 
   .when {
@@ -850,7 +830,7 @@
 
   .urgency.soon {
     background: var(--tg-amber-100);
-    color: #8b4c05;
+    color: #8a5a00;
   }
 
   .info-top {
@@ -866,16 +846,16 @@
     font: 700 11px/1.4 'JetBrains Mono', monospace;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--tg-teal-600);
+    color: var(--tg-navy);
   }
 
   .scope-pill {
     font: 600 11px/1.2 'DM Sans', -apple-system, sans-serif;
     padding: 2px 8px;
     border-radius: 99px;
-    background: var(--tg-surface-2);
+    background: var(--tg-teal-50);
     color: var(--tg-ink-soft);
-    border: 1px solid var(--tg-rule);
+    border: 1px solid #d5e2f5;
   }
 
   .scope-pill.restricted {
@@ -891,12 +871,12 @@
   }
 
   .info h3 a {
-    color: var(--tg-harbor-900);
+    color: var(--tg-ink);
     text-decoration: none;
   }
 
   .info h3 a:hover {
-    color: var(--tg-teal-600);
+    color: var(--tg-navy);
     text-decoration: underline;
   }
 
@@ -911,9 +891,9 @@
   .info-meta {
     display: inline-block;
     font: 600 12.5px/1.4 'JetBrains Mono', monospace;
-    color: var(--tg-harbor-800);
-    background: var(--tg-surface);
-    border: 1px solid var(--tg-rule-soft);
+    color: var(--tg-navy);
+    background: var(--tg-teal-50);
+    border: 1px solid #dce7f7;
     padding: 3px 9px;
     border-radius: 6px;
   }
@@ -972,8 +952,8 @@
   }
 
   .awardtools button {
-    background: var(--tg-harbor-800);
-    border-color: var(--tg-harbor-800);
+    background: var(--tg-navy);
+    border-color: var(--tg-navy);
     color: #ffffff;
     height: 48px;
     padding: 0 18px;
@@ -989,7 +969,7 @@
   .awardpanel output {
     display: block;
     font: 600 13px/1.4 'JetBrains Mono', monospace;
-    color: var(--tg-teal-600);
+    color: var(--tg-navy);
     margin-bottom: 12px;
   }
 
@@ -1022,7 +1002,7 @@
     top: 0;
     z-index: 2;
     background: var(--tg-teal-50);
-    color: var(--tg-harbor-900);
+    color: var(--tg-navy);
     font: 700 11.5px/1.3 'JetBrains Mono', monospace;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -1030,14 +1010,14 @@
   }
 
   .awardpanel tbody tr:hover td {
-    background: #f9fcfb;
+    background: #fcfbf8;
   }
 
   .awardpanel td:last-child {
     white-space: nowrap;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
-    color: var(--tg-harbor-900);
+    color: var(--tg-navy);
     text-align: right;
   }
 
@@ -1048,12 +1028,12 @@
   .awardpanel summary {
     cursor: pointer;
     font-weight: 700;
-    color: var(--tg-harbor-900);
+    color: var(--tg-navy);
     padding: 4px 0;
   }
 
   .awardpanel a {
-    color: var(--tg-teal-600);
+    color: var(--tg-navy);
     font-weight: 600;
   }
 
@@ -1100,7 +1080,7 @@
   .dir-group-hdr h2 {
     font: 750 19px/1.2 'DM Sans', -apple-system, sans-serif;
     letter-spacing: -0.02em;
-    color: var(--tg-harbor-900);
+    color: var(--tg-navy);
     margin: 0;
   }
 
