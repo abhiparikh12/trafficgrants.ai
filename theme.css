@@ -264,6 +264,10 @@
 
   /* ─── Subpage Heroes, Cards, Tabs & Typography Harmonization ─── */
   body .page-hero {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
     background:
       radial-gradient(ellipse 680px 360px at 92% 18%, rgba(0, 94, 184, 0.36), transparent 60%),
       linear-gradient(135deg, var(--tg-harbor-950) 0%, var(--tg-harbor-900) 54%, var(--tg-harbor-800) 100%) !important;
